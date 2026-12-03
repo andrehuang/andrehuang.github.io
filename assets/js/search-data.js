@@ -145,6 +145,11 @@ ninja.data = [{
           description: "Nine days down off the Brenner by rail — from alpine meadows at 2,000 m to the porticoes, Renaissance courts, and Byzantine gold of Emilia-Romagna. A planning notebook for June 20–28, 2026.",
           section: "Travel",handler: () => {
               window.location.href = "/travel/peaks-to-porticoes/";
+            },},{id: "travel-ferries-to-frescoes",
+          title: 'Ferries to Frescoes',
+          description: "Fifteen days south by sea and rail, no flights — an overnight ferry to Palermo, a sleeper train that rolls onto a ship at Messina, and a slow climb back north through Florence and Munich. A planning notebook for December 4–18, 2026.",
+          section: "Travel",handler: () => {
+              window.location.href = "/travel/ferries-to-frescoes/";
             },},{
         id: 'social-email',
         title: 'email',
