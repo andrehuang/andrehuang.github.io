@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ferries to Frescoes · 西西里与托斯卡纳 · Dec 4–18</title>
+<meta name="description" content="Fifteen days from Tübingen to Sicily and Tuscany by sea and rail — no flights. A bilingual planning notebook for December 4–18, 2026.">
+<script>
+// Follow the main site's light/dark choice (al-folio stores it as "theme").
+try{const t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet">
@@ -52,21 +57,38 @@ h1 em{font-style:italic;font-weight:400;color:var(--sea)}
 .dates{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline}
 .countdown{font:600 .9rem Inter,sans-serif;color:var(--terra)}
 
-/* route strip */
-.route{margin:28px 0 8px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 16px;box-shadow:var(--shadow)}
-.stops{display:flex;flex-wrap:wrap;align-items:flex-start;row-gap:16px}
-.stop{display:flex;align-items:flex-start}
-.node{display:flex;flex-direction:column;align-items:center;min-width:64px}
-.dot{width:12px;height:12px;border-radius:50%;background:var(--card);border:3px solid var(--ink);margin-top:10px}
-.node.base .dot{background:var(--terra);border-color:var(--terra)}
-.node span{font:600 .78rem Inter,sans-serif;margin-top:6px;white-space:nowrap}
-.node small{font-size:.66rem;color:var(--muted);white-space:nowrap}
-.leg{display:flex;flex-direction:column;align-items:center;width:58px;margin:0 -6px}
-.leg i{font-style:normal;font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
-.leg .bar{height:3px;width:100%;margin-top:4px;border-radius:2px;background:var(--plum)}
-.leg.sea .bar{background:repeating-linear-gradient(90deg,var(--sea) 0 6px,transparent 6px 10px)}
-.leg.night .bar{background:repeating-linear-gradient(90deg,var(--plum) 0 3px,transparent 3px 6px)}
-.route .note{font-size:.82rem;color:var(--muted);margin:14px 0 0}
+.back{margin-right:auto;align-self:center;font:600 .78rem Inter,sans-serif;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--terra)}
+
+/* ── motion ─────────────────────────────────────────── */
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.2)}70%{transform:scale(1.25)}100%{opacity:1;transform:scale(1)}}
+@keyframes pulse{0%{r:6;opacity:.8}100%{r:22;opacity:0}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.hero > *{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.hero > :nth-child(2){animation-delay:.08s}.hero > :nth-child(3){animation-delay:.16s}
+.hero > :nth-child(4){animation-delay:.26s}.hero > :nth-child(5){animation-delay:.34s}.hero > :nth-child(6){animation-delay:.42s}
+h1 em{display:inline-block;animation:bob 5s ease-in-out 1.2s infinite}
+/* map draws itself in; JS sets the per-path timing */
+.m-anim .m-dot,.m-anim .m-base,.m-anim .m-lbl,.m-anim .m-hl{transform-box:fill-box;transform-origin:center;opacity:0}
+.m-anim.go .m-dot,.m-anim.go .m-base,.m-anim.go .m-lbl{animation:pop .5s ease-out both;animation-delay:var(--t,0s)}
+.m-anim.go .m-hl{animation:pop .55s cubic-bezier(.3,1.6,.5,1) both;animation-delay:var(--t,0s)}
+.m-pulse{fill:none;stroke:var(--terra);stroke-width:2;animation:pulse 1.8s ease-out infinite}
+.m-traveller{fill:var(--terra);stroke:var(--card);stroke-width:1.5;opacity:0;transition:opacity .6s}
+.m-anim.done .m-traveller{opacity:1}
+/* scroll reveal */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1),border-color .2s,filter .25s;transition-delay:calc(var(--i,0)*70ms)}
+.rv.in{opacity:1;transform:none}
+.day.rv.in.dim{opacity:.28}
+.hl.rv.in:hover{transform:translateY(-2px)}
+.day.today{border-color:var(--terra);box-shadow:0 0 0 2px var(--terra),var(--shadow)}
+.todaytag{font:700 .66rem Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--terra);color:var(--card);padding:2px 8px;border-radius:999px;margin-left:8px;animation:pop .5s both}
+.countdown button{font:inherit;color:inherit;background:none;border:0;border-bottom:1px dashed currentColor;padding:0;cursor:pointer}
+.check input:checked{animation:pop .35s ease-out}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv,.m-anim .m-dot,.m-anim .m-base,.m-anim .m-lbl,.m-anim .m-hl{opacity:1!important;transform:none!important}
+}
 
 
 /* map */
@@ -123,7 +145,8 @@ h2 em{font-style:italic;font-weight:400;color:var(--terra)}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
 .tag{font:600 .68rem Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px;color:#fff}
 .t-sea{background:var(--sea)}.t-rail{background:var(--plum)}.t-food{background:var(--terra)}.t-art{background:var(--olive)}.t-festive{background:var(--citrus)}
-:root[data-theme="dark"] .tag, html.darkmq .tag{color:#11161b}
+:root[data-theme="dark"] .tag{color:#11161b}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tag{color:#11161b}}
 .day ul{margin:6px 0 0;padding-left:1.15em}
 .day li{margin:3px 0}
 .transit{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px;display:flex;flex-direction:column;gap:6px}
@@ -167,14 +190,13 @@ footer{padding:40px 0 48px;text-align:center}
 
 @media (max-width:560px){
   .stats{grid-template-columns:repeat(2,1fr)}
-  .leg{width:40px}
-  .node{min-width:56px}
 }
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="top">
+    <a class="back" href="/travel/" data-i18n="back"></a>
     <button class="toggle" id="lang-en" aria-pressed="true">EN</button>
     <button class="toggle" id="lang-zh" aria-pressed="false">中文</button>
   </div>
@@ -264,7 +286,7 @@ const T = {
     kicker:"Sicily → Tuscany · by sea & rail",
     title:"Ferries to <em>Frescoes</em>",
     lede:"Fifteen days out of the German grey: an overnight ferry to Palermo, a sleeper train that rolls onto a ship at Messina, and a slow climb back north through Florence and Munich. <span class='sub'>Two people, one dog, no flights.</span>",
-    routeNote:"Solid = day train · dashed = sea · dotted = night train. Around Messina the night train itself is shunted onto a ferry to cross the strait.",
+    back:"← Travel",
     lgRail:"Train", lgSea:"Ferry", lgNight:"Night train", lgHl:"Highlight",
     hlLabel:"Ten moments", hlTitle:"Trip <em>highlights</em>",
     threadsLabel:"Five threads",
@@ -284,13 +306,14 @@ const T = {
     notesLabel:"Good to know",
     notesTitle:"Notes for the <em>road</em>",
     closing:"From the harbour to the fresco.",
-    days:"days to departure", today:"Departure day!", past:"Buon viaggio — trip under way or done."
+    days:"days to departure", day1:"1 day to departure — tomorrow!", today:"Departure day!", during:(k,p)=>`Day ${k} of 15 · ${p}`, jump:"jump to today", todayTag:"Today", past:"Trip complete — grazie, Italia.",
+    modes:{rail:"rail",ferry:"ferry",regional:"regional",night:"sleeper",Frecce:"Frecce"}
   },
   zh:{
     kicker:"西西里 → 托斯卡纳 · 海路与铁路",
     title:"从渡轮到<em>壁画</em>",
     lede:"十五天,逃离德国的灰色冬天:一夜渡轮到巴勒莫,一趟在墨西拿整列开上轮渡的卧铺夜车,再经佛罗伦萨、慕尼黑一路北上回家。<span class='sub'>两个人,一条狗,不坐飞机。</span>",
-    routeNote:"实线 = 日间火车 · 虚线 = 海路 · 点线 = 夜车。夜车在墨西拿会整列开上轮渡,跨过海峡。",
+    back:"← 游记",
     lgRail:"火车", lgSea:"渡轮", lgNight:"夜车", lgHl:"亮点",
     hlLabel:"十个时刻", hlTitle:"旅程<em>亮点</em>",
     threadsLabel:"五条线索",
@@ -310,7 +333,8 @@ const T = {
     notesLabel:"须知",
     notesTitle:"路上的<em>提醒</em>",
     closing:"从港口,到壁画。",
-    days:"天后出发", today:"今天出发!", past:"Buon viaggio——旅程进行中或已结束。"
+    days:"天后出发", day1:"明天就出发!", today:"今天出发!", during:(k,p)=>`第 ${k} / 15 天 · ${p}`, jump:"跳到今天", todayTag:"今天", past:"旅程结束——grazie, Italia。",
+    modes:{rail:"火车",ferry:"渡轮",regional:"区域车",night:"夜车",Frecce:"高铁"}
   }
 };
 
@@ -319,24 +343,6 @@ const STATS = [
   {n:"14", en:"Nights", zh:"晚"},
   {n:"0", en:"Flights", zh:"航班"},
   {n:"1", en:"Dog", zh:"条狗"}
-];
-
-const STOPS = [
-  {name:"Tübingen", sub:{en:"home",zh:"出发"}},
-  {leg:"rail", en:"rail", zh:"火车"},
-  {name:"Genova", sub:{en:"port",zh:"港口"}},
-  {leg:"sea", en:"ferry", zh:"渡轮"},
-  {name:"Palermo", base:true, sub:{en:"4 nights",zh:"4 晚"}},
-  {leg:"rail", en:"rail", zh:"火车"},
-  {name:"Catania", base:true, sub:{en:"3 nights",zh:"3 晚"}},
-  {leg:"night", en:"sleeper", zh:"夜车"},
-  {name:"Napoli", sub:{en:"one day",zh:"一日"}},
-  {leg:"rail", en:"Frecce", zh:"高铁"},
-  {name:"Firenze", base:true, sub:{en:"4 nights",zh:"4 晚"}},
-  {leg:"rail", en:"Brenner", zh:"布伦纳"},
-  {name:"München", base:true, sub:{en:"1 night",zh:"1 晚"}},
-  {leg:"rail", en:"rail", zh:"火车"},
-  {name:"Tübingen", sub:{en:"home",zh:"到家"}}
 ];
 
 const THEMES = {
@@ -474,11 +480,39 @@ const HL = [
   {en:["Munich's Christmas market","Glühwein and Lebkuchen — one last evening before home."], zh:["慕尼黑圣诞市集","Glühwein 和 Lebkuchen,回家前的最后一晚。"]}
 ];
 
-let lang = "en", filter = "all";
+const store = {
+  get(k){ try{ return JSON.parse(localStorage.getItem("f2f:"+k)); }catch(e){ return null; } },
+  set(k,v){ try{ localStorage.setItem("f2f:"+k, JSON.stringify(v)); }catch(e){} }
+};
+let lang = store.get("lang") || ((navigator.language||"").toLowerCase().startsWith("zh") ? "zh" : "en");
+let filter = "all";
 const $ = s => document.querySelector(s);
-const esc = s => String(s);
 const checked = {};
-CHECKS.forEach(c => checked[c.id] = !!c.done);
+const savedChecks = store.get("checks") || {};
+CHECKS.forEach(c => checked[c.id] = c.id in savedChecks ? savedChecks[c.id] : !!c.done);
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Where are we relative to the trip? k = 1..15 during the trip.
+const DEP = new Date(2026,11,4);
+function tripDay(){ const now = new Date(); now.setHours(0,0,0,0); return Math.round((now - DEP)/86400000) + 1; }
+
+// Scroll reveal: a container's children fade up the first time it is seen;
+// after that, re-renders (language / filter) show children immediately.
+const seen = new Set();
+const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add("in"); io.unobserve(e.target);
+  const box = e.target.parentElement; if (box && box.id) seen.add(box.id);
+}), {rootMargin:"0px 0px -8% 0px"}) : null;
+function reveal(id){
+  const box = document.getElementById(id); if (!box) return;
+  [...box.children].forEach((el,i) => {
+    el.classList.add("rv");
+    if (REDUCED || !io || seen.has(id)) { el.classList.add("in"); return; }
+    el.style.setProperty("--i", id === "days" ? 0 : i % 6);
+    io.observe(el);
+  });
+}
 
 function render(){
   document.documentElement.lang = lang === "zh" ? "zh" : "en";
@@ -507,19 +541,21 @@ function render(){
     .concat(Object.entries(THEMES).map(([k,v]) => `<button class="chip" data-f="${k}" aria-pressed="${filter===k}">${v[lang]}</button>`)).join("");
   document.querySelectorAll(".chip").forEach(b => b.onclick = () => { filter = b.dataset.f; render(); });
 
+  const k = tripDay();
   $("#days").innerHTML = DAYS.map((d,i) => {
     const dim = filter !== "all" && !d.tags.includes(filter);
     const tags = d.tags.map(t => `<span class="tag t-${t}">${THEMES[t][lang]}</span>`).join("");
     const lis = d.b[lang].map(x => `<li>${x}</li>`).join("");
-    const tr = d.tr ? `<div class="transit">${d.tr.map(x => `<div class="tr"><span class="mode ${x.m==="ferry"?"sea":""}">${x.m}</span><span>${x.r}</span><span class="dur">${x.d}</span></div>`).join("")}</div>` : "";
-    return `<article class="day ${dim?"dim":""}"><div class="dayhead"><span class="daynum">DAY ${String(i+1).padStart(2,"0")} · ${d.date[lang]}</span><span class="place">${d.place}</span></div><h3>${d.t[lang]}</h3><div class="tags">${tags}</div><ul>${lis}</ul>${tr}</article>`;
+    const tr = d.tr ? `<div class="transit">${d.tr.map(x => `<div class="tr"><span class="mode ${x.m==="ferry"?"sea":""}">${T[lang].modes[x.m]||x.m}</span><span>${x.r}</span><span class="dur">${x.d}</span></div>`).join("")}</div>` : "";
+    const isToday = k === i+1;
+    return `<article class="day ${dim?"dim":""} ${isToday?"today":""}" id="day-${i+1}"><div class="dayhead"><span class="daynum">DAY ${String(i+1).padStart(2,"0")} · ${d.date[lang]}${isToday?`<span class="todaytag">${T[lang].todayTag}</span>`:""}</span><span class="place">${d.place}</span></div><h3>${d.t[lang]}</h3><div class="tags">${tags}</div><ul>${lis}</ul>${tr}</article>`;
   }).join("");
 
   $("#plan").innerHTML = `<thead><tr><th>${T[lang].thLeg}</th><th>${T[lang].thMode}</th><th>${T[lang].thRoute}</th><th>${T[lang].thTime}</th></tr></thead><tbody>` +
     PLAN.map(p => `<tr><td class="t">${p.d}</td><td>${p.m[lang]}</td><td>${p.r}</td><td class="t">${p.t}</td></tr>`).join("") + `</tbody>`;
 
   $("#checks").innerHTML = CHECKS.map(c => `<label class="check ${checked[c.id]?"done":""}"><input type="checkbox" data-id="${c.id}" ${checked[c.id]?"checked":""}><span><b>${c[lang][0]}</b><span class="n">${c[lang][1]}</span></span></label>`).join("");
-  document.querySelectorAll(".check input").forEach(inp => inp.onchange = () => { checked[inp.dataset.id] = inp.checked; render(); });
+  document.querySelectorAll(".check input").forEach(inp => inp.onchange = () => { checked[inp.dataset.id] = inp.checked; store.set("checks", checked); render(); });
   const n = Object.values(checked).filter(Boolean).length;
   $("#pcount").textContent = `${n} / ${CHECKS.length} ${T[lang].booked}`;
   $("#pfill").style.width = (100*n/CHECKS.length) + "%";
@@ -527,13 +563,130 @@ function render(){
   $("#food").innerHTML = FOOD.map(f => `<div class="kitchen"><h4>${f.h[lang]}</h4><ul>${f[lang].map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("");
   $("#notes").innerHTML = NOTES.map(x => `<div class="notecard"><b>${x.h[lang]}</b>${x[lang]}</div>`).join("");
 
-  const dep = new Date(2026,11,4); const now = new Date(); now.setHours(0,0,0,0);
-  const diff = Math.round((dep - now)/86400000);
-  $("#countdown").textContent = diff > 0 ? `${diff} ${T[lang].days}` : diff === 0 ? T[lang].today : T[lang].past;
+  const cd = $("#countdown");
+  if (k < 0) cd.textContent = `${1-k} ${T[lang].days}`;
+  else if (k === 0) cd.textContent = T[lang].day1;
+  else if (k > DAYS.length) cd.textContent = T[lang].past;
+  else {
+    cd.innerHTML = `${k === 1 ? T[lang].today + " · " : ""}${T[lang].during(k, DAYS[k-1].place)} · <button type="button">${T[lang].jump}</button>`;
+    cd.querySelector("button").onclick = () => document.getElementById("day-"+k).scrollIntoView({behavior: REDUCED ? "auto" : "smooth", block:"center"});
+  }
+
+  ["hls","threads","days","checks","food","notes"].forEach(reveal);
 }
-$("#lang-en").onclick = () => { lang = "en"; render(); };
-$("#lang-zh").onclick = () => { lang = "zh"; render(); };
+
+// Stat tiles count up from zero once.
+function countUp(){
+  if (REDUCED) return;
+  document.querySelectorAll(".stat b").forEach((b,i) => {
+    const target = +b.textContent; if (!target) return;
+    const t0 = performance.now() + 300 + i*90, dur = 900;
+    b.textContent = "0";
+    const tick = now => {
+      const p = Math.min(1, Math.max(0, (now - t0)/dur));
+      b.textContent = Math.round(target * (1 - Math.pow(1-p, 3)));
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+}
+
+// The route draws itself leg by leg (dashed legs are revealed through a mask
+// so they keep their dashes), stops pop in as the line reaches them, then a
+// small marker keeps travelling the loop. During the trip, today's base pulses.
+function animateMap(){
+  const svg = document.querySelector(".map"); if (!svg) return;
+  const NS = "http://www.w3.org/2000/svg";
+  const legs = [...svg.querySelectorAll(".m-r")];
+  const main = legs.filter(p => !p.classList.contains("m-trip"));
+  const loop = main.map(p => p.getAttribute("d")).join(" ");
+
+  // marker that tours the full loop
+  const trav = document.createElementNS(NS, "circle");
+  trav.setAttribute("r", "4.5"); trav.setAttribute("class", "m-traveller");
+  if (!REDUCED) {
+    const am = document.createElementNS(NS, "animateMotion");
+    am.setAttribute("dur", "26s"); am.setAttribute("repeatCount", "indefinite");
+    am.setAttribute("path", loop); am.setAttribute("begin", "indefinite");
+    trav.appendChild(am);
+  }
+  svg.appendChild(trav);
+
+  // today's pulse (during the trip only)
+  const k = tripDay();
+  const BASE_BY_DAY = ["Genova","Palermo","Palermo","Palermo","Palermo","Catania","Catania","Catania","Catania","Napoli","Firenze","Firenze","Firenze","München","Tübingen"];
+  if (k >= 1 && k <= 15) {
+    const lbl = [...svg.querySelectorAll("text")].find(t => t.textContent === BASE_BY_DAY[k-1]);
+    const dot = lbl && lbl.previousElementSibling;
+    if (dot && dot.tagName === "circle") {
+      const ring = document.createElementNS(NS, "circle");
+      ring.setAttribute("cx", dot.getAttribute("cx")); ring.setAttribute("cy", dot.getAttribute("cy"));
+      ring.setAttribute("r", "6"); ring.setAttribute("class", "m-pulse");
+      dot.before(ring);
+    }
+  }
+  if (REDUCED) { svg.classList.add("m-anim","go","done"); return; }
+
+  const defs = document.createElementNS(NS, "defs"); svg.prepend(defs);
+  const SPEED = 260; // svg units per second
+  let t = 0.5;
+  const timeline = [];
+  legs.forEach((p, i) => {
+    const len = p.getTotalLength();
+    const isTrip = p.classList.contains("m-trip");
+    const dur = Math.max(.25, len / SPEED);
+    const start = isTrip ? t - .2 : t;          // side trips draw alongside
+    const m = document.createElementNS(NS, "mask");
+    m.setAttribute("id", "draw" + i); m.setAttribute("maskUnits", "userSpaceOnUse");
+    const mp = document.createElementNS(NS, "path");
+    mp.setAttribute("d", p.getAttribute("d"));
+    mp.setAttribute("fill", "none"); mp.setAttribute("stroke", "#fff"); mp.setAttribute("stroke-width", "10");
+    mp.setAttribute("stroke-linecap", "round");
+    mp.style.strokeDasharray = len; mp.style.strokeDashoffset = len;
+    mp.style.transition = `stroke-dashoffset ${dur}s cubic-bezier(.45,.05,.55,.95) ${start}s`;
+    m.appendChild(mp); defs.appendChild(m);
+    p.setAttribute("mask", `url(#draw${i})`);
+    timeline.push({mp, p, start, dur, len});
+    if (!isTrip) t += dur;
+  });
+
+  // pop each stop/label when the line reaches it (nearest point on any leg)
+  const marks = [...svg.querySelectorAll(".m-dot,.m-base")];
+  marks.forEach(c => {
+    const x = +c.getAttribute("cx"), y = +c.getAttribute("cy");
+    let best = {d: 1e9, at: 0};
+    timeline.forEach(({p, start, dur, len}) => {
+      for (let s = 0; s <= 24; s++) {
+        const q = p.getPointAtLength(len * s / 24), d = Math.hypot(q.x - x, q.y - y);
+        if (d < best.d) best = {d, at: start + dur * s / 24};
+      }
+    });
+    c.style.setProperty("--t", best.at.toFixed(2) + "s");
+    const lbl = c.nextElementSibling;
+    if (lbl && lbl.tagName === "text") lbl.style.setProperty("--t", (best.at + .1).toFixed(2) + "s");
+  });
+  svg.querySelectorAll(".m-hl").forEach((g, i) => g.style.setProperty("--t", (t + .1 + i * .08).toFixed(2) + "s"));
+
+  svg.classList.add("m-anim");
+  const go = () => {
+    svg.classList.add("go");
+    requestAnimationFrame(() => requestAnimationFrame(() => timeline.forEach(({mp}) => mp.style.strokeDashoffset = 0)));
+    setTimeout(() => {
+      svg.classList.add("done");
+      const am = trav.querySelector("animateMotion"); if (am && am.beginElement) am.beginElement();
+    }, (t + 1.2) * 1000);
+  };
+  // start when the map scrolls into view (it is usually visible on load)
+  if (io) {
+    const o = new IntersectionObserver(es => { if (es[0].isIntersecting) { o.disconnect(); go(); } }, {threshold: .25});
+    o.observe(svg);
+  } else go();
+}
+$("#lang-en").onclick = () => { lang = "en"; store.set("lang", lang); render(); };
+$("#lang-zh").onclick = () => { lang = "zh"; store.set("lang", lang); render(); };
 render();
+countUp();
+animateMap();
 </script>
 </body>
 </html>

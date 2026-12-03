@@ -6,10 +6,9 @@ description: "Fifteen days south by sea and rail, no flights — an overnight fe
 redirect: /assets/html/ferries-to-frescoes.html
 kind: Trip plan
 location: "Sicily → Tuscany · Palermo, Catania, Napoli, Firenze"
-# Drop the two photos at these exact paths and they'll appear automatically as a
-# side-by-side cover (Sicily | Florence). Until then a placeholder is shown.
 covers:
   - /assets/img/travel/ferries-to-frescoes-sicily.jpg
   - /assets/img/travel/ferries-to-frescoes-florence.jpg
+cover_credits: 'Cefalù — <a href="https://commons.wikimedia.org/wiki/File:Cefalu_Boat_(33614459).jpeg">Petr Novak</a>, CC BY-SA 3.0; Florence — <a href="https://commons.wikimedia.org/wiki/File:Panorama_de_Florence.jpg">Nono vlf</a>, CC BY-SA 4.0, via Wikimedia Commons'
 related_posts: false
 ---
