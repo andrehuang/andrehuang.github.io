@@ -116,6 +116,11 @@ h1 em{display:inline-block;animation:bob 5s ease-in-out 1.2s infinite}
 .hls{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:14px}
 .hl{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:30px 1fr;gap:10px;transition:border-color .2s}
 .hl:hover,.hl.on{border-color:var(--citrus)}
+.hl{cursor:pointer}.hl:focus-visible{outline:2px solid var(--citrus);outline-offset:2px}
+.hl .go{display:inline-block;margin-top:6px;font:600 .68rem Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--terra);transition:transform .2s}
+.hl:hover .go{transform:translateX(4px)}
+.day.flash{animation:flash 1.6s ease-out}
+@keyframes flash{0%,30%{box-shadow:0 0 0 3px var(--citrus),var(--shadow)}100%{box-shadow:var(--shadow)}}
 .hl .num{width:26px;height:26px;border-radius:50%;background:var(--citrus);color:#1e2a33;font:700 .8rem Inter,sans-serif;display:flex;align-items:center;justify-content:center}
 .hl h4{font-family:Fraunces,"Noto Serif SC",Georgia,serif;font-size:1.08rem;margin:0 0 4px;line-height:1.25}
 .hl p{margin:0;font-size:.88rem;color:var(--muted)}
@@ -137,7 +142,7 @@ h2 em{font-style:italic;font-weight:400;color:var(--terra)}
 
 /* day cards */
 .days{display:flex;flex-direction:column;gap:14px;margin-top:16px;position:relative}
-.day{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;box-shadow:var(--shadow);transition:opacity .25s, filter .25s}
+.day{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;box-shadow:var(--shadow);scroll-margin-top:16px;transition:opacity .25s, filter .25s}
 .day.dim{opacity:.28;filter:saturate(.3)}
 .dayhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
 .daynum{font:600 .74rem Inter,sans-serif;letter-spacing:.14em;color:var(--terra)}
@@ -542,6 +547,8 @@ const HL = [
   {en:["Over the Brenner","Up through the Adige valley and over the Alps by Railjet."], zh:["翻越布伦纳","沿阿迪杰河谷北上,坐 Railjet 翻越阿尔卑斯。"]},
   {en:["Munich's Christmas market","Glühwein and Lebkuchen — one last evening before home."], zh:["慕尼黑圣诞市集","Glühwein 和 Lebkuchen,回家前的最后一晚。"]}
 ];
+// which day (1-based, in DAYS) each highlight belongs to
+const HL_DAY = [2,4,3,7,8,9,10,11,14,14];
 
 const store = {
   get(k){ try{ return JSON.parse(localStorage.getItem("f2f:"+k)); }catch(e){ return null; } },
@@ -577,6 +584,14 @@ function reveal(id){
   });
 }
 
+// Scroll to a day's card and flash it; clears a theme filter that would dim it.
+function goDay(n){
+  let el = document.getElementById("day-"+n); if (!el) return;
+  if (el.classList.contains("dim")) { filter = "all"; render(); el = document.getElementById("day-"+n); }
+  el.scrollIntoView({behavior: REDUCED ? "auto" : "smooth", block: "start"});
+  el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+}
+
 function render(){
   document.documentElement.lang = lang === "zh" ? "zh" : "en";
   $("#lang-en").setAttribute("aria-pressed", lang==="en");
@@ -586,10 +601,12 @@ function render(){
 
   $("#stats").innerHTML = STATS.map(s => `<div class="stat"><b>${s.n}</b><span class="label">${s[lang]}</span></div>`).join("");
 
-  $("#hls").innerHTML = HL.map((x,i) => `<div class="hl" data-hl="${i+1}"><span class="num">${i+1}</span><div><h4>${x[lang][0]}</h4><p>${x[lang][1]}</p></div></div>`).join("");
+  $("#hls").innerHTML = HL.map((x,i) => `<div class="hl" data-hl="${i+1}" role="link" tabindex="0"><span class="num">${i+1}</span><div><h4>${x[lang][0]}</h4><p>${x[lang][1]}</p><span class="go">${DAYS[HL_DAY[i]-1].date[lang]} →</span></div></div>`).join("");
   document.querySelectorAll(".hl").forEach(c => {
     const on = v => { c.classList.toggle("on", v); const m = document.querySelector(`.m-hl[data-hl="${c.dataset.hl}"]`); if (m) m.classList.toggle("on", v); };
     c.onmouseenter = () => on(true); c.onmouseleave = () => on(false);
+    c.onclick = () => goDay(HL_DAY[c.dataset.hl-1]);
+    c.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); c.onclick(); } };
   });
   document.querySelectorAll(".m-hl").forEach(m => {
     const card = () => document.querySelector(`.hl[data-hl="${m.dataset.hl}"]`);
