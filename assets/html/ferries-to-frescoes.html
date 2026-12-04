@@ -187,6 +187,33 @@ h2 em{font-style:italic;font-weight:400;color:var(--terra)}
 .lb button{position:absolute;background:rgba(255,255,255,.08);color:#fff;border:0;border-radius:999px;width:44px;height:44px;font-size:1.3rem;cursor:pointer}
 .lb button:hover{background:rgba(255,255,255,.18)}
 .lb .x{top:16px;right:16px}.lb .pv{left:16px;top:50%;margin-top:-22px}.lb .nx{right:16px;top:50%;margin-top:-22px}
+/* collapsible day cards: a short teaser (excerpt + thumbnails) that opens into the full day */
+.dtog{cursor:pointer;border-radius:10px;outline:none}
+.dtog:focus-visible{box-shadow:0 0 0 2px var(--terra)}
+.teaser{display:grid;grid-template-rows:1fr;transition:grid-template-rows .45s cubic-bezier(.2,.7,.2,1),opacity .3s}
+.teaser>div{min-height:0;overflow:hidden;display:flex;gap:14px;align-items:center;padding:4px 10px 4px 0;margin-right:-10px}
+.day.open .teaser{grid-template-rows:0fr;opacity:0}
+.ex{flex:1;margin:0;color:var(--muted);font-size:.93rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.written .ex{font-family:Fraunces,"Noto Serif SC",Georgia,serif;color:var(--ink);font-size:.98rem}
+.thumbs{position:relative;flex:none;width:118px;height:82px}
+.thumbs img{position:absolute;top:6px;width:74px;height:74px;object-fit:cover;border-radius:9px;border:2px solid var(--card);box-shadow:0 3px 10px rgba(30,42,51,.18);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.thumbs img:nth-child(1){left:0;transform:rotate(-6deg);z-index:1}
+.thumbs img:nth-child(2){left:22px;transform:rotate(3deg);z-index:2}
+.thumbs img:nth-child(3){left:44px;transform:rotate(-1deg);z-index:3}
+.dtog:hover .thumbs img:nth-child(1){transform:rotate(-10deg) translateX(-6px)}
+.dtog:hover .thumbs img:nth-child(3){transform:rotate(4deg) translateX(6px)}
+.thumbs .more-n{position:absolute;right:-2px;bottom:-2px;z-index:4;background:var(--ink);color:var(--card);font:700 .66rem Inter,sans-serif;border-radius:999px;padding:2px 7px}
+.more{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font:600 .7rem Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--terra)}
+.more i{font-style:normal;display:inline-block;transition:transform .35s}
+.day.open .more i{transform:rotate(180deg)}
+.fold{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s cubic-bezier(.2,.7,.2,1)}
+.fold>div{min-height:0;overflow:hidden}
+.day.open .fold{grid-template-rows:1fr}
+.fold .inner{padding-top:6px;opacity:0;transform:translateY(-6px);transition:opacity .35s,transform .45s}
+.day.open .fold .inner{opacity:1;transform:none;transition-delay:.12s}
+.closebar{all:unset;cursor:pointer;display:block;margin-top:10px;font:600 .7rem Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.closebar:hover{color:var(--terra)}
+@media (max-width:560px){.thumbs{width:92px;height:64px}.thumbs img{width:56px;height:56px}.thumbs img:nth-child(2){left:18px}.thumbs img:nth-child(3){left:36px}}
 details.plan{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
 details.plan summary{cursor:pointer;font:600 .74rem Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 details.plan[open] summary{margin-bottom:4px}
@@ -328,7 +355,7 @@ const T = {
     title:"Ferries to <em>Frescoes</em>",
     lede:"Fifteen days out of the German grey: an overnight ferry to Palermo, a sleeper train that rolls onto a ship at Messina, and a slow climb back north through Florence and Munich. <span class='sub'>Two people, one dog, no flights.</span>",
     back:"← Travel",
-    diary:"Diary", plan:"The plan", diaryChip:"Diary", diaryCount:(n)=>`${n} of 15 days written up`,
+    diary:"Diary", plan:"The plan", openDay:"Read the day", openPlan:"Show the plan", closeDay:"Collapse", diaryChip:"Diary", diaryCount:(n)=>`${n} of 15 days written up`,
     lgRail:"Train", lgSea:"Ferry", lgNight:"Night train", lgHl:"Highlight",
     hlLabel:"Ten moments", hlTitle:"Trip <em>highlights</em>",
     threadsLabel:"Five threads",
@@ -356,7 +383,7 @@ const T = {
     title:"从渡轮到<em>壁画</em>",
     lede:"十五天,逃离德国的灰色冬天:一夜渡轮到巴勒莫,一趟在墨西拿整列开上轮渡的卧铺夜车,再经佛罗伦萨、慕尼黑一路北上回家。<span class='sub'>两个人,一条狗,不坐飞机。</span>",
     back:"← 游记",
-    diary:"日记", plan:"原计划", diaryChip:"日记", diaryCount:(n)=>`已写 ${n} / 15 天日记`,
+    diary:"日记", plan:"原计划", openDay:"展开日记", openPlan:"展开计划", closeDay:"收起", diaryChip:"日记", diaryCount:(n)=>`已写 ${n} / 15 天日记`,
     lgRail:"火车", lgSea:"渡轮", lgNight:"夜车", lgHl:"亮点",
     hlLabel:"十个时刻", hlTitle:"旅程<em>亮点</em>",
     threadsLabel:"五条线索",
@@ -556,6 +583,7 @@ const store = {
 };
 let lang = store.get("lang") || ((navigator.language||"").toLowerCase().startsWith("zh") ? "zh" : "en");
 let filter = "all";
+const openDays = new Set();   // day numbers currently expanded
 const $ = s => document.querySelector(s);
 const checked = {};
 const savedChecks = store.get("checks") || {};
@@ -584,10 +612,24 @@ function reveal(id){
   });
 }
 
+// Open/close one day card in place (no re-render, so the animation plays).
+function toggleDay(n, force, scrollBack){
+  const el = document.getElementById("day-"+n); if (!el) return;
+  const open = force === undefined ? !openDays.has(n) : force;
+  open ? openDays.add(n) : openDays.delete(n);
+  el.classList.toggle("open", open);
+  const t = el.querySelector(".dtog"); t.setAttribute("aria-expanded", open);
+  const d = DAYS[n-1];
+  t.querySelector(".more").firstChild.textContent = (open ? T[lang].closeDay : (d.diary ? T[lang].openDay : T[lang].openPlan)) + " ";
+  if (!open) el.querySelectorAll(".ph").forEach(f => { f.classList.remove("in"); phIO && !REDUCED ? phIO.observe(f) : f.classList.add("in"); });
+  if (!open && scrollBack && el.getBoundingClientRect().top < 0) el.scrollIntoView({behavior: REDUCED ? "auto" : "smooth", block: "start"});
+}
+
 // Scroll to a day's card and flash it; clears a theme filter that would dim it.
 function goDay(n){
   let el = document.getElementById("day-"+n); if (!el) return;
   if (el.classList.contains("dim")) { filter = "all"; render(); el = document.getElementById("day-"+n); }
+  toggleDay(n, true);
   el.scrollIntoView({behavior: REDUCED ? "auto" : "smooth", block: "start"});
   el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
 }
@@ -628,9 +670,28 @@ function render(){
     const tags = d.tags.map(t => `<span class="tag t-${t}">${THEMES[t][lang]}</span>`).join("");
     const lis = d.b[lang].map(x => `<li>${x}</li>`).join("");
     const tr = d.tr ? `<div class="transit">${d.tr.map(x => `<div class="tr"><span class="mode ${x.m==="ferry"?"sea":""}">${T[lang].modes[x.m]||x.m}</span><span>${x.r}</span><span class="dur">${x.d}</span></div>`).join("")}</div>` : "";
-    const isToday = k === i+1;
-    return `<article class="day ${dim?"dim":""} ${isToday?"today":""} ${d.diary?"written":""}" id="day-${i+1}"><div class="dayhead"><span class="daynum">DAY ${String(i+1).padStart(2,"0")} · ${d.date[lang]}${isToday?`<span class="todaytag">${T[lang].todayTag}</span>`:""}</span><span class="place">${d.place}</span></div><h3>${d.t[lang]}</h3><div class="tags">${tags}</div>${d.diary ? diaryHTML(d, i) + `<details class="plan"><summary>${T[lang].plan}</summary><ul>${lis}</ul>${tr}</details>` : `<ul>${lis}</ul>${tr}`}</article>`;
+    const isToday = k === i+1, n = i+1, open = openDays.has(n);
+    const strip = h => h.replace(/<[^>]+>/g, "");
+    const ex = d.diary ? strip((d.diary[lang] || d.diary.en || [""])[0]) : strip(d.b[lang][0]);
+    const ps = d.photos || [];
+    const thumbs = ps.length ? `<div class="thumbs" aria-hidden="true">${ps.slice(0,3).map(p => `<img src="${p.src}" alt="" loading="lazy">`).join("")}${ps.length > 3 ? `<span class="more-n">+${ps.length-3}</span>` : ""}</div>` : "";
+    const body = d.diary ? diaryHTML(d, i) + `<details class="plan"><summary>${T[lang].plan}</summary><ul>${lis}</ul>${tr}</details>` : `<ul>${lis}</ul>${tr}`;
+    return `<article class="day ${dim?"dim":""} ${isToday?"today":""} ${d.diary?"written":""} ${open?"open":""}" id="day-${n}">
+      <div class="dtog" role="button" tabindex="0" aria-expanded="${open}" data-day="${n}">
+        <div class="dayhead"><span class="daynum">DAY ${String(n).padStart(2,"0")} · ${d.date[lang]}${isToday?`<span class="todaytag">${T[lang].todayTag}</span>`:""}</span><span class="place">${d.place}</span></div>
+        <h3>${d.t[lang]}</h3><div class="tags">${tags}</div>
+        <div class="teaser"><div><p class="ex">${ex}</p>${thumbs}</div></div>
+        <span class="more">${open ? T[lang].closeDay : (d.diary ? T[lang].openDay : T[lang].openPlan)} <i>▾</i></span>
+      </div>
+      <div class="fold"><div><div class="inner">${body}${d.diary ? `<button class="closebar" data-close="${n}">▴ ${T[lang].closeDay}</button>` : ""}</div></div></div>
+    </article>`;
   }).join("");
+
+  document.querySelectorAll(".dtog").forEach(t => {
+    t.onclick = () => toggleDay(+t.dataset.day);
+    t.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleDay(+t.dataset.day); } };
+  });
+  document.querySelectorAll("[data-close]").forEach(btn => btn.onclick = () => toggleDay(+btn.dataset.close, false, true));
 
   $("#plan").innerHTML = `<thead><tr><th>${T[lang].thLeg}</th><th>${T[lang].thMode}</th><th>${T[lang].thRoute}</th><th>${T[lang].thTime}</th></tr></thead><tbody>` +
     PLAN.map(p => `<tr><td class="t">${p.d}</td><td>${p.m[lang]}</td><td>${p.r}</td><td class="t">${p.t}</td></tr>`).join("") + `</tbody>`;
@@ -651,7 +712,7 @@ function render(){
   else if (k > DAYS.length) cd.textContent = T[lang].past + (written ? " · " + T[lang].diaryCount(written) : "");
   else {
     cd.innerHTML = `${k === 1 ? T[lang].today + " · " : ""}${T[lang].during(k, DAYS[k-1].place)} · <button type="button">${T[lang].jump}</button>`;
-    cd.querySelector("button").onclick = () => document.getElementById("day-"+k).scrollIntoView({behavior: REDUCED ? "auto" : "smooth", block:"center"});
+    cd.querySelector("button").onclick = () => goDay(k);
   }
 
   ["hls","threads","days","checks","food","notes"].forEach(reveal);
@@ -683,7 +744,7 @@ const phIO = "IntersectionObserver" in window ? new IntersectionObserver(es => e
 let phTick = false;
 addEventListener("scroll", () => { if (phTick) return; phTick = true; requestAnimationFrame(() => {
   phTick = false;
-  document.querySelectorAll(".ph:not(.in)").forEach(f => { if (f.getBoundingClientRect().top < innerHeight) { f.classList.add("in"); phIO && phIO.unobserve(f); } });
+  document.querySelectorAll(".day.open .ph:not(.in)").forEach(f => { if (f.getBoundingClientRect().top < innerHeight) { f.classList.add("in"); phIO && phIO.unobserve(f); } });
 }); }, {passive:true});
 function wirePhotos(){
   document.querySelectorAll(".ph").forEach(f => (REDUCED || !phIO) ? f.classList.add("in") : phIO.observe(f));
