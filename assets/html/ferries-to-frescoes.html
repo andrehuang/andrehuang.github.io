@@ -149,6 +149,20 @@ h2 em{font-style:italic;font-weight:400;color:var(--terra)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tag{color:#11161b}}
 .day ul{margin:6px 0 0;padding-left:1.15em}
 .day li{margin:3px 0}
+/* diary */
+.day.written{border-left:4px solid var(--terra)}
+.diary{margin:4px 0 6px}
+.diary .dlabel{font:700 .66rem Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--terra);margin-bottom:6px}
+.diary p{font-family:Fraunces,"Noto Serif SC",Georgia,serif;font-size:1.02rem;line-height:1.65;margin:0 0 .6em}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin:10px 0 4px}
+.photos figure{margin:0}
+.photos a{display:block;border-radius:10px;overflow:hidden;background:var(--chip)}
+.photos img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .4s}
+.photos a:hover img{transform:scale(1.04)}
+.photos figcaption{font-size:.76rem;color:var(--muted);margin-top:4px}
+details.plan{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+details.plan summary{cursor:pointer;font:600 .74rem Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+details.plan[open] summary{margin-bottom:4px}
 .transit{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px;display:flex;flex-direction:column;gap:6px}
 .tr{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:baseline;font-size:.88rem}
 .mode{font:600 .66rem Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--plum);white-space:nowrap}
@@ -287,6 +301,7 @@ const T = {
     title:"Ferries to <em>Frescoes</em>",
     lede:"Fifteen days out of the German grey: an overnight ferry to Palermo, a sleeper train that rolls onto a ship at Messina, and a slow climb back north through Florence and Munich. <span class='sub'>Two people, one dog, no flights.</span>",
     back:"← Travel",
+    diary:"Diary", plan:"The plan", diaryChip:"Diary", diaryCount:(n)=>`${n} of 15 days written up`,
     lgRail:"Train", lgSea:"Ferry", lgNight:"Night train", lgHl:"Highlight",
     hlLabel:"Ten moments", hlTitle:"Trip <em>highlights</em>",
     threadsLabel:"Five threads",
@@ -314,6 +329,7 @@ const T = {
     title:"从渡轮到<em>壁画</em>",
     lede:"十五天,逃离德国的灰色冬天:一夜渡轮到巴勒莫,一趟在墨西拿整列开上轮渡的卧铺夜车,再经佛罗伦萨、慕尼黑一路北上回家。<span class='sub'>两个人,一条狗,不坐飞机。</span>",
     back:"← 游记",
+    diary:"日记", plan:"原计划", diaryChip:"日记", diaryCount:(n)=>`已写 ${n} / 15 天日记`,
     lgRail:"火车", lgSea:"渡轮", lgNight:"夜车", lgHl:"亮点",
     hlLabel:"十个时刻", hlTitle:"旅程<em>亮点</em>",
     threadsLabel:"五条线索",
@@ -542,17 +558,18 @@ function render(){
     `<div class="thread"><b><span class="sw" style="background:${v.c}"></span>${v[lang]}</b>${v.d[lang]}</div>`).join("");
 
   $("#filters").innerHTML = [`<button class="chip" data-f="all" aria-pressed="${filter==="all"}">${T[lang].all}</button>`]
-    .concat(Object.entries(THEMES).map(([k,v]) => `<button class="chip" data-f="${k}" aria-pressed="${filter===k}">${v[lang]}</button>`)).join("");
+    .concat(Object.entries(THEMES).map(([k,v]) => `<button class="chip" data-f="${k}" aria-pressed="${filter===k}">${v[lang]}</button>`))
+    .concat(DAYS.some(d => d.diary) ? [`<button class="chip" data-f="diary" aria-pressed="${filter==="diary"}">✎ ${T[lang].diaryChip}</button>`] : []).join("");
   document.querySelectorAll(".chip").forEach(b => b.onclick = () => { filter = b.dataset.f; render(); });
 
   const k = tripDay();
   $("#days").innerHTML = DAYS.map((d,i) => {
-    const dim = filter !== "all" && !d.tags.includes(filter);
+    const dim = filter === "diary" ? !d.diary : (filter !== "all" && !d.tags.includes(filter));
     const tags = d.tags.map(t => `<span class="tag t-${t}">${THEMES[t][lang]}</span>`).join("");
     const lis = d.b[lang].map(x => `<li>${x}</li>`).join("");
     const tr = d.tr ? `<div class="transit">${d.tr.map(x => `<div class="tr"><span class="mode ${x.m==="ferry"?"sea":""}">${T[lang].modes[x.m]||x.m}</span><span>${x.r}</span><span class="dur">${x.d}</span></div>`).join("")}</div>` : "";
     const isToday = k === i+1;
-    return `<article class="day ${dim?"dim":""} ${isToday?"today":""}" id="day-${i+1}"><div class="dayhead"><span class="daynum">DAY ${String(i+1).padStart(2,"0")} · ${d.date[lang]}${isToday?`<span class="todaytag">${T[lang].todayTag}</span>`:""}</span><span class="place">${d.place}</span></div><h3>${d.t[lang]}</h3><div class="tags">${tags}</div><ul>${lis}</ul>${tr}</article>`;
+    return `<article class="day ${dim?"dim":""} ${isToday?"today":""} ${d.diary?"written":""}" id="day-${i+1}"><div class="dayhead"><span class="daynum">DAY ${String(i+1).padStart(2,"0")} · ${d.date[lang]}${isToday?`<span class="todaytag">${T[lang].todayTag}</span>`:""}</span><span class="place">${d.place}</span></div><h3>${d.t[lang]}</h3><div class="tags">${tags}</div>${d.diary ? diaryHTML(d) + `<details class="plan"><summary>${T[lang].plan}</summary><ul>${lis}</ul>${tr}</details>` : `<ul>${lis}</ul>${tr}`}</article>`;
   }).join("");
 
   $("#plan").innerHTML = `<thead><tr><th>${T[lang].thLeg}</th><th>${T[lang].thMode}</th><th>${T[lang].thRoute}</th><th>${T[lang].thTime}</th></tr></thead><tbody>` +
@@ -568,15 +585,23 @@ function render(){
   $("#notes").innerHTML = NOTES.map(x => `<div class="notecard"><b>${x.h[lang]}</b>${x[lang]}</div>`).join("");
 
   const cd = $("#countdown");
+  const written = DAYS.filter(d => d.diary).length;
   if (k < 0) cd.textContent = `${1-k} ${T[lang].days}`;
   else if (k === 0) cd.textContent = T[lang].day1;
-  else if (k > DAYS.length) cd.textContent = T[lang].past;
+  else if (k > DAYS.length) cd.textContent = T[lang].past + (written ? " · " + T[lang].diaryCount(written) : "");
   else {
     cd.innerHTML = `${k === 1 ? T[lang].today + " · " : ""}${T[lang].during(k, DAYS[k-1].place)} · <button type="button">${T[lang].jump}</button>`;
     cd.querySelector("button").onclick = () => document.getElementById("day-"+k).scrollIntoView({behavior: REDUCED ? "auto" : "smooth", block:"center"});
   }
 
   ["hls","threads","days","checks","food","notes"].forEach(reveal);
+}
+
+// A day's diary: paragraphs (bilingual) + optional photos [{src, cap:{en,zh}}].
+function diaryHTML(d){
+  const paras = (d.diary[lang] || d.diary.en || d.diary.zh || []).map(x => `<p>${x}</p>`).join("");
+  const ph = (d.photos || []).map(p => `<figure><a href="${p.src}" target="_blank" rel="noopener"><img src="${p.src}" alt="${(p.cap && (p.cap[lang]||p.cap.en)) || ""}" loading="lazy"></a>${p.cap ? `<figcaption>${p.cap[lang]||p.cap.en}</figcaption>` : ""}</figure>`).join("");
+  return `<div class="diary"><div class="dlabel">✎ ${T[lang].diary}</div>${paras}${ph ? `<div class="photos">${ph}</div>` : ""}</div>`;
 }
 
 // Stat tiles count up from zero once.
