@@ -356,8 +356,8 @@ const THEMES = {
 const DAYS = [
   {date:{en:"Fri · Dec 4",zh:"12月4日 · 周五"}, place:"Tübingen → Genova", tags:["rail","sea"],
    t:{en:"South to the sea",zh:"一路向南到海边"},
-   b:{en:["Leave Tübingen in the morning; the ferry gives hours of buffer.","Dinner in Genova, then to the port — check-in closes 2 h before departure (be there by 21:30).","Board GNV at 23:30: sea-view cabin, pets allowed."],
-      zh:["早上从 Tübingen 出发,离开船还有好几个小时的缓冲。","在 Genova 吃晚饭再去港口——登船手续开船前 2 小时截止(21:30 前到)。","23:30 登上 GNV:宠物友好海景舱。"]},
+   b:{en:["Leave Tübingen in the morning; the ferry gives hours of buffer.","Dinner in Genova, then to the port — GNV asks domestic passengers to arrive 2 h before (21:30); check-in closes 45 min before (22:45).","Board GNV at 23:30: sea-view cabin, pets allowed."],
+      zh:["早上从 Tübingen 出发,离开船还有好几个小时的缓冲。","在 Genova 吃晚饭再去港口——GNV 要求国内航线提前 2 小时到港(21:30),登船手续开船前 45 分钟截止(22:45)。","23:30 登上 GNV:宠物友好海景舱。"]},
    tr:[{m:"rail",r:"Tübingen → Genova",d:"≈9–10h"},{m:"ferry",r:"GNV · Genova → Palermo",d:"23:30 →"}]},
   {date:{en:"Sat · Dec 5",zh:"12月5日 · 周六"}, place:"Tyrrhenian Sea → Palermo", tags:["sea"],
    t:{en:"A day at sea",zh:"海上的一天"},
@@ -438,7 +438,7 @@ const PLAN = [
 ];
 
 const CHECKS = [
-  {id:"ferry", done:true, en:["GNV ferry · Genova → Palermo, Dec 4","Sea-view pet cabin. Muzzle at boarding; be at port by 21:30."], zh:["GNV 渡轮 · Genova → Palermo,12/4","海景宠物舱。登船戴口罩;21:30 前到港。"]},
+  {id:"ferry", done:true, en:["GNV ferry · Genova → Palermo, Dec 4","Sea-view pet cabin. Muzzle at boarding; arrive by 21:30, check-in closes 22:45."], zh:["GNV 渡轮 · Genova → Palermo,12/4","海景宠物舱。登船戴口罩;21:30 前到港,22:45 停止办理。"]},
   {id:"train1", done:true, en:["EC Zürich → Milano · IC Milano → Genova, Dec 4","Dog tickets on both."], zh:["EC Zürich → Milano · IC Milano → Genova,12/4","两段都要有狗票。"]},
   {id:"train0", en:["Tübingen → Zürich, Dec 4","Deutschlandticket to the border; Swiss leg separately. Dog: German regional ticket + SBB dog day pass (CHF 25)."], zh:["Tübingen → Zürich,12/4","Deutschlandticket 到边境,瑞士段单独买。狗:德国区域车狗票 + SBB 狗一日通票(CHF 25)。"]},
   {id:"icn", done:true, en:["Intercity Notte 1960 · Catania → Napoli, Dec 12","Relax double — full cabin. Economy + tiRimborso if offered. Dog ticket €1 (Saturday); if not bookable online, call centre or station."], zh:["Intercity Notte 1960 · Catania → Napoli,12/12","Relax 双人整间。Economy,有 tiRimborso 就加。狗票 €1(周六);网上加不了就打客服或到车站买。"]},
