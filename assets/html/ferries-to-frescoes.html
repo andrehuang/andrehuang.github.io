@@ -160,6 +160,7 @@ h2 em{font-style:italic;font-weight:400;color:var(--terra)}
 .diary{margin:4px 0 6px}
 .diary .dlabel{font:700 .66rem Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--terra);margin-bottom:6px}
 .diary p{font-family:Fraunces,"Noto Serif SC",Georgia,serif;font-size:1.02rem;line-height:1.65;margin:0 0 .6em}
+.diary p{clear:left}
 .diary p:first-of-type::first-letter{float:left;font-size:3.1em;line-height:.9;padding:.06em .1em 0 0;color:var(--terra);font-weight:600}
 /* photo rows woven between paragraphs: each row is justified, widths follow each photo's aspect ratio */
 .prow{display:flex;gap:10px;margin:16px 0 18px}
@@ -454,7 +455,20 @@ const DAYS = [
    t:{en:"A day at sea",zh:"海上的一天"},
    b:{en:["Nineteen and a half hours on the water; deck walks with Coco in the pet areas.","Dock in Palermo at 19:00 — straight to the apartment (late check-in arranged)."],
       zh:["在海上十九个半小时,带 Coco 在宠物区和外甲板散步。","19:00 抵达 Palermo,直接去公寓(提前约好晚到入住)。"]},
-   tr:[{m:"ferry",r:"→ Palermo",d:"19:00"}]},
+   tr:[{m:"ferry",r:"→ Palermo",d:"19:00"}],
+   diary:{
+     en:["After a whole day at sea we reached Palermo in the evening and checked in on Piazza Bellini, right in the middle of the old town.",
+         "Dinner was two minutes away at Bisso Bistrot by the Quattro Canti, sitting outside: pasta con le sarde, spaghettoni with bottarga and apple caponata, and a plate of caponata.",
+         "Afterwards we wandered the old town a little: lit-up shopfronts, alleys strung with lights, a seafood stall piled high, and squares full of people out on a Saturday night."],
+     zh:["在海上待了一整天，傍晚到了巴勒莫，住进老城正中心的 Piazza Bellini。",
+         "晚饭就在两分钟外、四首歌广场旁边的 Bisso Bistrot，坐在室外：沙丁鱼茴香面、鱼子苹果粗面，还有一盘 caponata。",
+         "吃完又在老城里稍微逛了逛：亮着灯的小店、挂满彩灯的小巷、堆得满满的海鲜摊，还有周六晚上坐满了人的广场。"]},
+   photos:[
+     {src:"/assets/img/travel/f2f-d02-church.jpg",at:2,g:0,r:.75,cap:{en:"An old-town church at night",zh:"夜里的老城教堂"}},
+     {src:"/assets/img/travel/f2f-d02-lattarini.jpg",at:2,g:0,r:.75,cap:{en:"Ai Lattarini, all lit up",zh:"亮着灯牌的 Ai Lattarini"}},
+     {src:"/assets/img/travel/f2f-d02-pescheria.jpg",at:2,g:1,r:1.333,cap:{en:"Pescheria da Andrè",zh:"Pescheria da Andrè 的海鲜摊"}},
+     {src:"/assets/img/travel/f2f-d02-alley.jpg",at:2,g:2,r:.75,cap:{en:"An alley hung with song lyrics",zh:"挂满歌词灯牌的小巷"}},
+     {src:"/assets/img/travel/f2f-d02-piazza.jpg",at:2,g:2,r:.75,cap:{en:"Saturday night in the old town",zh:"周六晚上的老城广场"}}]},
   {date:{en:"Sun · Dec 6",zh:"12月6日 · 周日"}, place:"Cefalù", tags:["rail","art","sea"],
    t:{en:"Cefalù by the coast line",zh:"沿海岸线去 Cefalù"},
    b:{en:["Day trip east along the coast: Norman cathedral with Byzantine mosaics, medieval lanes, the Rocca above the beach.","A winter sunset walk on the beach."],
@@ -730,11 +744,12 @@ function diaryHTML(d, di){
   const paras = d.diary[lang] || d.diary.en || d.diary.zh || [];
   const photos = d.photos || [];
   const cap = p => (p.cap && (p.cap[lang] || p.cap.en)) || "";
+  // photos after paragraph `at`; an optional `g` splits them into several rows
   const row = at => {
-    const g = photos.map((p,j) => ({p,j})).filter(x => (x.p.at ?? paras.length-1) === at);
-    if (!g.length) return "";
-    return `<div class="prow ${g.length===1?"solo":""}">` + g.map(({p,j},k) =>
-      `<figure class="ph" style="--r:${p.r||4/3};--k:${k}"><button data-lb="${di}:${j}" aria-label="${cap(p)}"><img src="${p.src}" alt="${cap(p)}" loading="lazy"></button>${cap(p)?`<figcaption>${cap(p)}</figcaption>`:""}</figure>`).join("") + `</div>`;
+    const all = photos.map((p,j) => ({p,j})).filter(x => (x.p.at ?? paras.length-1) === at);
+    const groups = [...new Set(all.map(x => x.p.g || 0))].map(g => all.filter(x => (x.p.g || 0) === g));
+    return groups.map(g => `<div class="prow ${g.length===1?"solo":""}">` + g.map(({p,j},k) =>
+      `<figure class="ph" style="--r:${p.r||4/3};--k:${k}"><button data-lb="${di}:${j}" aria-label="${cap(p)}"><img src="${p.src}" alt="${cap(p)}" loading="lazy"></button>${cap(p)?`<figcaption>${cap(p)}</figcaption>`:""}</figure>`).join("") + `</div>`).join("");
   };
   return `<div class="diary"><div class="dlabel">✎ ${T[lang].diary}</div>${paras.map((x,i) => `<p>${x}</p>` + row(i)).join("")}</div>`;
 }
