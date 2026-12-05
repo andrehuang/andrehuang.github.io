@@ -147,7 +147,7 @@ ninja.data = [{
               window.location.href = "/travel/peaks-to-porticoes/";
             },},{id: "travel-ferries-to-frescoes",
           title: 'Ferries to Frescoes',
-          description: "Fifteen days south by sea and rail, no flights — an overnight ferry to Palermo, a sleeper train that rolls onto a ship at Messina, and a slow climb back north through Florence and Munich. A planning notebook for December 4–18, 2026.",
+          description: "Sixteen days south by sea and rail, no flights — an overnight ferry to Palermo, a sleeper train that rolls onto a ship at Messina, and a slow climb back north through Florence and over the Alps to Innsbruck. A travel notebook for December 4–19, 2026.",
           section: "Travel",handler: () => {
               window.location.href = "/travel/ferries-to-frescoes/";
             },},{
