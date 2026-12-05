@@ -176,7 +176,7 @@ h2 em{font-style:italic;font-weight:400;color:var(--terra)}
 .ph.in img{transform:scale(1)}
 .ph.in figcaption{opacity:1}
 .ph.in button:hover img{transform:scale(1.035);transition-duration:.6s;transition-delay:0s}
-@media (max-width:560px){.prow{flex-wrap:wrap}.prow .ph{flex-basis:100%}.prow .ph img,.prow.solo .ph img{aspect-ratio:var(--r)}}
+@media (max-width:560px){.prow{gap:6px;margin:12px -4px 14px}.ph button,.ph.in button{border-radius:8px}.ph button{clip-path:inset(0 0 100% 0 round 8px)}.ph.in button{clip-path:inset(0 0 0 0 round 8px)}.prow.solo .ph img{aspect-ratio:var(--r)}.ph figcaption{font-size:.68rem;margin-top:4px}.ph figcaption::before{content:""}}
 /* lightbox */
 .lb{position:fixed;inset:0;z-index:50;background:rgba(12,16,20,.92);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .3s}
 .lb.open{opacity:1;pointer-events:auto}
