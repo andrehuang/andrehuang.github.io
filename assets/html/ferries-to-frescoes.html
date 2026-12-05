@@ -80,7 +80,6 @@ h1 em{display:inline-block;animation:bob 5s ease-in-out 1.2s infinite}
 .rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1),border-color .2s,filter .25s;transition-delay:calc(var(--i,0)*70ms)}
 .rv.in{opacity:1;transform:none}
 .day.rv.in.dim{opacity:.28}
-.hl.rv.in:hover{transform:translateY(-2px)}
 .day.today{border-color:var(--terra);box-shadow:0 0 0 2px var(--terra),var(--shadow)}
 .todaytag{font:700 .66rem Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--terra);color:var(--card);padding:2px 8px;border-radius:999px;margin-left:8px;animation:pop .5s both}
 .countdown button{font:inherit;color:inherit;background:none;border:0;border-bottom:1px dashed currentColor;padding:0;cursor:pointer}
@@ -112,18 +111,8 @@ h1 em{display:inline-block;animation:bob 5s ease-in-out 1.2s infinite}
 .legend i{display:inline-block;width:22px;height:0;border-top:3px solid var(--plum)}
 .legend i.s{border-top:3px dashed var(--sea)}.legend i.n{border-top:3px dotted var(--plum)}
 .legend b{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--citrus)}
-/* highlights */
-.hls{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:14px}
-.hl{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:30px 1fr;gap:10px;transition:border-color .2s}
-.hl:hover,.hl.on{border-color:var(--citrus)}
-.hl{cursor:pointer}.hl:focus-visible{outline:2px solid var(--citrus);outline-offset:2px}
-.hl .go{display:inline-block;margin-top:6px;font:600 .68rem Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--terra);transition:transform .2s}
-.hl:hover .go{transform:translateX(4px)}
 .day.flash{animation:flash 1.6s ease-out}
 @keyframes flash{0%,30%{box-shadow:0 0 0 3px var(--citrus),var(--shadow)}100%{box-shadow:var(--shadow)}}
-.hl .num{width:26px;height:26px;border-radius:50%;background:var(--citrus);color:#1e2a33;font:700 .8rem Inter,sans-serif;display:flex;align-items:center;justify-content:center}
-.hl h4{font-family:Fraunces,"Noto Serif SC",Georgia,serif;font-size:1.08rem;margin:0 0 4px;line-height:1.25}
-.hl p{margin:0;font-size:.88rem;color:var(--muted)}
 
 /* sections */
 section{padding:36px 0 8px}
@@ -271,6 +260,10 @@ footer{padding:40px 0 48px;text-align:center}
 #rcpCard h5{margin:10px 0 4px;font:700 .64rem Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--terra)}
 #rcpCard ul,#rcpCard ol{margin:0;padding-left:1.2em}
 #rcpCard li{margin:2px 0}
+#rcpCard .hlgo{margin-top:10px;font:600 .68rem Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--terra);background:none;border:0;padding:0;cursor:pointer}
+#rcpCard .hlgo:hover{text-decoration:underline}
+#rcpCard p{margin:0;font-size:.86rem;color:var(--muted)}
+.m-hl{cursor:pointer;outline:none}.m-hl:focus-visible circle{stroke:var(--terra);stroke-width:2.5}
 #rcpCard .tip{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);color:var(--muted);font-size:.76rem}
 </style>
 </head>
@@ -312,12 +305,6 @@ footer{padding:40px 0 48px;text-align:center}
       <div class="legend"><span><i></i><em data-i18n="lgRail"></em></span><span><i class="s"></i><em data-i18n="lgSea"></em></span><span><i class="n"></i><em data-i18n="lgNight"></em></span><span><b></b><em data-i18n="lgHl"></em></span></div>
     </div>
   </header>
-
-  <section>
-    <div class="label" data-i18n="hlLabel"></div>
-    <h2 data-i18n-html="hlTitle"></h2>
-    <div class="hls" id="hls"></div>
-  </section>
 
   <section>
     <div class="label" data-i18n="threadsLabel"></div>
@@ -369,7 +356,7 @@ const T = {
     lede:"Sixteen days out of the German grey: an overnight ferry to Palermo, a sleeper train that rolls onto a ship at Messina, and a slow climb back north through Florence and over the Alps to Innsbruck. <span class='sub'>Two people, one dog, no flights.</span>",
     back:"← Travel",
     diary:"Diary", plan:"The plan", openDay:"Read the day", openPlan:"Show the plan", closeDay:"Collapse", diaryChip:"Diary", diaryCount:(n)=>`${n} of ${DAYS.length} days written up`,
-    lgRail:"Train", lgSea:"Ferry", lgNight:"Night train", lgHl:"Highlight",
+    lgRail:"Train", lgSea:"Ferry", lgNight:"Night train", lgHl:"Highlights — hover or tap a number",
     hlLabel:"Ten moments", hlTitle:"Trip <em>highlights</em>",
     threadsLabel:"Five threads",
     threadsTitle:"Trace a <em>theme</em>",
@@ -397,7 +384,7 @@ const T = {
     lede:"十六天,逃离德国的灰色冬天:一夜渡轮到 Palermo,一趟在 Messina 整列开上轮渡的卧铺夜车,再经佛罗伦萨、翻过阿尔卑斯到因斯布鲁克,一路北上回家。<span class='sub'>两个人,一条狗,不坐飞机。</span>",
     back:"← 游记",
     diary:"日记", plan:"原计划", openDay:"展开日记", openPlan:"展开计划", closeDay:"收起", diaryChip:"日记", diaryCount:(n)=>`已写 ${n} / ${DAYS.length} 天日记`,
-    lgRail:"火车", lgSea:"渡轮", lgNight:"夜车", lgHl:"亮点",
+    lgRail:"火车", lgSea:"渡轮", lgNight:"夜车", lgHl:"亮点：鼠标放到数字上（手机点一下）",
     hlLabel:"十个时刻", hlTitle:"旅程<em>亮点</em>",
     threadsLabel:"五条线索",
     threadsTitle:"按<em>主题</em>看",
@@ -493,19 +480,19 @@ const DAYS = [
      {src:"/assets/img/travel/f2f-d02-pescheria.jpg",at:4,g:1,r:1.333,cap:{en:"Pescheria da Andrè",zh:"Pescheria da Andrè 的海鲜摊"}},
      {src:"/assets/img/travel/f2f-d02-alley.jpg",at:4,g:2,r:.75,cap:{en:"An alley hung with song lyrics",zh:"挂满歌词灯牌的小巷"}},
      {src:"/assets/img/travel/f2f-d02-piazza.jpg",at:4,g:2,r:.75,cap:{en:"Saturday night in the old town",zh:"周六晚上的老城广场"}}]},
-  {date:{en:"Sun · Dec 6",zh:"12月6日 · 周日"}, place:"Cefalù", tags:["rail","art","sea"],
-   t:{en:"Cefalù by the coast line",zh:"沿海岸线去 Cefalù"},
-   b:{en:["Day trip east along the coast: Norman cathedral with Byzantine mosaics, medieval lanes, the Rocca above the beach.","A winter sunset walk on the beach."],
-      zh:["沿海岸往东一日游:有拜占庭镶嵌画的诺曼大教堂、中世纪小巷、海滩上方的 Rocca 岩山。","冬日傍晚在海滩散步。"]},
+  {date:{en:"Sun · Dec 6",zh:"12月6日 · 周日"}, place:"Palermo", tags:["art","food","sea"],
+   t:{en:"Palermo, slowly",zh:"在 Palermo 慢慢逛"},
+   b:{en:["Early: the Cappella Palatina in the Norman Palace — Sunday hours are short (about 8:30–12:30; check before going).","Then a few minutes' walk to Ballarò, open on Sunday mornings until about 1–2 pm: buy food for dinner, snack on arancine and panelle. Afternoon: the cathedral.","At dusk, walk Coco along the sea at the Foro Italico, then cook at home."],
+      zh:["早上先去诺曼王宫里的 Cappella Palatina(周日只开上午,大约 8:30–12:30,出发前再查一下)。","再走几分钟到 Ballarò 市集(周日上午开到下午一两点):买晚饭的菜,顺便吃 arancine、panelle。下午去大教堂。","傍晚去 Foro Italico 海边遛 Coco,回家做饭。"]}},
+  {date:{en:"Mon · Dec 7",zh:"12月7日 · 周一"}, place:"Cefalù", tags:["rail","art","sea"],
+   t:{en:"A day trip out of town",zh:"出城一日游"},
+   b:{en:["Regional train east along the coast to Cefalù (about 1 h; Coco comes too): the Norman cathedral with its Byzantine mosaics, medieval lanes, the beach under the Rocca.","Or, without Coco: rent e-bikes and ride out to Mondello's beach, or up to Monreale's cathedral."],
+      zh:["坐区域火车沿海岸往东到 Cefalù(约 1 小时,带 Coco):有拜占庭镶嵌画的诺曼大教堂、中世纪小巷、Rocca 岩山下的海滩。","或者不带 Coco,租电动车骑去 Mondello 海滩,或者上山去 Monreale 大教堂。"]},
    tr:[{m:"regional",r:"Palermo ⇄ Cefalù",d:"≈1h"}]},
-  {date:{en:"Mon · Dec 7",zh:"12月7日 · 周一"}, place:"Palermo", tags:["food","art"],
-   t:{en:"Markets and the old city",zh:"市集与老城"},
-   b:{en:["Ballarò and Capo markets in the morning — shop for the kitchen.","Street food: arancine, panelle, sfincione.","Old town: Quattro Canti, the cathedral, Arab-Norman Palermo."],
-      zh:["上午逛 Ballarò 和 Capo 市集,买菜回去做饭。","街头小吃:arancine、panelle、sfincione。","老城:Quattro Canti、大教堂、阿拉伯–诺曼风格的 Palermo。"]}},
-  {date:{en:"Tue · Dec 8",zh:"12月8日 · 周二"}, place:"Palermo", tags:["festive","sea"],
+  {date:{en:"Tue · Dec 8",zh:"12月8日 · 周二"}, place:"Palermo", tags:["festive","food"],
    t:{en:"Immacolata",zh:"圣母无原罪节"},
-   b:{en:["National holiday — many shops shut; churches hold masses.","A slow day: the seafront, the old harbour, cooking at home."],
-      zh:["全国假日,很多店关门,教堂有弥撒。","慢慢过:海滨、老港口,回家做饭。"]}},
+   b:{en:["National holiday — many shops shut; churches hold masses.","See whether the Capo market is open in the morning (holiday hours vary); sfincione from a street stall.","Quattro Canti and La Martorana; cook at home in the evening."],
+      zh:["全国假日,很多店关门,教堂有弥撒。","上午去看看 Capo 市集开不开(节日营业时间不一定),在街边买块 sfincione。","Quattro Canti 和 La Martorana 教堂,晚上回家做饭。"]}},
   {date:{en:"Wed · Dec 9",zh:"12月9日 · 周三"}, place:"Palermo → Catania", tags:["rail"],
    t:{en:"Across the island",zh:"穿越岛屿"},
    b:{en:["Regional train through the interior (line reopened in September).","Evening in Catania's black-lava baroque centre."],
@@ -561,7 +548,7 @@ const DAYS = [
 const PLAN = [
   {d:"Dec 4", m:{en:"Rail",zh:"火车"}, r:"Tübingen → Genova", t:"≈9–10h"},
   {d:"Dec 4–5", m:{en:"Ferry · GNV",zh:"渡轮 · GNV"}, r:"Genova → Palermo", t:"23:30 → 19:00 (19h30)"},
-  {d:"Dec 6", m:{en:"Regional",zh:"区域车"}, r:"Palermo ⇄ Cefalù", t:"≈1h"},
+  {d:"Dec 7", m:{en:"Regional",zh:"区域车"}, r:"Palermo ⇄ Cefalù", t:"≈1h"},
   {d:"Dec 9", m:{en:"Regional",zh:"区域车"}, r:"Palermo → Catania", t:"≈2h30"},
   {d:"Dec 11", m:{en:"Regional",zh:"区域车"}, r:"Catania ⇄ Taormina", t:"≈1h"},
   {d:"Dec 12–13", m:{en:"Intercity Notte 1960",zh:"Intercity Notte 1960"}, r:"Catania → Napoli", t:"22:58 → 07:22"},
@@ -606,7 +593,7 @@ const NOTES = [
 
 const HL = [
   {en:["A night on the Tyrrhenian","Board in Genova at 23:30, wake up at sea, and spend a full day on deck before Palermo appears at dusk."], zh:["第勒尼安海上的一夜","23:30 在 Genova 登船,醒来已在海上,在甲板上待一整天,傍晚看着 Palermo 出现。"]},
-  {en:["Palermo's markets","Ballarò and Capo: arancine, panelle, sfincione — and everything you'll cook that night."], zh:["Palermo 的市集","Ballarò 和 Capo:arancine、panelle、sfincione,还有当晚要做的菜。"]},
+  {en:["Palermo, slowly","The gold mosaics of the Cappella Palatina, a Sunday morning at Ballarò, a walk by the sea with Coco, dinner cooked at home."], zh:["慢慢逛 Palermo","Cappella Palatina 的金色镶嵌画,周日上午的 Ballarò 市集,海边遛 Coco,回家做饭。"]},
   {en:["Cefalù's golden apse","A Norman cathedral with Byzantine mosaics, a beach beneath the Rocca."], zh:["Cefalù 的金色后殿","有拜占庭镶嵌画的诺曼大教堂,Rocca 岩山下的海滩。"]},
   {en:["Catania's fish market","La Pescheria in the morning, black-lava baroque streets, Etna on the skyline."], zh:["Catania 鱼市","早上的 La Pescheria,黑色火山石的巴洛克街道,天际线上的 Etna。"]},
   {en:["Taormina's Greek theatre","An ancient stage framed by the sea and the volcano — quiet in December."], zh:["陶尔米纳的希腊剧场","海与火山环绕的古代舞台,12 月很安静。"]},
@@ -617,7 +604,7 @@ const HL = [
   {en:["Christmas in Innsbruck","Two nights in the Alps: Glühwein under the Golden Roof, mountains right above the Old Town."], zh:["因斯布鲁克的圣诞","阿尔卑斯山里的两晚:黄金屋顶下的 Glühwein,老城头顶就是雪山。"]}
 ];
 // which day (1-based, in DAYS) each highlight belongs to
-const HL_DAY = [2,4,3,7,8,9,10,11,14,15];
+const HL_DAY = [2,3,4,7,8,9,10,11,14,15];
 
 const store = {
   get(k){ try{ return JSON.parse(localStorage.getItem("f2f:"+k)); }catch(e){ return null; } },
@@ -685,18 +672,7 @@ function render(){
 
   $("#stats").innerHTML = STATS.map(s => `<div class="stat"><b>${s.n}</b><span class="label">${s[lang]}</span></div>`).join("");
 
-  $("#hls").innerHTML = HL.map((x,i) => `<div class="hl" data-hl="${i+1}" role="link" tabindex="0"><span class="num">${i+1}</span><div><h4>${x[lang][0]}</h4><p>${x[lang][1]}</p><span class="go">${DAYS[HL_DAY[i]-1].date[lang]} →</span></div></div>`).join("");
-  document.querySelectorAll(".hl").forEach(c => {
-    const on = v => { c.classList.toggle("on", v); const m = document.querySelector(`.m-hl[data-hl="${c.dataset.hl}"]`); if (m) m.classList.toggle("on", v); };
-    c.onmouseenter = () => on(true); c.onmouseleave = () => on(false);
-    c.onclick = () => goDay(HL_DAY[c.dataset.hl-1]);
-    c.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); c.onclick(); } };
-  });
-  document.querySelectorAll(".m-hl").forEach(m => {
-    const card = () => document.querySelector(`.hl[data-hl="${m.dataset.hl}"]`);
-    m.style.cursor = "pointer";
-    m.onclick = () => { const c = card(); if (c) { c.scrollIntoView({behavior:"smooth", block:"center"}); c.classList.add("on"); setTimeout(()=>c.classList.remove("on"),1500); } };
-  });
+  document.querySelectorAll(".m-hl").forEach(m => { m.setAttribute("tabindex","0"); m.setAttribute("role","button"); m.setAttribute("aria-label", HL[m.dataset.hl-1][lang][0]); });
 
   $("#threads").innerHTML = Object.entries(THEMES).map(([k,v]) =>
     `<div class="thread"><b><span class="sw" style="background:${v.c}"></span>${v[lang]}</b>${v.d[lang]}</div>`).join("");
@@ -757,7 +733,7 @@ function render(){
     cd.querySelector("button").onclick = () => goDay(k);
   }
 
-  ["hls","threads","days","checks","food","notes"].forEach(reveal);
+  ["threads","days","checks","food","notes"].forEach(reveal);
   wirePhotos();
 }
 
@@ -949,11 +925,19 @@ const rcpCard = document.createElement("div"); rcpCard.id = "rcpCard"; rcpCard.s
 let rcpFor = null, rcpHide = 0;
 function rcpShow(el){
   clearTimeout(rcpHide);
+  if (el.matches(".m-hl")) {
+    if (rcpFor !== el) {
+      const i = el.dataset.hl - 1, x = HL[i][lang], d = DAYS[HL_DAY[i]-1];
+      rcpCard.innerHTML = `<div class="sub">${i+1} · ${d.date[lang]} · ${d.place}</div><h4>${x[0]}</h4><p>${x[1]}</p><button class="hlgo" data-day="${HL_DAY[i]}">${lang==="zh"?"看这一天":"See the day"} →</button>`;
+      rcpCard.setAttribute("aria-label", x[0]); if (rcpFor && rcpFor.classList) rcpFor.classList.remove("on"); rcpFor = el; el.classList.add("on");
+    }
+  } else {
   const r = RECIPES[el.dataset.r]; if (!r) return; const v = r[lang] || r.en;
   if (rcpFor !== el) {
     const L = lang === "zh" ? ["食材","做法"] : ["Ingredients","Method"];
     rcpCard.innerHTML = `<h4>${v.t}</h4><div class="sub">${v.sub}</div><h5>${L[0]}</h5><ul>${v.ing.map(x=>`<li>${x}</li>`).join("")}</ul><h5>${L[1]}</h5><ol>${v.steps.map(x=>`<li>${x}</li>`).join("")}</ol><div class="tip">${v.tip}</div>`;
-    rcpCard.setAttribute("aria-label", v.t); rcpFor = el; rcpCard.scrollTop = 0;
+    rcpCard.setAttribute("aria-label", v.t); if (rcpFor && rcpFor.classList) rcpFor.classList.remove("on"); rcpFor = el; rcpCard.scrollTop = 0;
+  }
   }
   // open on whichever side of the word has more room, and never cover the word
   const b = el.getBoundingClientRect(), below = innerHeight - b.bottom - 20, above = b.top - 20;
@@ -964,17 +948,19 @@ function rcpShow(el){
   rcpCard.style.left = left + "px"; rcpCard.style.top = (down ? b.bottom + 8 : b.top - h - 8) + "px";
   rcpCard.classList.add("on");
 }
-function rcpClose(){ rcpCard.classList.remove("on"); rcpFor = null; }
+function rcpClose(){ rcpCard.classList.remove("on"); if (rcpFor && rcpFor.matches(".m-hl")) rcpFor.classList.remove("on"); rcpFor = null; }
 const rcpSoon = () => { clearTimeout(rcpHide); rcpHide = setTimeout(rcpClose, 220); };
+const POP = ".rcp, .m-hl";
 let rcpTouch = false; // touch screens send fake mouse events after a tap; ignore them there
 addEventListener("pointerdown", e => { rcpTouch = e.pointerType !== "mouse"; }, true);
-document.addEventListener("mouseover", e => { if (rcpTouch) return; const el = e.target.closest(".rcp"); if (el) rcpShow(el); else if (e.target.closest("#rcpCard")) clearTimeout(rcpHide); });
-document.addEventListener("mouseout", e => { if (rcpTouch) return; if (e.target.closest(".rcp, #rcpCard") && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest(".rcp, #rcpCard"))) rcpSoon(); });
-document.addEventListener("focusin", e => { const el = e.target.closest(".rcp"); if (el) rcpShow(el); });
+document.addEventListener("mouseover", e => { if (rcpTouch) return; const el = e.target.closest(POP); if (el) rcpShow(el); else if (e.target.closest("#rcpCard")) clearTimeout(rcpHide); });
+document.addEventListener("mouseout", e => { if (rcpTouch) return; if (e.target.closest(POP+", #rcpCard") && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest(POP+", #rcpCard"))) rcpSoon(); });
+document.addEventListener("focusin", e => { const el = e.target.closest(POP); if (el) rcpShow(el); });
 let rcpWasOpen = false; // a tap fires mouseover before click, so remember the state from before the tap
-document.addEventListener("pointerdown", e => { const el = e.target.closest(".rcp"); rcpWasOpen = !!el && rcpFor === el && rcpCard.classList.contains("on"); }, true);
-document.addEventListener("click", e => { const el = e.target.closest(".rcp"); if (el) { e.preventDefault(); rcpWasOpen ? rcpClose() : rcpShow(el); } else if (!e.target.closest("#rcpCard")) rcpClose(); });
-document.addEventListener("keydown", e => { if (e.key === "Escape") rcpClose(); else if ((e.key === "Enter" || e.key === " ") && e.target.closest && e.target.closest(".rcp")) { e.preventDefault(); rcpShow(e.target.closest(".rcp")); } });
+document.addEventListener("pointerdown", e => { const el = e.target.closest(POP); rcpWasOpen = !!el && rcpFor === el && rcpCard.classList.contains("on"); }, true);
+document.addEventListener("click", e => { const el = e.target.closest(POP); const go = e.target.closest(".hlgo"); if (go) { rcpClose(); goDay(+go.dataset.day); return; }
+  if (el) { e.preventDefault(); if (el.matches(".m-hl") && !rcpTouch) { rcpClose(); goDay(HL_DAY[el.dataset.hl-1]); return; } rcpWasOpen ? rcpClose() : rcpShow(el); } else if (!e.target.closest("#rcpCard")) rcpClose(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") rcpClose(); else if ((e.key === "Enter" || e.key === " ") && e.target.closest && e.target.closest(POP)) { e.preventDefault(); const t = e.target.closest(POP); if (t.matches(".m-hl") && rcpFor === t) { rcpClose(); goDay(HL_DAY[t.dataset.hl-1]); } else rcpShow(t); } });
 // on scroll, keep the card with its word; close once the word leaves the screen
 addEventListener("scroll", () => { if (!rcpCard.classList.contains("on") || !rcpFor) return;
   const b = rcpFor.getBoundingClientRect(); if (b.bottom < 0 || b.top > innerHeight) rcpClose(); else rcpShow(rcpFor); }, {passive:true});
