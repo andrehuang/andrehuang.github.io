@@ -506,18 +506,18 @@ const DAYS = [
       zh:["9:15 皮蒂宫一楼大公珍宝馆的洛伦佐大展「Magnifico 1492」——单独的票,约 1–1.5 小时。","出来喝咖啡、逛 Oltrarno 的作坊;在 Santo Spirito 附近吃午饭。","约 13:45 用通票回皮蒂宫:帕拉蒂纳画廊和王室套房(约 1.5–2 小时,一次逛完)。波波里(16:30 关门)这次大概排不进去。","约 16:15 走上米开朗基罗广场看日落(约 16:40)。买 panforte、cantucci 路上吃;收拾行李。"]}},
   {date:{en:"Thu · Dec 17",zh:"12月17日 · 周四"}, place:"Firenze → Innsbruck", tags:["rail","festive"],
    t:{en:"Over the Brenner",zh:"翻越布伦纳"},
-   b:{en:["Frecce to Verona or Bologna, then the EC/Railjet up the Adige valley and over the Brenner (one change).","Arrive in Innsbruck in the afternoon; check in.","Evening at the Old Town Christmas market under the Golden Roof — Glühwein, Kiachl."],
-      zh:["先坐高铁到 Verona 或 Bologna,再换 EC/Railjet 沿阿迪杰河谷北上、翻过布伦纳山口(换乘一次)。","下午到因斯布鲁克,入住。","晚上逛老城黄金屋顶下的圣诞市集——Glühwein、Kiachl。"]},
-   tr:[{m:"rail",r:"Firenze → Innsbruck",d:"≈5–6h"}]},
+   b:{en:["10:36 train from Firenze, into Verona Porta Nuova at 12:08.","Nearly three hours in Verona: lunch, and a walk to the Arena (≈20 min from the station) if the bags allow.","14:58 on to Innsbruck, up the Adige valley and over the Brenner; arrive 18:32 and check in.","Evening at the Old Town Christmas market under the Golden Roof — Glühwein, Kiachl."],
+      zh:["10:36 从佛罗伦萨出发,12:08 到 Verona Porta Nuova。","在维罗纳有将近三个小时:吃午饭,行李方便的话走去古罗马竞技场(离车站约 20 分钟)。","14:58 继续去因斯布鲁克,沿阿迪杰河谷北上、翻过布伦纳山口;18:32 到,入住。","晚上逛老城黄金屋顶下的圣诞市集——Glühwein、Kiachl。"]},
+   tr:[{m:"rail",r:"Firenze → Verona",d:"10:36 → 12:08"},{m:"rail",r:"Verona → Innsbruck",d:"14:58 → 18:32"}]},
   {date:{en:"Fri · Dec 18",zh:"12月18日 · 周五"}, place:"Innsbruck", tags:["festive","food"],
    t:{en:"A day in the Alps",zh:"阿尔卑斯山里的一天"},
    b:{en:["Old Town: the Golden Roof, the Hofburg, the Hofkirche; a walk along the Inn with Coco.","If it's clear: the Nordkette cable car straight up from town (check the dog rules first).","Tyrolean dinner — Kaspressknödel, Gröstl; one more round of the Christmas markets."],
       zh:["老城:黄金屋顶、霍夫堡皇宫、宫廷教堂;带 Coco 沿因河散步。","天晴的话:从城里直接坐 Nordkette 缆车上山(先查好带狗规定)。","蒂罗尔晚饭——Kaspressknödel(奶酪丸子)、Gröstl(土豆炒肉);再逛一圈圣诞市集。"]}},
   {date:{en:"Sat · Dec 19",zh:"12月19日 · 周六"}, place:"Innsbruck → Tübingen", tags:["rail"],
    t:{en:"Home",zh:"回家"},
-   b:{en:["Railjet to München, then on home to Tübingen.","Dec 20 stays free as a buffer."],
-      zh:["坐 Railjet 到慕尼黑,再转车回图宾根。","12/20 留作缓冲。"]},
-   tr:[{m:"rail",r:"Innsbruck → München",d:"≈1h50"},{m:"rail",r:"München → Tübingen",d:"≈3h30–4h"}]}
+   b:{en:["10:42 Innsbruck → München (12:27); an hour to change.","13:28 München → Stuttgart (15:43), then the regional train home to Tübingen (≈1 h).","Dec 20 stays free as a buffer."],
+      zh:["10:42 因斯布鲁克 → 慕尼黑(12:27);换乘有一个小时。","13:28 慕尼黑 → 斯图加特(15:43),再坐区域车回图宾根(约 1 小时)。","12/20 留作缓冲。"]},
+   tr:[{m:"rail",r:"Innsbruck → München",d:"10:42 → 12:27"},{m:"rail",r:"München → Stuttgart",d:"13:28 → 15:43"},{m:"rail",r:"Stuttgart → Tübingen",d:"≈1h"}]}
 ];
 
 const PLAN = [
@@ -528,8 +528,8 @@ const PLAN = [
   {d:"Dec 11", m:{en:"Regional",zh:"区域车"}, r:"Catania ⇄ Taormina", t:"≈1h"},
   {d:"Dec 12–13", m:{en:"Intercity Notte 1960",zh:"Intercity Notte 1960"}, r:"Catania → Napoli", t:"22:58 → 07:22"},
   {d:"Dec 13", m:{en:"Frecciarossa",zh:"Frecciarossa"}, r:"Napoli → Firenze", t:"≈3h"},
-  {d:"Dec 17", m:{en:"Frecce + EC/Railjet",zh:"高铁 + EC/Railjet"}, r:"Firenze → Innsbruck", t:"≈5–6h"},
-  {d:"Dec 19", m:{en:"Railjet + ICE",zh:"Railjet + ICE"}, r:"Innsbruck → München → Tübingen", t:"≈6h"}
+  {d:"Dec 17", m:{en:"Rail",zh:"火车"}, r:"Firenze → Verona → Innsbruck", t:"10:36 → 18:32"},
+  {d:"Dec 19", m:{en:"Rail",zh:"火车"}, r:"Innsbruck → München → Stuttgart → Tübingen", t:"10:42 → ≈17:00"}
 ];
 
 const CHECKS = [
@@ -544,10 +544,10 @@ const CHECKS = [
   {id:"passepartout", done:true, en:["Uffizi Passepartout 5 days (€40) + Uffizi slot Tue Dec 15, 16:00 — booked","uffizi.it. Covers Uffizi, Pitti, Boboli; the Uffizi must be the first entry."], zh:["乌菲兹 5 日通票(€40)+ 乌菲兹时段 12/15 周二 16:00——已订","uffizi.it。含乌菲兹、皮蒂宫、波波里;第一次必须用来进乌菲兹。"]},
   {id:"magnifico", done:true, en:["'Magnifico 1492' at Palazzo Pitti, Wed Dec 16, 9:15 — booked (€15 ×2; show the Passepartout at the door)","uffizi.it. €18, or €15 with the Passepartout — not included in it."], zh:["皮蒂宫洛伦佐大展「Magnifico 1492」,12/16 周三 9:15——已订(€15 ×2;进场出示通票)","uffizi.it。€18,持通票 €15——不含在通票里。"]},
   {id:"pv-tower", en:["Torre di Arnolfo, Mon Dec 14 — book the day before","Closed in rain, so check the forecast first. €20."], zh:["Arnolfo 塔,12/14 周一——前一天再订","下雨关塔,先看天气预报。€20。"]},
-  {id:"innsbruck", en:["Stay · Innsbruck, Dec 17–18 (2 nights)","Dog-friendly, walkable to the Old Town and the station."], zh:["住宿 · 因斯布鲁克,12/17–18(2 晚)","可带狗,步行可到老城和火车站。"]},
+  {id:"innsbruck", done:true, en:["Stay · Innsbruck, Dec 17–18 (2 nights) — booked","Dog-friendly, walkable to the Old Town and the station."], zh:["住宿 · 因斯布鲁克,12/17–18(2 晚)——已订","可带狗,步行可到老城和火车站。"]},
   {id:"pc", en:["Regional · Palermo → Catania, Dec 9","Buy close to the date. Dog €5. Non-refundable."], zh:["区域车 · Palermo → Catania,12/9","临近再买。狗票 €5。不能退。"]},
   {id:"nf", en:["Frecciarossa · Napoli → Firenze, Dec 13","Opens after the timetable change. Economy (one change allowed). Dog €5; not in Quiet Zone."], zh:["Frecciarossa · Napoli → Firenze,12/13","时刻表切换后开放。买 Economy(可改一次)。狗票 €5;不能坐安静车厢。"]},
-  {id:"fm", en:["Firenze → Innsbruck, Dec 17 · Innsbruck → München → Tübingen, Dec 19","bahn.de Sparpreis (Europa). Dog tickets: Trenitalia €5, ÖBB half fare (muzzle on Railjet), DB child fare."], zh:["Firenze → Innsbruck,12/17 · Innsbruck → München → Tübingen,12/19","bahn.de Sparpreis(Europa)。狗票:Trenitalia €5、ÖBB 半价(Railjet 上戴口罩)、DB 按儿童票。"]}
+  {id:"fm", done:true, en:["Firenze → Verona → Innsbruck, Dec 17 · Innsbruck → München → Stuttgart, Dec 19 — booked","bahn.de Sparpreis (Europa). Dog tickets: Trenitalia €5, ÖBB half fare (muzzle on Railjet), DB child fare."], zh:["佛罗伦萨 → 维罗纳 → 因斯布鲁克,12/17 · 因斯布鲁克 → 慕尼黑 → 斯图加特,12/19——已订","bahn.de Sparpreis(Europa)。狗票:Trenitalia €5、ÖBB 半价(Railjet 上戴口罩)、DB 按儿童票。"]}
 ];
 
 const FOOD = [
