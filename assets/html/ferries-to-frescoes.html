@@ -260,6 +260,18 @@ footer{padding:40px 0 48px;text-align:center}
 @media (max-width:560px){
   .stats{grid-template-columns:repeat(2,1fr)}
 }
+/* recipe popover on a word in the diary */
+.rcp{border-bottom:1.5px dotted var(--terra);cursor:help;white-space:nowrap}
+.rcp::after{content:"";display:inline-block;width:.9em;height:.9em;margin-left:3px;vertical-align:-.08em;background:var(--terra);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z M7 20a3 3 0 0 1-3-3' fill='none' stroke='black' stroke-width='2'/%3E%3Cpath d='M8 8h6M8 12h6' stroke='black' stroke-width='2'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z M7 20a3 3 0 0 1-3-3' fill='none' stroke='black' stroke-width='2'/%3E%3Cpath d='M8 8h6M8 12h6' stroke='black' stroke-width='2'/%3E%3C/svg%3E") center/contain no-repeat}
+.rcp:focus-visible{outline:2px solid var(--terra);outline-offset:2px;border-radius:3px}
+#rcpCard{position:fixed;z-index:40;width:min(360px,calc(100vw - 24px));max-height:min(72vh,560px);overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 40px rgba(30,42,51,.22);padding:14px 16px 12px;font:.84rem/1.5 Inter,system-ui,"PingFang SC","Noto Sans SC",sans-serif;opacity:0;transform:translateY(6px);pointer-events:none;transition:opacity .18s,transform .18s}
+#rcpCard.on{opacity:1;transform:none;pointer-events:auto}
+#rcpCard h4{margin:0 0 2px;font:600 1.05rem Fraunces,"Noto Serif SC",Georgia,serif}
+#rcpCard .sub{color:var(--muted);font-size:.76rem;margin-bottom:8px}
+#rcpCard h5{margin:10px 0 4px;font:700 .64rem Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--terra)}
+#rcpCard ul,#rcpCard ol{margin:0;padding-left:1.2em}
+#rcpCard li{margin:2px 0}
+#rcpCard .tip{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);color:var(--muted);font-size:.76rem}
 </style>
 </head>
 <body>
@@ -460,13 +472,13 @@ const DAYS = [
      en:["We spent the whole day on the ship. With no internet, we just read and slept — slept a lot, in fact, and only then realised how much tiredness had built up in our bodies lately. Even a full day of rest probably got us only 30% of the way back. In Palermo, the resting continues.",
          "We also played a little game on the ship: taking photos with a yellow mood, and photos with a red mood.",
          "After a whole day at sea we reached Palermo in the evening and checked in on Piazza Bellini, right in the middle of the old town.",
-         "Dinner was two minutes away at Bisso Bistrot by the Quattro Canti, sitting outside: pasta con le sarde, spaghettoni with bottarga and apple caponata, and a plate of caponata.",
-         "Afterwards we wandered the old town a little: lit-up shopfronts, alleys strung with lights, a seafood stall piled high, and squares full of people out on a Saturday night."],
+         "Dinner was two minutes away at Bisso Bistrot by the Quattro Canti, sitting outside: pasta con le sarde, spaghettoni with bottarga and apple caponata, and a plate of caponata. The <span class='rcp' data-r='caponata' tabindex='0' role='button' aria-haspopup='dialog'>caponata</span> was fresh and sweet — we want to recreate it once we are home. The spaghettoni with bottarga and apple was intensely, wonderfully savoury; we wiped the plate clean.",
+         "Afterwards we wandered the old town a little: lit-up shopfronts, alleys strung with lights, a seafood stall piled high, and squares full of people out on a Saturday night. The battered streets were bustling, a taste of Sicily's roughness and its energy."],
      zh:["今天白天一天都在船上。因为断网，我们就一直读书、睡觉——睡了很多很多觉，这才发现最近其实身体里攒了不少疲惫。今天就算一直休息，可能也只是恢复了30%吧。到了 Palermo，还是要接着休息。",
          "我们在船上还玩了一个游戏：拍“黄色氛围感”和“红色氛围感”的照片。",
          "在海上待了一整天，傍晚到了 Palermo，住进老城正中心的 Piazza Bellini。",
-         "晚饭就在两分钟外、Quattro Canti 旁边的 Bisso Bistrot，坐在室外：沙丁鱼茴香面、鱼子苹果粗面，还有一盘 caponata。",
-         "吃完又在老城里稍微逛了逛：亮着灯的小店、挂满彩灯的小巷、堆得满满的海鲜摊，还有周六晚上坐满了人的广场。"]},
+         "晚饭就在两分钟外、Quattro Canti 旁边的 Bisso Bistrot，坐在室外：沙丁鱼茴香面、鱼子苹果粗面，还有一盘 caponata。<span class='rcp' data-r='caponata' tabindex='0' role='button' aria-haspopup='dialog'>caponata</span> 鲜甜可口，我们打算回去以后自己复刻。鱼子苹果粗面特别特别鲜，特别好吃，最后被我们吃了个光盘。",
+         "吃完又在老城里稍微逛了逛：亮着灯的小店、挂满彩灯的小巷、堆得满满的海鲜摊，还有周六晚上坐满了人的广场。破破的马路上熙熙攘攘，让人体验到西西里的一些粗糙与活力。"]},
    photos:[
      {src:"/assets/img/travel/f2f-d02-deck.jpg",at:0,r:.75,cap:{en:"Sun and puddles on deck",zh:"甲板上的阳光和水洼"}},
      {src:"/assets/img/travel/f2f-d02-coco-bed.jpg",at:0,r:1.333,cap:{en:"After much pleading, Coco's scheme pays off: up on the bed",zh:"Coco 在软磨硬泡下计谋得逞，上了床"}},
@@ -920,6 +932,53 @@ function animateMap(){
 $("#lang-en").onclick = () => { lang = "en"; store.set("lang", lang); render(); };
 $("#lang-zh").onclick = () => { lang = "zh"; store.set("lang", lang); render(); };
 { const k0 = tripDay(); if (k0 >= 1 && k0 <= DAYS.length) openDays.add(k0); }  // today starts open
+// Recipes behind a dotted word in the diary: hover (or tap / focus) shows a card.
+const RECIPES = {
+  caponata: {
+    en:{t:"Caponata (Palermo style)", sub:"Classic Sicilian sweet-and-sour aubergine · serves 4 · about 1 h, plus resting. A traditional recipe, not Bisso's own.",
+      ing:["2 aubergines (about 700 g), in 2 cm cubes","2 celery stalks, in 1–2 cm pieces","1 onion, chopped","300 g tomato passata (or 4 ripe tomatoes, chopped)","50 g green olives, pitted and halved","2 tbsp capers, rinsed","1–2 tbsp pine nuts (optional)","50 ml white wine vinegar","1–2 tbsp sugar","A handful of basil; plenty of olive oil; salt"],
+      steps:["Salt the aubergine cubes, leave 30 min in a colander, then pat dry.","Fry them in plenty of olive oil until golden on all sides; drain on paper. (Lighter: toss with oil and roast at 220 °C for about 25 min.)","Blanch the celery for 2 min, drain, and fry briefly in a little oil.","Soften the onion in olive oil, add the tomato and simmer 10 min.","Stir in the celery, olives, capers and pine nuts, then the aubergine.","Dissolve the sugar in the vinegar, pour it over and cook 2–3 min until the sharp vinegar smell fades.","Off the heat, tear in the basil. Rest at least a few hours, ideally overnight; serve at room temperature."],
+      tip:"Taste and balance sugar and vinegar at the end: it should be both sweet and tangy. It keeps 3–4 days in the fridge and gets better."},
+    zh:{t:"Caponata（Palermo 做法）", sub:"西西里经典酸甜茄子 · 4 人份 · 约 1 小时，另需静置。这是传统做法，不是 Bisso 的独家配方。",
+      ing:["茄子 2 个（约 700 g），切 2 cm 小块","西芹 2 根，切 1–2 cm 段","洋葱 1 个，切碎","番茄泥 300 g（或熟番茄 4 个切碎）","绿橄榄 50 g，去核对半切","酸豆（capers）2 大勺，冲洗","松子 1–2 大勺（可选）","白葡萄酒醋 50 ml","糖 1–2 大勺","罗勒一把，橄榄油多一些，盐"],
+      steps:["茄子块撒盐，放在沥水篮里 30 分钟，再用厨房纸吸干。","用较多橄榄油把茄子煎炸到各面金黄，捞出吸油。（想清淡一点：拌油后 220 °C 烤约 25 分钟。）","西芹焯水 2 分钟，沥干，用少许油略炒。","橄榄油炒软洋葱，加番茄泥小火煮 10 分钟。","加入西芹、橄榄、酸豆和松子，再放回茄子拌匀。","糖溶进醋里倒入，煮 2–3 分钟，等醋的冲味散掉。","关火，撕入罗勒。至少静置几个小时，最好过夜，常温吃。"],
+      tip:"最后尝一下，调整糖和醋：要又甜又酸。冷藏可放 3–4 天，越放越好吃。"}
+  }
+};
+const rcpCard = document.createElement("div"); rcpCard.id = "rcpCard"; rcpCard.setAttribute("role","dialog"); document.body.appendChild(rcpCard);
+let rcpFor = null, rcpHide = 0;
+function rcpShow(el){
+  clearTimeout(rcpHide);
+  const r = RECIPES[el.dataset.r]; if (!r) return; const v = r[lang] || r.en;
+  if (rcpFor !== el) {
+    const L = lang === "zh" ? ["食材","做法"] : ["Ingredients","Method"];
+    rcpCard.innerHTML = `<h4>${v.t}</h4><div class="sub">${v.sub}</div><h5>${L[0]}</h5><ul>${v.ing.map(x=>`<li>${x}</li>`).join("")}</ul><h5>${L[1]}</h5><ol>${v.steps.map(x=>`<li>${x}</li>`).join("")}</ol><div class="tip">${v.tip}</div>`;
+    rcpCard.setAttribute("aria-label", v.t); rcpFor = el; rcpCard.scrollTop = 0;
+  }
+  // open on whichever side of the word has more room, and never cover the word
+  const b = el.getBoundingClientRect(), below = innerHeight - b.bottom - 20, above = b.top - 20;
+  const down = below >= Math.min(rcpCard.scrollHeight, 420) || below >= above;
+  rcpCard.style.maxHeight = Math.max(160, Math.min(down ? below : above, 560)) + "px";
+  const w = rcpCard.offsetWidth, h = rcpCard.offsetHeight;
+  const left = Math.max(12, Math.min(innerWidth - w - 12, b.left + b.width/2 - w/2));
+  rcpCard.style.left = left + "px"; rcpCard.style.top = (down ? b.bottom + 8 : b.top - h - 8) + "px";
+  rcpCard.classList.add("on");
+}
+function rcpClose(){ rcpCard.classList.remove("on"); rcpFor = null; }
+const rcpSoon = () => { clearTimeout(rcpHide); rcpHide = setTimeout(rcpClose, 220); };
+let rcpTouch = false; // touch screens send fake mouse events after a tap; ignore them there
+addEventListener("pointerdown", e => { rcpTouch = e.pointerType !== "mouse"; }, true);
+document.addEventListener("mouseover", e => { if (rcpTouch) return; const el = e.target.closest(".rcp"); if (el) rcpShow(el); else if (e.target.closest("#rcpCard")) clearTimeout(rcpHide); });
+document.addEventListener("mouseout", e => { if (rcpTouch) return; if (e.target.closest(".rcp, #rcpCard") && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest(".rcp, #rcpCard"))) rcpSoon(); });
+document.addEventListener("focusin", e => { const el = e.target.closest(".rcp"); if (el) rcpShow(el); });
+let rcpWasOpen = false; // a tap fires mouseover before click, so remember the state from before the tap
+document.addEventListener("pointerdown", e => { const el = e.target.closest(".rcp"); rcpWasOpen = !!el && rcpFor === el && rcpCard.classList.contains("on"); }, true);
+document.addEventListener("click", e => { const el = e.target.closest(".rcp"); if (el) { e.preventDefault(); rcpWasOpen ? rcpClose() : rcpShow(el); } else if (!e.target.closest("#rcpCard")) rcpClose(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") rcpClose(); else if ((e.key === "Enter" || e.key === " ") && e.target.closest && e.target.closest(".rcp")) { e.preventDefault(); rcpShow(e.target.closest(".rcp")); } });
+// on scroll, keep the card with its word; close once the word leaves the screen
+addEventListener("scroll", () => { if (!rcpCard.classList.contains("on") || !rcpFor) return;
+  const b = rcpFor.getBoundingClientRect(); if (b.bottom < 0 || b.top > innerHeight) rcpClose(); else rcpShow(rcpFor); }, {passive:true});
+
 render();
 countUp();
 animateMap();
