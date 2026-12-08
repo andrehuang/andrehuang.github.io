@@ -156,8 +156,6 @@ h2 em{font-style:italic;font-weight:400;color:var(--terra)}
 .ph{margin:0;flex:var(--r) 1 0;min-width:0;opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--k,0)*140ms)}
 .ph button{all:unset;display:block;width:100%;cursor:zoom-in;border-radius:12px;overflow:hidden;background:var(--chip);clip-path:inset(0 0 100% 0 round 12px);transition:clip-path 1.1s cubic-bezier(.65,0,.25,1);transition-delay:calc(var(--k,0)*140ms + 80ms);box-shadow:0 2px 6px rgba(30,42,51,.08),0 12px 30px rgba(30,42,51,.10)}
 .ph button:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
-.ph .vbox{border-radius:12px;overflow:hidden;background:#000;box-shadow:0 2px 6px rgba(30,42,51,.08),0 12px 30px rgba(30,42,51,.10)}
-.ph video{display:block;width:100%;aspect-ratio:var(--r);object-fit:cover}
 .ph img{display:block;width:100%;aspect-ratio:var(--r);object-fit:cover;transform:scale(1.12);transition:transform 2.4s cubic-bezier(.2,.7,.2,1),filter .4s;transition-delay:calc(var(--k,0)*140ms)}
 .prow.solo .ph img{aspect-ratio:16/10}
 .ph figcaption{font:italic .8rem/1.4 Fraunces,"Noto Serif SC",Georgia,serif;color:var(--muted);margin-top:7px;padding-left:2px;opacity:0;transition:opacity .6s ease;transition-delay:calc(var(--k,0)*140ms + .9s)}
@@ -641,8 +639,7 @@ const DAYS = [
      {src:"/assets/img/travel/f2f-d05-bearers-lapa.jpg",at:10,g:0,r:0.75,cap:{en:"Shoulder to shoulder under the float",zh:"肩并肩扛起圣像"}},
      {src:"/assets/img/travel/f2f-d05-madonna-street.jpg",at:10,g:0,r:0.75,cap:{en:"Under the festival lights",zh:"节日灯饰下"}},
      {src:"/assets/img/travel/f2f-d05-avemaria.jpg",at:10,g:1,r:0.75,cap:{en:"“Ave Maria” in lights",zh:"「Ave Maria」灯牌"}},
-     {src:"/assets/img/travel/f2f-d05-sanfrancesco.jpg",at:10,g:1,r:0.75,cap:{en:"Back at San Francesco d’Assisi, under scaffolding",zh:"回到搭着脚手架的 San Francesco d’Assisi"}},
-     {src:"/assets/img/travel/f2f-d05-procession-poster.jpg",v:"/assets/img/travel/f2f-d05-procession.mp4",at:10,g:1,r:0.5625,cap:{en:"The last stretch, with the band (video)",zh:"最后一段，乐队还在演奏（视频）"}}]},
+     {src:"/assets/img/travel/f2f-d05-sanfrancesco.jpg",at:10,g:1,r:0.75,cap:{en:"Back at San Francesco d’Assisi, under scaffolding",zh:"回到搭着脚手架的 San Francesco d’Assisi"}}]},
   {date:{en:"Wed · Dec 9",zh:"12月9日 · 周三"}, place:"Palermo → Catania", tags:["rail"],
    t:{en:"Across the island",zh:"穿越岛屿"},
    b:{en:["Regional train through the interior (line reopened in September).","Evening in Catania's black-lava baroque centre."],
@@ -898,7 +895,7 @@ function diaryHTML(d, di){
     const all = photos.map((p,j) => ({p,j})).filter(x => (x.p.at ?? paras.length-1) === at);
     const groups = [...new Set(all.map(x => x.p.g || 0))].map(g => all.filter(x => (x.p.g || 0) === g));
     return groups.map(g => { const sr = g.reduce((t,{p}) => t + (p.r||4/3), 0); return `<div class="prow ${g.length===1?"solo":""}"${g.length>1&&sr<2.2?` style="max-width:${Math.round(sr*360)}px;margin-left:auto;margin-right:auto"`:""}>` + g.map(({p,j},k) =>
-      `<figure class="ph" style="--r:${p.r||4/3};--k:${k}">${p.v?`<div class="vbox"><video src="${p.v}" poster="${p.src}" controls playsinline preload="none" aria-label="${cap(p)}"></video></div>`:`<button data-lb="${di}:${j}" aria-label="${cap(p)}"><img src="${p.src}" alt="${cap(p)}" loading="lazy"></button>`}${cap(p)?`<figcaption>${cap(p)}</figcaption>`:""}</figure>`).join("") + `</div>`; }).join("");
+      `<figure class="ph" style="--r:${p.r||4/3};--k:${k}"><button data-lb="${di}:${j}" aria-label="${cap(p)}"><img src="${p.src}" alt="${cap(p)}" loading="lazy"></button>${cap(p)?`<figcaption>${cap(p)}</figcaption>`:""}</figure>`).join("") + `</div>`; }).join("");
   };
   return `<div class="diary"><div class="dlabel">✎ ${T[lang].diary}</div>${paras.map((x,i) => `<p>${x}</p>` + row(i)).join("")}</div>`;
 }
@@ -928,12 +925,12 @@ function lbShow(){
   const c = (p.cap && (p.cap[lang] || p.cap.en)) || "";
   setTimeout(() => { img.onload = () => img.classList.add("show"); img.src = p.src; img.alt = c; if (img.complete) img.classList.add("show"); }, REDUCED ? 0 : 120);
   lb.querySelector("figcaption").textContent = c;
-  const st = ps.filter(q => !q.v); lb.querySelector(".n").textContent = `${st.indexOf(p)+1} / ${st.length}`;
+  lb.querySelector(".n").textContent = `${lbIdx+1} / ${ps.length}`;
   lb.querySelector(".pv").style.display = lb.querySelector(".nx").style.display = ps.length > 1 ? "" : "none";
 }
 function lbOpen(di, j){ lbDay = di; lbIdx = j; lb.classList.add("open"); lbShow(); lb.querySelector(".x").focus(); }
 function lbClose(){ lb.classList.remove("open"); lbDay = null; }
-function lbStep(n){ const ps = DAYS[lbDay].photos, L = ps.length; do { lbIdx = (lbIdx + n + L) % L; } while (ps[lbIdx].v); lbShow(); }
+function lbStep(n){ const L = DAYS[lbDay].photos.length; lbIdx = (lbIdx + n + L) % L; lbShow(); }
 lb.querySelector(".x").onclick = lbClose;
 lb.querySelector(".pv").onclick = e => { e.stopPropagation(); lbStep(-1); };
 lb.querySelector(".nx").onclick = e => { e.stopPropagation(); lbStep(1); };
