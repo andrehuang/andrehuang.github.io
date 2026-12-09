@@ -820,6 +820,7 @@ function toggleDay(n, force, scrollBack){
   const open = force === undefined ? !openDays.has(n) : force;
   open ? openDays.add(n) : openDays.delete(n);
   el.classList.toggle("open", open);
+  if (open) loadDayPhotos(el);
   const t = el.querySelector(".dtog"); t.setAttribute("aria-expanded", open);
   const d = DAYS[n-1];
   t.querySelector(".more").firstChild.textContent = (open ? T[lang].closeDay : (d.diary ? T[lang].openDay : T[lang].openPlan)) + " ";
@@ -865,7 +866,7 @@ function render(){
     const strip = h => h.replace(/<[^>]+>/g, "");
     const ex = d.diary ? strip((d.diary[lang] || d.diary.en || [""])[0]) : strip(d.b[lang][0]);
     const ps = d.photos || [];
-    const thumbs = ps.length ? `<div class="thumbs" aria-hidden="true">${ps.slice(0,3).map(p => `<img src="${p.src}" alt="" loading="lazy">`).join("")}${ps.length > 3 ? `<span class="more-n">+${ps.length-3}</span>` : ""}</div>` : "";
+    const thumbs = ps.length ? `<div class="thumbs" aria-hidden="true">${ps.slice(0,3).map(p => `<img src="${thumbSrc(p.src)}" data-full="${p.src}" alt="" loading="lazy" onerror="if(this.dataset.full&&this.src.indexOf(this.dataset.full)<0)this.src=this.dataset.full">`).join("")}${ps.length > 3 ? `<span class="more-n">+${ps.length-3}</span>` : ""}</div>` : "";
     const body = d.diary ? diaryHTML(d, i) + `<details class="plan"><summary>${T[lang].plan}</summary><ul>${lis}</ul>${tr}</details>` : `<ul>${lis}</ul>${tr}`;
     return `<article class="day ${dim?"dim":""} ${isToday?"today":""} ${d.diary?"written":""} ${open?"open":""}" id="day-${n}">
       <div class="dtog" role="button" tabindex="0" aria-expanded="${open}" data-day="${n}">
@@ -907,6 +908,7 @@ function render(){
   }
 
   ["threads","days","checks","food","notes"].forEach(reveal);
+  document.querySelectorAll(".day.open").forEach(loadDayPhotos);
   wirePhotos();
 }
 
@@ -922,10 +924,18 @@ function diaryHTML(d, di){
     const all = photos.map((p,j) => ({p,j})).filter(x => (x.p.at ?? paras.length-1) === at);
     const groups = [...new Set(all.map(x => x.p.g || 0))].map(g => all.filter(x => (x.p.g || 0) === g));
     return groups.map(g => { const sr = g.reduce((t,{p}) => t + (p.r||4/3), 0); return `<div class="prow ${g.length===1?"solo":""}"${g.length>1&&sr<2.2?` style="max-width:${Math.round(sr*360)}px;margin-left:auto;margin-right:auto"`:""}>` + g.map(({p,j},k) =>
-      `<figure class="ph" style="--r:${p.r||4/3};--k:${k}"><button data-lb="${di}:${j}" aria-label="${cap(p)}"><img src="${p.src}" alt="${cap(p)}" loading="lazy"></button>${cap(p)?`<figcaption>${cap(p)}</figcaption>`:""}</figure>`).join("") + `</div>`; }).join("");
+      `<figure class="ph" style="--r:${p.r||4/3};--k:${k}"><button data-lb="${di}:${j}" aria-label="${cap(p)}"><img data-src="${p.src}" alt="${cap(p)}" loading="lazy"></button>${cap(p)?`<figcaption>${cap(p)}</figcaption>`:""}</figure>`).join("") + `</div>`; }).join("");
   };
   return `<div class="diary"><div class="dlabel">✎ ${T[lang].diary}</div>${paras.map((x,i) => `<p>${x}</p>` + row(i)).join("")}</div>`;
 }
+
+// Photos of a folded day are not fetched: the <img> carries data-src and gets
+// its src only when the day is opened. Teaser thumbnails use small copies in
+// travel/thumb/ (falling back to the full photo if a thumb is missing).
+function loadDayPhotos(el){
+  el.querySelectorAll("img[data-src]").forEach(img => { img.src = img.dataset.src; img.removeAttribute("data-src"); });
+}
+function thumbSrc(src){ return src.replace("/img/travel/", "/img/travel/thumb/"); }
 
 // Photo reveal (curtain wipe + settle) and a simple lightbox per day.
 const phIO = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => {
