@@ -51,6 +51,7 @@ h1{font-family:Fraunces,"Noto Serif SC",Georgia,serif;font-weight:600;font-size:
 h1 em{font-style:italic;font-weight:400;color:var(--sea)}
 .lede{font-size:1.08rem;max-width:40em;color:var(--ink)}
 .lede .sub{color:var(--muted)}
+.lede .essay{display:block;margin-top:.6em;font-size:.95rem;color:var(--muted)}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:28px 0 12px}
 .stat{background:var(--card);padding:14px 12px;text-align:center}
 .stat b{display:block;font:600 1.7rem Fraunces,Georgia,serif}
@@ -352,7 +353,7 @@ const T = {
   en:{
     kicker:"Sicily → Tuscany · by sea & rail",
     title:"Ferries to <em>Frescoes</em>",
-    lede:"Sixteen days out of the German grey: an overnight ferry to Palermo, a sleeper train that rolls onto a ship at Messina, and a slow climb back north through Florence and over the Alps to Innsbruck. <span class='sub'>Two people, one dog, no flights.</span>",
+    lede:"Sixteen days out of the German grey: an overnight ferry to Palermo, a sleeper train that rolls onto a ship at Messina, and a slow climb back north through Florence and over the Alps to Innsbruck. <span class='sub'>Two people, one dog, no flights.</span><span class='essay'>Written along the way: <a href='renaissance-a-world-with-a-center.html'>an essay on the Renaissance</a> (in Chinese).</span>",
     back:"← Travel",
     diary:"Diary", plan:"The plan", openDay:"Read the day", openPlan:"Show the plan", closeDay:"Collapse", diaryChip:"Diary", diaryCount:(n)=>`${n} of ${DAYS.length} days written up`,
     lgRail:"Train", lgSea:"Ferry", lgNight:"Night train", lgHl:"Highlights — hover or tap a number",
@@ -380,7 +381,7 @@ const T = {
   zh:{
     kicker:"西西里 → 托斯卡纳 · 海路与铁路",
     title:"从渡轮到<em>壁画</em>",
-    lede:"十六天,逃离德国的灰色冬天:一夜渡轮到 Palermo,一趟在 Messina 整列开上轮渡的卧铺夜车,再经佛罗伦萨、翻过阿尔卑斯到因斯布鲁克,一路北上回家。<span class='sub'>两个人,一条狗,不坐飞机。</span>",
+    lede:"十六天,逃离德国的灰色冬天:一夜渡轮到 Palermo,一趟在 Messina 整列开上轮渡的卧铺夜车,再经佛罗伦萨、翻过阿尔卑斯到因斯布鲁克,一路北上回家。<span class='sub'>两个人,一条狗,不坐飞机。</span><span class='essay'>旅途中写的随笔：<a href='renaissance-a-world-with-a-center.html'>《文艺复兴，一个还有中心的世界》</a></span>",
     back:"← 游记",
     diary:"日记", plan:"原计划", openDay:"展开日记", openPlan:"展开计划", closeDay:"收起", diaryChip:"日记", diaryCount:(n)=>`已写 ${n} / ${DAYS.length} 天日记`,
     lgRail:"火车", lgSea:"渡轮", lgNight:"夜车", lgHl:"亮点：鼠标放到数字上（手机点一下）",
@@ -922,7 +923,7 @@ const DAYS = [
           "In the afternoon we had a 4 pm slot at the Uffizi, so we dragged ourselves out of bed and went. The Uffizi is only two or three minutes' walk from where we're staying.",
           "In the evening we were both a bit tired, so we stayed in and lazily ordered Chinese takeaway. The Peking duck was honestly not much good. Sigh, I really miss Beijing.",
           "After nine we took Coco out for a walk and wandered down to the river, where we found an animated projection playing on the walls. It was rather beautiful.",
-          "I spent the whole evening in an animated conversation with Claude. I call this active reading: learning and understanding things by asking questions. I feel my thinking about the Renaissance, modernity and so on has gone a bit deeper, and I plan to write a short piece later to sum up our time in Florence."],
+          "I spent the whole evening in an animated conversation with Claude. I call this active reading: learning and understanding things by asking questions. I feel my thinking about the Renaissance, modernity and so on has gone a bit deeper, and I plan to write a short piece later to sum up our time in Florence. (It became <a href='renaissance-a-world-with-a-center.html'>an essay on the Renaissance</a>, in Chinese.)"],
      zh:["昨天其实很简单。早上天琳说想吃点中国早餐，我们就找了一家早餐店，有豆腐脑、小笼包什么的。看着不错，吃起来却一般，也可能是我们去得晚了，东西放久了吧。",
           "吃这顿早饭，其实是为了顺路去附近的圣马可修道院和博物馆。那里有天琳喜欢了很久的一位文艺复兴画家 Fra Angelico 的许多作品。",
           "Angelico 的画确实和别的文艺复兴作品有些不同，能感受到更多的沉思和宁静，有一种淡淡的喜悦和爱。看着看着，自己心里也跟着欢喜起来。",
@@ -930,7 +931,7 @@ const DAYS = [
           "下午我们约了 4 点的乌菲兹，从床上爬起来就过去了。乌菲兹离我们住的地方只有两三分钟的路。",
           "晚上我们都觉得有点累，就没出门，偷懒点了个中餐外卖。这个北京烤鸭真的不怎么样，唉，好想念北京啊。",
           "九点多，我们带 Coco 出去遛弯，转到河边，发现墙上在放投影动画，还挺美的。",
-          "这一整个晚上，我都在激情地和 Claude 聊天。我管这个叫积极阅读：通过主动提问的方式，去学习和理解一些东西。感觉自己对文艺复兴、对现代性等等的想法，又深入了一些，打算之后写篇小文章，总结一下这次佛罗伦萨之旅。"]},
+          "这一整个晚上，我都在激情地和 Claude 聊天。我管这个叫积极阅读：通过主动提问的方式，去学习和理解一些东西。感觉自己对文艺复兴、对现代性等等的想法，又深入了一些，打算之后写篇小文章，总结一下这次佛罗伦萨之旅。（后来写成了<a href='renaissance-a-world-with-a-center.html'>《文艺复兴，一个还有中心的世界》</a>。）"]},
    photos:[{src:"/assets/img/travel/f2f-d12-breakfast.jpg",at:0,g:0,r:0.75,cap:{en:"Chinese breakfast: douhua, steamed buns, soy milk, a scallion pancake and youtiao",zh:"中式早饭：豆腐脑、小笼包、豆浆、葱油饼和油条"}},
      {src:"/assets/img/travel/f2f-d12-sanmarco-church.jpg",at:1,g:0,r:0.75,cap:{en:"The high altar and organ of the church of San Marco",zh:"圣马可教堂的祭坛和管风琴"}},
      {src:"/assets/img/travel/f2f-d12-cloister.jpg",at:1,g:0,r:0.75,cap:{en:"A school class in the cloister of San Marco",zh:"圣马可修道院回廊里上课的小学生"}},
