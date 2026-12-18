@@ -150,6 +150,11 @@ ninja.data = [{
           description: "Sixteen days south by sea and rail, no flights — an overnight ferry to Palermo, a sleeper train that rolls onto a ship at Messina, and a slow climb back north through Florence and over the Alps to Innsbruck. A travel notebook for December 4–19, 2026.",
           section: "Travel",handler: () => {
               window.location.href = "/travel/ferries-to-frescoes/";
+            },},{id: "travel-文艺复兴-一个还有中心的世界",
+          title: '文艺复兴，一个还有中心的世界',
+          description: "从巴勒莫的金色镶嵌画到佛罗伦萨的天使报喜，重新想一想文艺复兴，以及它和现代之间的断裂与联系。",
+          section: "Travel",handler: () => {
+              window.location.href = "/travel/renaissance-a-world-with-a-center/";
             },},{
         id: 'social-email',
         title: 'email',
