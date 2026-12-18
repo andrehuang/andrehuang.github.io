@@ -11,10 +11,15 @@
 <script>
 // Follow the main site's light/dark choice (al-folio stores it as "theme").
 try{const t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}
+// Language: same stored choice as the Ferries to Frescoes diary ("f2f:lang"), else the browser's.
+(function(){let l=null;try{l=JSON.parse(localStorage.getItem("f2f:lang"));}catch(e){}
+const q=new URLSearchParams(location.search).get("lang");if(q==="en"||q==="zh")l=q;
+if(l!=="en"&&l!=="zh")l=(navigator.language||"").toLowerCase().startsWith("zh")?"zh":"en";
+document.documentElement.dataset.lang=l;document.documentElement.lang=l==="zh"?"zh-CN":"en";})();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;900&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;900&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fbf8f2;--ink:#23211d;--mute:#77716a;--rule:#e4ddd0;--accent:#1d3e8a;--gold:#b8891f}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14161b;--ink:#e9e4da;--mute:#9b978f;--rule:#2c3038;--accent:#9fb6f2;--gold:#d9b25c}}
@@ -54,18 +59,33 @@ article li{margin:0 0 .7em;text-align:justify}
 article li::marker{color:var(--gold)}
 article li figure{margin:1.3em 0 .4em}
 article strong{font-weight:600}
+html:not([data-lang="en"]) .en{display:none}
+html[data-lang="en"] .zh{display:none}
+.top{display:flex;justify-content:space-between;align-items:center}
+.lang{display:flex;gap:6px}
+.lang button{border:1px solid var(--rule);background:transparent;color:var(--mute);border-radius:999px;padding:3px 11px;font:600 12.5px system-ui,-apple-system,"PingFang SC",sans-serif;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+h1.en{font-family:"EB Garamond",serif;font-weight:500;font-size:clamp(32px,6.4vw,50px);line-height:1.15;letter-spacing:0}
+article.en{font-size:20px;line-height:1.62}
+article.en p,article.en li{text-align:left}
+article.en .sec{font-family:"EB Garamond",serif;font-weight:400;font-size:19px;letter-spacing:.2em}
+article.en figcaption{font-size:15.5px;line-height:1.5}
+footer .en{font-size:16.5px;line-height:1.6}
+@media (max-width:600px){article.en{font-size:19px}}
 footer{max-width:680px;margin:0 auto;padding:24px 20px 60px;border-top:1px solid var(--rule);color:var(--mute);font-size:15px;line-height:1.8}
 </style>
 </head>
 <body>
-<nav class="top"><a href="/travel/">← travel</a></nav>
+<nav class="top"><a href="/travel/">← travel</a><span class="lang"><button type="button" id="lang-en" aria-pressed="false">EN</button><button type="button" id="lang-zh" aria-pressed="true">中文</button></span></nav>
 
 <header>
-  <h1>文艺复兴，<br class="mb">一个还有中心的世界</h1>
-  <div class="meta">写于佛罗伦萨 · 2026年12月</div>
+  <h1 class="zh">文艺复兴，<br class="mb">一个还有中心的世界</h1>
+  <h1 class="en" lang="en">The Renaissance,<br>a World That Still Had a Center</h1>
+  <div class="meta zh">写于佛罗伦萨 · 2026年12月</div>
+  <div class="meta en" lang="en">Written in Florence · December 2026</div>
 </header>
 
-<article>
+<article class="zh">
 
 <div class="sec">一</div>
 
@@ -197,8 +217,149 @@ footer{max-width:680px;margin:0 auto;padding:24px 20px 60px;border-top:1px solid
 
 </article>
 
+<article class="en" lang="en">
+
+<div class="sec">I</div>
+
+<p>“Renaissance” is a word that has fascinated and confused me for as long as I can remember. It has real glamour, but I never had a clear idea of what it actually meant.</p>
+
+<p>The history textbooks I grew up with in China mostly put it this way: in this period the subject of art turned from religion to “man”; art began to care about human beauty and to show the human spirit. That never quite sat right with me. Most paintings from the period are still telling religious stories. So is the main difference just that these painters were a bit better at it, that they had perspective and could get more expression into a face? Is that really such a turning point in history?</p>
+
+<p>I also carried around another understanding (or misunderstanding) of the Renaissance: that its attention to “man” meant a shift from caring only about God to caring about human needs and desires, something like a liberation of human nature. That turns out to be me projecting, as a modern person. To speak of human nature being liberated, or awakened, is to say that people hold the right to interpret themselves, and that is a very modern idea. By that measure the Renaissance belongs to the old world. The right to say what “man” meant lay with the Church, and the point of showing the human body and human nature in art was still religious: to come closer to God, or to help more people understand God.</p>
+
+<p>After a few days of wandering around Florence, the fog around “the Renaissance” in my head has finally lifted a good deal. I probably owe that to two years of knocking about Europe and slowly picking up some historical and cultural context. So I want to write a short piece and set down how I understand it right now.</p>
+
+<div class="sec">II</div>
+
+<p>Let me start with the art itself.</p>
+
+<p>Before Florence, though, I want to talk about the twelfth-century mosaics I saw last week in the Cappella Palatina in Palermo, in Sicily. Every wall, beam and column of the chapel is covered in gold mosaic, and it is overwhelming. All that gold is heaven itself. Christ looks straight down from the dome, and the people standing below feel the sacred as something present in the room with them.</p>
+
+<figure class="wide">
+  <div class="row">
+    <div style="flex:0.666"><img src="../img/travel/ren-palatina-abside.jpg" width="733" height="1100" alt="The apse of the Cappella Palatina, Palermo: Christ in gold mosaic" loading="lazy"></div>
+    <div style="flex:1.592"><img src="../img/travel/ren-palatina-annunc.jpg" width="1100" height="691" alt="The Annunciation in mosaic on the triumphal arch of the Cappella Palatina" loading="lazy"></div>
+  </div>
+  <figcaption>Cappella Palatina, Palermo, 1140s. <span class="d">Left</span><span class="m">Top</span>: the apse, where Christ looks straight down from the gold half-dome. <span class="d">Right</span><span class="m">Bottom</span>: the Annunciation on the triumphal arch, the angel at upper left and the Virgin at upper right, with a real arch between them.</figcaption>
+</figure>
+
+<p>On either side of the arch above the Christ is the familiar story of the Annunciation: the angel comes to tell Mary that she will conceive by the Holy Spirit and give birth to Jesus. You can see it in the photograph. The angel is to the left of the arch and Mary to the right. The space they occupy is that same gold heaven, and yet physically they are held apart by Christ himself. The geometry alone is transcendent, lifted out of the everyday world.</p>
+
+<p>By the fourteenth and fifteenth centuries in Florence, the same Annunciation is painted very differently. The gold has faded, and sometimes even the haloes over the angel and the Virgin are gone. The frame is like a window, and behind it is a room with light and shadow like our own. The Virgin bows her head, raises a hand, hesitates, draws back.</p>
+
+<figure class="wide">
+  <div class="row">
+    <div style="flex:1.525"><img src="../img/travel/ren-angelico.jpg" width="1400" height="918" alt="Fra Angelico, Annunciation, San Marco" loading="lazy"></div>
+    <div style="flex:0.913"><img src="../img/travel/ren-baldovinetti.jpg" width="1278" height="1400" alt="Baldovinetti, Annunciation, Uffizi" loading="lazy"></div>
+  </div>
+  <div class="row" style="margin-top:10px">
+    <div style="flex:1.84"><img src="../img/travel/ren-leonardo.jpg" width="1400" height="761" alt="Leonardo, Annunciation, Uffizi" loading="lazy"></div>
+    <div style="flex:0.856"><img src="../img/travel/ren-credi.jpg" width="1199" height="1400" alt="Lorenzo di Credi, Annunciation, Uffizi" loading="lazy"></div>
+  </div>
+  <figcaption>One story, painted four ways. <span class="d">Top left</span><span class="m">First</span>: Fra Angelico, San Marco, 1440s. The Virgin crosses her arms and bows her head in assent. <span class="d">Top right</span><span class="m">Second</span>: Baldovinetti, c. 1457, Uffizi. The arcade, the classical capitals and the depth are all there, but the Virgin still wears a solid gold halo, and a few gold rays still slant in from the upper left. <span class="d">Bottom left</span><span class="m">Third</span>: Leonardo, c. 1472–76, Uffizi. The halo has thinned to a ring of fine gold lines; the Virgin lifts one hand, but her face gives little away. <span class="d">Bottom right</span><span class="m">Fourth</span>: Lorenzo di Credi, c. 1480–85, Uffizi. Neither angel nor Virgin has a halo any more, and she raises a hand and draws back as if startled.</figcaption>
+</figure>
+
+<p>Alberti was one of the polymaths of the early Renaissance, and the man who gave it its theory. In <i>On Painting</i> he set out his famous idea of the <i>istoria</i>: what matters most is that the painter make his figures’ bodies speak what is inside them, so as to move the person looking. <strong>The <i>istoria</i> will move the soul of the beholder when each figure in it clearly shows the movement of his own soul.</strong></p>
+
+<p>This is one of the Renaissance’s basic convictions: people are enough alike, with the same bodily and emotional workings, that a single painting can move everyone. It is also the real motive behind Renaissance art: to tell (religious) stories more movingly, and so to move the souls of those who look (and make them more wholeheartedly devout).</p>
+
+<div class="sec">III</div>
+
+<p>So does this count as “the awakening of man”?</p>
+
+<p>There is certainly more and more of the human in the paintings. In elite circles there is so much of it, and it is so forceful, that even I, a modern person, feel a line is being crossed. Two examples from this trip:</p>
+
+<ul>
+<li>In the Salone dei Cinquecento in the Palazzo Vecchio, the ceiling and the walls all around are covered with paintings, political propaganda for the Medici (for Cosimo I above all). In the very center of the ceiling sits Cosimo himself, enthroned like a god, as if he were a god on earth. The hall is not a religious space, but to present yourself this openly still shocked me a little. At the very least it suggests that their fear of God did not run deep.
+<figure>
+  <div class="row">
+    <div style="flex:1.333"><img src="../img/travel/f2f-d11-salone.jpg" width="1400" height="1050" alt="The Salone dei Cinquecento in the Palazzo Vecchio, seen from the gallery" loading="lazy"></div>
+    <div style="flex:1.600"><img src="../img/travel/ren-salone-ceiling.jpg" width="1400" height="875" alt="The ceiling of the Salone dei Cinquecento, with Cosimo I in the central roundel" loading="lazy"></div>
+  </div>
+  <figcaption>The Salone dei Cinquecento, Palazzo Vecchio. <span class="d">Left</span><span class="m">Top</span>: looking down from the gallery. <span class="d">Right</span><span class="m">Bottom</span>: the ceiling. The figure enthroned in the central roundel is Cosimo I.</figcaption>
+</figure>
+</li>
+<li>Nudes and pagan mythology are everywhere in the Uffizi and the Palazzo Pitti. Looking at Botticelli’s <i>Primavera</i> and <i>Birth of Venus</i> in the Uffizi today, it is easy to read them as desire set free, even as a kind of challenge to Christianity (Venus is a pagan goddess). The account given of them at the time was that this was a path from beauty up to God. But this was elite talk. The public rarely saw pagan pictures and nudes like these; they hung in the houses of the upper class. As I see it, these people had their religious theory (“from beauty to God”), but in practice they were sliding toward indulging their own desires: pleasure, luxury and the rest. To a modern eye that is already a long way from devout. Maybe that is an awakening of a kind?
+<figure>
+  <div class="row">
+    <div style="flex:1.662"><img src="../img/travel/ren-primavera.jpg" width="1100" height="662" alt="Botticelli, Primavera, Uffizi" loading="lazy"></div>
+    <div style="flex:1.708"><img src="../img/travel/ren-venere.jpg" width="975" height="571" alt="Botticelli, The Birth of Venus, Uffizi" loading="lazy"></div>
+  </div>
+  <figcaption>Botticelli, <i>Primavera</i> (c. 1480) and <i>The Birth of Venus</i> (c. 1484–86), Uffizi. Paintings like these hung in private houses, for a small circle of humanists who read Plato. The paintings meant for all the faithful were the ones in churches. The elite trusted themselves to climb from beauty to God, and were less sure that ordinary people could.</figcaption>
+</figure>
+</li>
+</ul>
+
+<p>And yet, whatever awakening there was, these people (the nobility) still thought of themselves as thoroughly religious, devout or not. Given how their society was built, they simply could not step outside the Church. And all of this human element rested on one condition: the Church’s right to interpret. The Church could permit it, could define it, and of course could forbid it (in certain forms).</p>
+
+<p>So that more or less answers the two puzzles I began with. Renaissance people still lived very much inside collective values and a religious atmosphere. What the paintings stirred were feelings all humans share; where those feelings pointed, and what they meant, was for the Church to say. It was a world with a center: human nature was universal, but its meaning had to be given by the Church. What is good, what is beautiful, how one ought to live: all of it had settled answers. It feels distant to us because it is the old world, and our “modern” one no longer works that way.</p>
+
+<div class="sec">IV</div>
+
+<p>We moderns have been “exiled” onto a wasteland of meaning, and have to fend for ourselves.</p>
+
+<p>The Renaissance, and that world with a single center of interpretation, slowly disappeared as the world modernized.</p>
+
+<p>It went roughly like this:<br>
+First came the Reformation (Luther, Calvin and the rest), which challenged the Church’s sole right to interpret. Then came the thirty years of religious war that followed. Through all of it every confession claimed the truth for itself, and I imagine even the most committed soldier had moments when his faith wavered. If the one center of interpretation is gone, where do we belong? In the sixteenth and seventeenth centuries, human history seems to have passed through a vacuum of values.</p>
+
+<p>This is also when modernity began to sprout.</p>
+
+<p>Stephen Toulmin has a book called <i>Cosmopolis: The Hidden Agenda of Modernity</i>. In it he says modernity had two starting points:</p>
+
+<ul>
+<li><strong>Sixteenth-century humanism</strong>: Montaigne above all, along with Erasmus, Rabelais and Shakespeare. Skeptical and tolerant, at ease with plurality and uncertainty, interested in the particular, the local and the timely.</li>
+<li><strong>Seventeenth-century rationalism</strong>: Descartes, Galileo, Newton. In pursuit of certainty, universality and abstract system.</li>
+</ul>
+
+<p>Under the cloud of war, society badly needed certainty, and rationalism soon won out. “The state” and “science” stood in for religion, one in charge of order, the other of certain knowledge. They gave us a new framework of meaning, and humanity walked into the certainties of the Enlightenment.</p>
+
+<figure>
+  <img src="../img/travel/ren-leviathan.jpg" width="878" height="1400" alt="Frontispiece to the 1651 first edition of Hobbes's Leviathan" loading="lazy" style="max-height:640px">
+  <figcaption>Frontispiece to the first edition of Hobbes’s <i>Leviathan</i>, 1651, engraved by Abraham Bosse. A sovereign made of countless small figures holds a sword in one hand and a bishop’s crozier in the other: secular and church power alike now sit with the state.</figcaption>
+</figure>
+
+<p>By the last century we had begun to see the harm this Enlightenment-centered view of the world had done. It suppressed plural values and ignored the particular, the local and the timely, and along with progress it brought a great many social and environmental problems. People moved into the “counter-Enlightenment” and the “postmodern”.</p>
+
+<p>Along the way we were also “exiled” from any shared center of meaning. The existentialists tell us to go and find our own meaning, or that life is not the kind of thing one should look for meaning in. The pluralists tell us that everyone should have the power to define their own feelings and experience, and that everything is relative. It looks like a counter-movement, a response to the coercion trauma that rationalism left behind. But to my mind it risks overcorrecting, and where it ends up is very empty. This, I suppose, is the problem our age has been set.</p>
+
+<div class="sec">V</div>
+
+<p>So what are we looking at when we look at the Renaissance today?</p>
+
+<p>In the Uffizi everyone holds up a phone to photograph the <i>Primavera</i>, and I was one of them. Many of these paintings originally hung in churches and chapels and were painted for prayer. From the eighteenth and nineteenth centuries on they moved into museums and became “works of art”. Nobody tells us how to look at them any more. What we see in them, what moves us, is up to us. The right to interpret passed from the Church to the state and science, and from there has been scattered into each person’s hands.</p>
+
+<figure>
+  <div class="row keep">
+    <div style="flex:0.75"><img src="../img/travel/f2f-d12-primavera.jpg" width="1050" height="1400" alt="Visitors photographing Botticelli's Primavera in the Uffizi" loading="lazy"></div>
+    <div style="flex:0.75"><img src="../img/travel/f2f-d12-venus.jpg" width="1050" height="1400" alt="The crowd in front of The Birth of Venus in the Uffizi" loading="lazy"></div>
+  </div>
+  <figcaption>The Uffizi. Left: phones raised in front of the <i>Primavera</i>. Right: the crowd in front of <i>The Birth of Venus</i>.</figcaption>
+</figure>
+
+<p>But we really are moved by their beauty. With nobody to explain it for us, feeling from five hundred years ago still reaches us. Alberti’s shared human nature was probably not wrong.</p>
+
+<p>I think this may be why the Renaissance is still worth looking back at.</p>
+
+<p>We live in a time of plural values, where everyone has their reasons and everyone has their wounds.</p>
+
+<p>But these paintings still remind us that something universal exists, that in the end people can reach one another.</p>
+
+<p>And the age that opened after the Renaissance holds up a mirror to our own. We too are living through a vacuum of meaning and value, and looking back at what those people left behind may give us something to think with, as we try again to make sense of plural values and of uncertainty.</p>
+
+</article>
+
 <footer>
-  这篇文章写在 <a href="ferries-to-frescoes.html">Ferries to Frescoes</a> 的旅途中：从巴勒莫一路向北，经那不勒斯到佛罗伦萨。文中照片均为旅途中现场拍摄，两张除外：《利维坦》卷首画为公版图像，取自 Wikimedia Commons；五百人议事厅天花板一图来自 <a href="https://www.tickets-florence.it/palazzo-vecchio/hall-of-the-five-hundred/">tickets-florence.it</a>。
+<div class="zh">这篇文章写在 <a href="ferries-to-frescoes.html">Ferries to Frescoes</a> 的旅途中：从巴勒莫一路向北，经那不勒斯到佛罗伦萨。文中照片均为旅途中现场拍摄，两张除外：《利维坦》卷首画为公版图像，取自 Wikimedia Commons；五百人议事厅天花板一图来自 <a href="https://www.tickets-florence.it/palazzo-vecchio/hall-of-the-five-hundred/">tickets-florence.it</a>。</div>
+<div class="en" lang="en">This essay was written on the <a href="ferries-to-frescoes.html">Ferries to Frescoes</a> trip: north from Palermo, through Naples, to Florence. All photographs were taken on the trip, with two exceptions: the <i>Leviathan</i> frontispiece is a public-domain image from Wikimedia Commons, and the ceiling of the Salone dei Cinquecento comes from <a href="https://www.tickets-florence.it/palazzo-vecchio/hall-of-the-five-hundred/">tickets-florence.it</a>.</div>
 </footer>
+<script>
+(function(){const T={zh:"文艺复兴，一个还有中心的世界",en:"The Renaissance, a World That Still Had a Center"};
+function set(l,save){const h=document.documentElement;h.dataset.lang=l;h.lang=l==="zh"?"zh-CN":"en";document.title=T[l];
+document.getElementById("lang-en").setAttribute("aria-pressed",l==="en");document.getElementById("lang-zh").setAttribute("aria-pressed",l==="zh");
+if(save)try{localStorage.setItem("f2f:lang",JSON.stringify(l));}catch(e){}}
+set(document.documentElement.dataset.lang==="en"?"en":"zh",false);
+document.getElementById("lang-en").onclick=()=>set("en",true);document.getElementById("lang-zh").onclick=()=>set("zh",true);})();
+</script>
 </body>
 </html>
