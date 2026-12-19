@@ -2,9 +2,9 @@
 layout: post
 title: "Ferries to Frescoes"
 date: 2026-12-03 12:00:00+0100
-description: "Sixteen days south by sea and rail, no flights — an overnight ferry to Palermo, a sleeper train that rolls onto a ship at Messina, and a slow climb back north through Florence and over the Alps to Innsbruck. A travel notebook for December 4–19, 2026."
+description: "Sixteen days south by sea and rail, no flights — an overnight ferry to Palermo, a sleeper train that rolls onto a ship at Messina, and a slow climb back north through Florence and over the Alps to Innsbruck. A travel journal from December 4–19, 2026."
 redirect: /assets/html/ferries-to-frescoes.html
-kind: Trip plan
+kind: Travel journal
 location: "Sicily → Tuscany → Tyrol · Palermo, Catania, Napoli, Firenze, Innsbruck"
 covers:
   - /assets/img/travel/ferries-to-frescoes-sicily.jpg

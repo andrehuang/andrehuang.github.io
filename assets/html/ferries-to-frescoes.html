@@ -84,7 +84,6 @@ h1 em{display:inline-block;animation:bob 5s ease-in-out 1.2s infinite}
 .day.today{border-color:var(--terra);box-shadow:0 0 0 2px var(--terra),var(--shadow)}
 .todaytag{font:700 .66rem Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--terra);color:var(--card);padding:2px 8px;border-radius:999px;margin-left:8px;animation:pop .5s both}
 .countdown button{font:inherit;color:inherit;background:none;border:0;border-bottom:1px dashed currentColor;padding:0;cursor:pointer}
-.check input:checked{animation:pop .35s ease-out}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .ph,.ph button,.ph img,.ph figcaption{opacity:1!important;transform:none!important;clip-path:none!important}
@@ -222,28 +221,6 @@ th{font:600 .7rem Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase
 tr:last-child td{border-bottom:0}
 td.t{font-variant-numeric:tabular-nums;white-space:nowrap}
 
-/* checklist */
-.progress{display:flex;align-items:center;gap:12px;margin:12px 0}
-.pbar{flex:1;height:8px;background:var(--chip);border-radius:99px;overflow:hidden}
-.pbar div{height:100%;background:var(--olive);width:0;transition:width .3s}
-.checks{display:flex;flex-direction:column;gap:8px}
-.check{display:grid;grid-template-columns:24px 1fr;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;align-items:start}
-.check input{width:18px;height:18px;margin:3px 0 0;accent-color:var(--olive)}
-.check b{font-weight:600}
-.check .n{display:block;font-size:.84rem;color:var(--muted)}
-.check.done b{text-decoration:line-through;text-decoration-color:var(--muted)}
-
-/* food */
-.food{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
-.kitchen{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
-.kitchen h4{font-family:Fraunces,"Noto Serif SC",Georgia,serif;font-size:1.15rem;margin:0 0 6px}
-.kitchen ul{margin:0;padding-left:1.1em;font-size:.9rem}
-
-/* notes */
-.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:14px}
-.notecard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:.9rem}
-.notecard b{display:block;margin-bottom:4px}
-
 footer{padding:40px 0 48px;text-align:center}
 .closing{font-family:Fraunces,"Noto Serif SC",Georgia,serif;font-style:italic;font-size:1.4rem;margin-bottom:10px}
 
@@ -322,29 +299,9 @@ footer{padding:40px 0 48px;text-align:center}
     <div class="tablewrap"><table id="plan"></table></div>
   </section>
 
-  <section>
-    <div class="label" data-i18n="checkLabel"></div>
-    <h2 data-i18n-html="checkTitle"></h2>
-    <div class="progress"><div class="pbar"><div id="pfill"></div></div><span class="label" id="pcount"></span></div>
-    <div class="checks" id="checks"></div>
-  </section>
-
-  <section>
-    <div class="label" data-i18n="foodLabel"></div>
-    <h2 data-i18n-html="foodTitle"></h2>
-    <p class="intro" data-i18n="foodIntro"></p>
-    <div class="food" id="food"></div>
-  </section>
-
-  <section>
-    <div class="label" data-i18n="notesLabel"></div>
-    <h2 data-i18n-html="notesTitle"></h2>
-    <div class="notes" id="notes"></div>
-  </section>
-
   <footer>
     <div class="closing" data-i18n="closing"></div>
-    <div class="label">Planned for Haiwen, Tianlin &amp; Coco · December 2026 · Tübingen ↔ Palermo</div>
+    <div class="label">Travelled by Haiwen, Tianlin &amp; Coco · December 2026 · Tübingen ↔ Palermo</div>
   </footer>
 </div>
 
@@ -362,18 +319,10 @@ const T = {
     threadsTitle:"Trace a <em>theme</em>",
     threadsIntro:"Tap a thread to light up its days and dim the rest.",
     all:"All",
-    planLabel:"The transport plan",
+    planLabel:"The route",
     planTitle:"Every leg, <em>in order</em>",
-    planIntro:"Times marked ≈ are estimates or sample-day timetables; Europe switches timetables on 13 December, so re-check before travelling.",
+    planIntro:"Every ferry and train of the journey, as booked. Times marked ≈ were estimates.",
     thLeg:"Date", thMode:"Mode", thRoute:"Route", thTime:"Time",
-    checkLabel:"Before you go",
-    checkTitle:"Booking <em>checklist</em>",
-    booked:"booked",
-    foodLabel:"The food thread",
-    foodTitle:"Three kitchens, <em>one winter</em>",
-    foodIntro:"Apartments with kitchens in Palermo, Catania and Florence — the markets are the point.",
-    notesLabel:"Good to know",
-    notesTitle:"Notes for the <em>road</em>",
     closing:"From the harbour to the fresco.",
     days:"days to departure", day1:"1 day to departure — tomorrow!", today:"Departure day!", during:(k,p)=>`Day ${k} of ${DAYS.length} · ${p}`, jump:"jump to today", todayTag:"Today", past:"Trip complete — grazie, Italia.",
     modes:{rail:"rail",ferry:"ferry",regional:"regional",night:"sleeper",Frecce:"Frecce"}
@@ -390,18 +339,10 @@ const T = {
     threadsTitle:"按<em>主题</em>看",
     threadsIntro:"点一个主题,高亮相关的日子,其余变淡。",
     all:"全部",
-    planLabel:"交通计划",
+    planLabel:"路线",
     planTitle:"每一段,<em>按顺序</em>",
-    planIntro:"标 ≈ 的时间是估算或样本日时刻。欧洲铁路 12 月 13 日切换时刻表,出发前再核对一次。",
+    planIntro:"一路上的每一趟渡轮和火车。标 ≈ 的时间是当时的估算。",
     thLeg:"日期", thMode:"方式", thRoute:"路线", thTime:"时间",
-    checkLabel:"出发之前",
-    checkTitle:"预订<em>清单</em>",
-    booked:"已订",
-    foodLabel:"食物线索",
-    foodTitle:"三个厨房,<em>一个冬天</em>",
-    foodIntro:"Palermo、Catania、Florence 都住带厨房的公寓——逛市集才是重点。",
-    notesLabel:"须知",
-    notesTitle:"路上的<em>提醒</em>",
     closing:"从港口,到壁画。",
     days:"天后出发", day1:"明天就出发!", today:"今天出发!", during:(k,p)=>`第 ${k} / ${DAYS.length} 天 · ${p}`, jump:"跳到今天", todayTag:"今天", past:"旅程结束——grazie, Italia。",
     modes:{rail:"火车",ferry:"渡轮",regional:"区域车",night:"夜车",Frecce:"高铁"}
@@ -1053,40 +994,6 @@ const PLAN = [
   {d:"Dec 19", m:{en:"Rail",zh:"火车"}, r:"Innsbruck → München → Stuttgart → Tübingen", t:"10:42 → ≈17:00"}
 ];
 
-const CHECKS = [
-  {id:"ferry", done:true, en:["GNV ferry · Genova → Palermo, Dec 4","Sea-view pet cabin. Muzzle at boarding; arrive by 21:30, check-in closes 22:45."], zh:["GNV 渡轮 · Genova → Palermo,12/4","海景宠物舱。登船戴口罩;21:30 前到港,22:45 停止办理。"]},
-  {id:"train1", done:true, en:["EC Zürich → Milano · IC Milano → Genova, Dec 4","Dog tickets on both."], zh:["EC Zürich → Milano · IC Milano → Genova,12/4","两段都要有狗票。"]},
-  {id:"train0", en:["Tübingen → Zürich, Dec 4","Deutschlandticket to the border; Swiss leg separately. Dog: German regional ticket + SBB dog day pass (CHF 25)."], zh:["Tübingen → Zürich,12/4","Deutschlandticket 到边境,瑞士段单独买。狗:德国区域车狗票 + SBB 狗一日通票(CHF 25)。"]},
-  {id:"etna", done:true, en:["Etna morning tour, Thu Dec 10 — booked","Small group (max 8), about 5 h, pickup in Catania: Silvestri craters, lava cave, Valle del Bove, tasting in Zafferana. Warm layers."], zh:["Etna 上午团,12/10 周四——已订","小团(最多 8 人),约 5 小时,Catania 接送:Silvestri 火山口、熔岩洞、Valle del Bove、Zafferana 品尝。穿暖和。"]},
-  {id:"nebrodi", done:true, en:["Nebrodi 4x4 food tour (Airbnb), Fri Dec 11 — booked as a private group","The host confirmed Coco is welcome on a private booking; the price stays the same. Agree the pickup time with them."], zh:["Nebrodi 四驱美食之旅(Airbnb),12/11 周五——已订(私人团)","host 确认私人团可以带 Coco,价格不变。接送时间跟他们商量。"]},
-  {id:"icn", done:true, en:["Intercity Notte 1960 · Catania → Napoli, Dec 12","Relax double — full cabin. Economy + tiRimborso if offered. Dog ticket €1 (Saturday); if not bookable online, call centre or station."], zh:["Intercity Notte 1960 · Catania → Napoli,12/12","Relax 双人整间。Economy,有 tiRimborso 就加。狗票 €1(周六);网上加不了就打客服或到车站买。"]},
-  {id:"palermo", en:["Apartment · Palermo, Dec 5–9","Kitchen, dogs OK, check-in around 20:00, free cancellation."], zh:["公寓 · Palermo,12/5–12/9","带厨房、可带狗、约 20:00 入住、可免费取消。"]},
-  {id:"catania", done:true, en:["Apartment · Catania, Dec 9–13 — booked","Kept through the night of Dec 12, so the flat is ours all day before the 22:58 sleeper."], zh:["公寓 · Catania,12/9–12/13——已订","多订了 12 日那一晚,所以坐 22:58 夜车前整天都能用公寓。"]},
-  {id:"florence", en:["Apartment · Firenze, Dec 13–17","Kitchen, dogs OK, free cancellation."], zh:["公寓 · Firenze,12/13–12/17","带厨房、可带狗、可免费取消。"]},
-  {id:"pv-secret", done:true, en:["Palazzo Vecchio · Secret Passages, Mon Dec 14, 10:00 (English, 2 people) — confirmed","By email. Be at the Info Point next to the ticket office by 9:45; pay there: museum €18 + tour €8 each (€52 for two)."], zh:["旧宫 · 秘密通道导览,12/14 周一 10:00(英文,2 人)——已确认","邮件确认。9:45 前到售票处旁的 Info Point,现场付款:博物馆 €18 + 导览 €8,每人(两人共 €52)。"]},
-  {id:"passepartout", done:true, en:["Uffizi Passepartout 5 days (€40) + Uffizi slot Tue Dec 15, 16:00 — booked","uffizi.it. Covers Uffizi, Pitti, Boboli; the Uffizi must be the first entry."], zh:["乌菲兹 5 日通票(€40)+ 乌菲兹时段 12/15 周二 16:00——已订","uffizi.it。含乌菲兹、皮蒂宫、波波里;第一次必须用来进乌菲兹。"]},
-  {id:"magnifico", done:true, en:["'Magnifico 1492' at Palazzo Pitti, Wed Dec 16, 9:15 — booked (€15 ×2; show the Passepartout at the door)","uffizi.it. €18, or €15 with the Passepartout — not included in it."], zh:["皮蒂宫洛伦佐大展「Magnifico 1492」,12/16 周三 9:15——已订(€15 ×2;进场出示通票)","uffizi.it。€18,持通票 €15——不含在通票里。"]},
-  {id:"pv-tower", en:["Torre di Arnolfo, Mon Dec 14 — book the day before","Closed in rain, so check the forecast first. €20."], zh:["Arnolfo 塔,12/14 周一——前一天再订","下雨关塔,先看天气预报。€20。"]},
-  {id:"innsbruck", done:true, en:["Stay · Innsbruck, Dec 17–18 (2 nights) — booked","Dog-friendly, walkable to the Old Town and the station."], zh:["住宿 · 因斯布鲁克,12/17–18(2 晚)——已订","可带狗,步行可到老城和火车站。"]},
-  {id:"pc", en:["Regional · Palermo → Catania, Dec 9","Buy close to the date. Dog €5. Non-refundable."], zh:["区域车 · Palermo → Catania,12/9","临近再买。狗票 €5。不能退。"]},
-  {id:"nf", en:["Frecciarossa · Napoli → Firenze, Dec 13","Opens after the timetable change. Economy (one change allowed). Dog €5; not in Quiet Zone."], zh:["Frecciarossa · Napoli → Firenze,12/13","时刻表切换后开放。买 Economy(可改一次)。狗票 €5;不能坐安静车厢。"]},
-  {id:"fm", done:true, en:["Firenze → Verona → Innsbruck, Dec 17 · Innsbruck → München → Stuttgart, Dec 19 — booked","bahn.de Sparpreis (Europa). Dog tickets: Trenitalia €5, ÖBB half fare (muzzle on Railjet), DB child fare."], zh:["佛罗伦萨 → 维罗纳 → 因斯布鲁克,12/17 · 因斯布鲁克 → 慕尼黑 → 斯图加特,12/19——已订","bahn.de Sparpreis(Europa)。狗票:Trenitalia €5、ÖBB 半价(Railjet 上戴口罩)、DB 按儿童票。"]}
-];
-
-const FOOD = [
-  {h:{en:"Sicily",zh:"西西里"}, en:["Arancine, panelle, sfincione at Palermo's markets","Catania's fish market — cook it the same day","Winter citrus","Cannoli, cassata; Christmas buccellati (fig biscuits)","Zabaglione with Marsala"], zh:["Palermo 市集的 arancine、panelle、sfincione","Catania 鱼市,当天买当天做","冬季柑橘","cannoli、cassata;圣诞的 buccellati(无花果饼干)","Marsala 酒做的 zabaglione"]},
-  {h:{en:"Naples",zh:"那不勒斯"}, en:["Neapolitan pizza","Sfogliatella for breakfast","Struffoli — Christmas honey balls"], zh:["那不勒斯披萨","早餐吃 sfogliatella","struffoli——圣诞蜂蜜小球"]},
-  {h:{en:"Tuscany",zh:"托斯卡纳"}, en:["Ribollita, lampredotto","Bistecca alla fiorentina","New-season olive oil on bread","Panforte, cantucci & vin santo"], zh:["ribollita、lampredotto","佛罗伦萨牛排","当季新榨橄榄油配面包","panforte、cantucci 配 vin santo"]}
-];
-
-const NOTES = [
-  {h:{en:"Coco on Italian trains",zh:"Coco 坐意大利火车"}, en:"€5 per trip (€1 on Saturdays); leash + muzzle. Sleepers only if you book the whole compartment. Bring registry certificate / pet passport + vaccination record.", zh:"每段 €5(周六 €1);牵绳 + 口罩。卧铺必须包下整间。带登记证明/宠物护照和疫苗记录。"},
-  {h:{en:"Coco on the ferry",zh:"Coco 坐渡轮"}, en:"Pet cabin; leash ≤1.5 m in common areas; muzzle during boarding and disembarking.", zh:"宠物舱;公共区域牵绳不超过 1.5 米;上下船戴口罩。"},
-  {h:{en:"Sicilian rail works",zh:"西西里铁路施工"}, en:"Catania–Siracusa closed until 31 Jan 2027; replacement buses don't take dogs — Syracuse skipped this time.", zh:"Catania–Siracusa 停运到 2027 年 1 月 31 日,替代巴士不让带狗——这次跳过 Syracuse。"},
-  {h:{en:"Holidays & timetables",zh:"节日与时刻表"}, en:"Dec 8 (Immacolata) is a national holiday. European timetables change on Dec 13 — re-check every train after that date.", zh:"12/8 圣母无原罪节全国放假。欧洲铁路 12/13 切换时刻表——之后的每一班都要再核对。"},
-  {h:{en:"Weather",zh:"天气"}, en:"Sicily ≈11–16 °C, December is its wettest month; Florence is colder, and Innsbruck is properly wintry (often below zero). Layers and a waterproof.", zh:"西西里约 11–16°C,12 月是最多雨的月份;佛罗伦萨冷一些,因斯布鲁克是真正的冬天(常在零下)。多层穿搭,带防水外套。"},
-  {h:{en:"Museums",zh:"博物馆"}, en:"Most museums don't admit dogs — Coco stays at the apartment for museum visits. In Florence, most state museums close on Mondays.", zh:"多数博物馆不让带狗——看博物馆时 Coco 留在公寓。佛罗伦萨多数国立博物馆周一闭馆。"}
-];
 
 
 const HL = [
@@ -1113,9 +1020,6 @@ let lang = store.get("lang") || ((navigator.language||"").toLowerCase().startsWi
 let filter = "all";
 const openDays = new Set();   // day numbers currently expanded
 const $ = s => document.querySelector(s);
-const checked = {};
-const savedChecks = store.get("checks") || {};
-CHECKS.forEach(c => checked[c.id] = c.id in savedChecks ? savedChecks[c.id] : !!c.done);
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // Where are we relative to the trip? k = 1..DAYS.length during the trip.
@@ -1214,15 +1118,6 @@ function render(){
   $("#plan").innerHTML = `<thead><tr><th>${T[lang].thLeg}</th><th>${T[lang].thMode}</th><th>${T[lang].thRoute}</th><th>${T[lang].thTime}</th></tr></thead><tbody>` +
     PLAN.map(p => `<tr><td class="t">${p.d}</td><td>${p.m[lang]}</td><td>${p.r}</td><td class="t">${p.t}</td></tr>`).join("") + `</tbody>`;
 
-  $("#checks").innerHTML = CHECKS.map(c => `<label class="check ${checked[c.id]?"done":""}"><input type="checkbox" data-id="${c.id}" ${checked[c.id]?"checked":""}><span><b>${c[lang][0]}</b><span class="n">${c[lang][1]}</span></span></label>`).join("");
-  document.querySelectorAll(".check input").forEach(inp => inp.onchange = () => { checked[inp.dataset.id] = inp.checked; store.set("checks", checked); render(); });
-  const n = Object.values(checked).filter(Boolean).length;
-  $("#pcount").textContent = `${n} / ${CHECKS.length} ${T[lang].booked}`;
-  $("#pfill").style.width = (100*n/CHECKS.length) + "%";
-
-  $("#food").innerHTML = FOOD.map(f => `<div class="kitchen"><h4>${f.h[lang]}</h4><ul>${f[lang].map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("");
-  $("#notes").innerHTML = NOTES.map(x => `<div class="notecard"><b>${x.h[lang]}</b>${x[lang]}</div>`).join("");
-
   const cd = $("#countdown");
   const written = DAYS.filter(d => d.diary).length;
   if (k < 0) cd.textContent = `${1-k} ${T[lang].days}`;
@@ -1233,7 +1128,7 @@ function render(){
     cd.querySelector("button").onclick = () => goDay(k);
   }
 
-  ["threads","days","checks","food","notes"].forEach(reveal);
+  ["threads","days"].forEach(reveal);
   document.querySelectorAll(".day.open").forEach(loadDayPhotos);
   wirePhotos();
 }
