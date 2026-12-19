@@ -1,9 +1,9 @@
 ---
 layout: default
 permalink: /blog/
-title: blog
+title: writings
 nav: true
-nav_order: 5
+nav_order: 4.8
 pagination:
   enabled: true
   collection: posts
