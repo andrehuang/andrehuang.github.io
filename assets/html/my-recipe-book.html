@@ -1,0 +1,803 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Recipe Book</title>
+<meta name="description" content="A small bilingual recipe book in Chinese and English: 41 illustrated dishes, with amounts that scale and timers in the steps.">
+<meta property="og:title" content="My Recipe Book · 我的菜谱">
+<meta property="og:description" content="41 illustrated dishes in Chinese and English, grouped by category or by the formula they share.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://andrehuang.github.io/assets/html/my-recipe-book.html">
+<meta property="og:image" content="https://andrehuang.github.io/assets/img/recipes/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/img/recipes/shakshuka.svg" type="image/svg+xml">
+<script>
+/* Follow the main site's light/dark choice and the language choice of the travel pages. */
+try{const t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}
+(function(){let l=null;try{l=JSON.parse(localStorage.getItem("f2f:lang"));}catch(e){}
+const q=new URLSearchParams(location.search).get("lang");if(q==="en"||q==="zh")l=q;
+if(l!=="en"&&l!=="zh")l=(navigator.language||"").toLowerCase().startsWith("zh")?"zh":"en";
+document.documentElement.dataset.lang=l;document.documentElement.lang=l==="zh"?"zh-CN":"en";})();
+</script>
+<style>
+@font-face{font-family:"Young Serif";src:url(/assets/fonts/recipe-book/young-serif.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Recipe Kai";src:url(/assets/fonts/recipe-book/recipe-kai.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Figtree";src:url(/assets/fonts/recipe-book/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{
+  --wall:#F6F7F4;--tile:#FFFFFF;--ink:#1C2430;--mute:#5E6978;--line:#D8DDDA;--blue:#2D4FA2;--on-blue:#FFFFFF;--link:#2D4FA2;
+  --butter:#F2D27A;--celadon:#BFD4C3;--salmon:#F0B49A;--sky:#BCD3E6;--bone:#E6DFCF;--moss:#A9B77D;--on-glaze:#1C2430;
+  --display:"Young Serif","Recipe Kai","Kaiti SC",KaiTi,STKaiti,serif;
+  --body:"Figtree","PingFang SC","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;
+  color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --wall:#11161D;--tile:#1A212B;--ink:#E8ECE7;--mute:#9AA5B2;--line:#2B3440;--blue:#2D4FA2;--link:#9DB4F2;
+  --butter:#7A6122;--celadon:#3E5E50;--salmon:#844733;--sky:#33536C;--bone:#575143;--moss:#4D5C2D;--on-glaze:#F5F3EA;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --wall:#11161D;--tile:#1A212B;--ink:#E8ECE7;--mute:#9AA5B2;--line:#2B3440;--blue:#2D4FA2;--link:#9DB4F2;
+  --butter:#7A6122;--celadon:#3E5E50;--salmon:#844733;--sky:#33536C;--bone:#575143;--moss:#4D5C2D;--on-glaze:#F5F3EA;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--wall)}
+html.locked{overflow:hidden}
+body{margin:0;background:var(--wall);color:var(--ink);font:400 16px/1.6 var(--body)}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+a{color:var(--link)}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px;border-radius:3px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* top bar */
+.top,.tools{max-width:1680px;margin:0 auto;padding:0 20px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px;font-size:15px}
+.top a{color:var(--mute);text-decoration:none}
+.top a:hover{color:var(--link)}
+.right{display:flex;align-items:center;gap:8px}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:8px;overflow:hidden;background:var(--tile);flex:none}
+.seg button{padding:0 13px;height:37px;color:var(--mute);font-size:15px;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--blue);color:var(--on-blue)}
+.seg button:focus-visible{outline-offset:-4px;outline-color:currentColor}
+.icon{width:40px;height:40px;display:grid;place-items:center;border:1.5px solid var(--line);border-radius:8px;background:var(--tile);color:var(--mute);flex:none}
+.icon:hover{color:var(--link);border-color:var(--link)}
+.icon svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* tools */
+.bar{position:sticky;top:0;z-index:5;background:var(--wall)}
+.tools{display:flex;align-items:flex-start;gap:12px;padding-top:10px;padding-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:4px;flex:1 1 auto;min-width:0;padding:2px 0}
+.chips button{flex:none;height:36px;padding:0 12px;border-radius:8px;color:var(--mute);font-size:15px;white-space:nowrap}
+.chips button:hover{color:var(--link)}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--wall)}
+.search{position:relative;flex:0 0 230px}
+.search input{width:100%;height:40px;border:1.5px solid var(--line);border-radius:8px;background:var(--tile);padding:0 12px;font-size:16px}
+.search input::placeholder{color:var(--mute);opacity:1}
+.search input:focus{outline:none;border-color:var(--link)}
+
+/* wall of tiles */
+.wall{max-width:1680px;margin:0 auto;padding:0 20px 28px;display:grid;gap:5px;grid-template-columns:repeat(auto-fill,minmax(212px,1fr));grid-auto-flow:row dense}
+.t{position:relative;border-radius:3px;overflow:hidden;min-height:0}
+.cover{grid-column:span 2;grid-row:span 2;background:var(--blue);color:#fff;padding:clamp(20px,2.4vw,34px);display:flex;flex-direction:column;isolation:isolate;min-height:330px}
+.cover h1{font-size:clamp(46px,5.2vw,82px);line-height:.98;letter-spacing:-.015em}
+.cover .zh{font:400 clamp(21px,1.9vw,28px)/1.3 var(--display);margin:14px 0 0}
+.cover p{text-wrap:balance;margin:12px 0 0;max-width:25ch;font-size:16px;line-height:1.55;color:#E3EAFB}
+html[data-lang="zh"] .cover p{max-width:17em;text-wrap:wrap}
+.cover p span{display:inline-block}
+.cover img{position:absolute;z-index:-1;right:-17%;bottom:-25%;width:74%;transform:rotate(0)}
+.label{background:var(--tile);padding:16px 16px 14px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.label h2{font-size:25px;line-height:1.18;color:var(--link)}
+.label p{margin:8px 0 0;font-size:14px;line-height:1.5;color:var(--mute)}
+.label .o{margin-top:3px}
+.label span{font-size:14px;color:var(--mute)}
+.dish{display:flex;flex-direction:column;text-decoration:none;color:var(--on-glaze);background:var(--g)}
+.dish .pic{padding:5% 5% 0;display:block}
+img{height:auto}
+.dish img{display:block;width:100%;aspect-ratio:1;transition:transform .45s cubic-bezier(.2,.8,.3,1)}
+.dish .cap{padding:4px 14px 13px;margin-top:auto;display:block}
+.dish b{display:block;font:400 19px/1.22 var(--display)}
+.dish i{display:flex;justify-content:space-between;gap:10px;font-style:normal;font-size:13.5px;line-height:1.35;margin-top:4px;opacity:.82}
+.dish i span:last-child{white-space:nowrap}
+.dish:focus-visible{outline-offset:-5px;outline-color:var(--on-glaze)}
+@media (hover:hover){.dish:hover img{transform:rotate(9deg) scale(1.045)}}
+.none{grid-column:1/-1;padding:56px 0 70px;text-align:center;color:var(--mute)}
+.none b{display:block;font:400 25px/1.3 var(--display);color:var(--ink);margin-bottom:6px}
+.foot{max-width:1680px;margin:0 auto;padding:8px 20px 56px;font-size:14px;color:var(--mute)}
+.foot p{margin:0 0 4px;max-width:66ch}
+.g-butter{--g:var(--butter)}.g-celadon{--g:var(--celadon)}.g-salmon{--g:var(--salmon)}.g-sky{--g:var(--sky)}.g-bone{--g:var(--bone)}.g-moss{--g:var(--moss)}
+
+/* recipe sheet */
+.sheet{position:fixed;inset:0;z-index:20;background:var(--wall);overflow-y:auto;overscroll-behavior:contain;display:grid;grid-template-columns:minmax(340px,41%) 1fr;align-items:start}
+.side{position:sticky;top:0;height:100vh;height:100dvh;background:var(--g);color:var(--on-glaze);display:flex;flex-direction:column;padding:18px 20px}
+.side img{margin:auto;width:min(100%,76vh);aspect-ratio:1;display:block}
+.nav{display:flex;justify-content:space-between;align-items:center}
+.nav div{display:flex;gap:6px}
+.nav button{width:44px;height:44px;border-radius:8px;display:grid;place-items:center}
+.nav button:hover{background:#ffffff40}
+.nav button:focus-visible{outline-color:currentColor}
+.nav svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.body{padding:clamp(26px,5vw,72px) clamp(20px,5vw,80px) 110px;max-width:1040px}
+.body h2:focus{outline:none}
+.body h2{font-size:clamp(34px,4vw,56px);line-height:1.06;letter-spacing:-.01em}
+.alt{font-family:var(--display);font-size:20px;color:var(--mute);margin:9px 0 0}
+.desc{font-size:18px;line-height:1.62;max-width:46ch;margin:18px 0 0}
+html[data-lang="zh"] .desc{max-width:33em}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin:24px 0 0;padding:14px 0;border-top:1.5px solid var(--line);border-bottom:1.5px solid var(--line);font-size:15px}
+.meta small{font-size:14px;color:var(--mute)}
+.step{display:inline-flex;align-items:center;gap:4px}
+.step button{width:36px;height:36px;border:1.5px solid var(--line);border-radius:8px;background:var(--tile);font-size:19px;line-height:1}
+.step button:hover{border-color:var(--link);color:var(--link)}
+.step output{min-width:88px;text-align:center;font-variant-numeric:tabular-nums}
+.awake{display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.awake input{appearance:none;width:38px;height:22px;border-radius:11px;background:var(--line);position:relative;margin:0;cursor:pointer;transition:background .2s}
+.awake input::after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:#fff;left:3px;top:3px;transition:transform .2s}
+.awake input:checked{background:var(--blue)}
+.awake input:checked::after{transform:translateX(16px)}
+.cols{display:grid;grid-template-columns:minmax(230px,5fr) 8fr;gap:clamp(28px,4vw,60px);margin-top:36px;align-items:start}
+.cols h3,.notes h3{font-size:24px;line-height:1.2;margin-bottom:12px}
+.ing{list-style:none;margin:0;padding:0}
+.ing li{border-bottom:1px solid var(--line)}
+.ing .sub{border:0;padding:20px 0 4px;font-family:var(--display);font-size:17px;color:var(--mute)}
+.ing li:first-child.sub{padding-top:0}
+.ing label{display:grid;grid-template-columns:82px 1fr;gap:10px;padding:9px 0;cursor:pointer;line-height:1.42}
+.ing input{position:absolute;opacity:0;width:1px;height:1px}
+.ing .q{color:var(--link);font-weight:600;font-variant-numeric:tabular-nums}
+.ing .q.soft{font-weight:400;color:var(--mute)}
+.ing small{display:block;font-size:13.5px;color:var(--mute)}
+.ing input:checked~span{text-decoration:line-through;opacity:.45}
+.ing li:has(:focus-visible){outline:3px solid var(--link);outline-offset:2px;border-radius:3px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:38px 1fr;padding-bottom:26px}
+.steps li::before{content:counter(s);font:400 23px/1.25 var(--display);color:var(--link)}
+.steps.ways li{grid-template-columns:1fr}.steps.ways li::before{content:none}
+.steps b{display:block;font:400 19px/1.35 var(--display)}
+.steps p{margin:4px 0 0;max-width:58ch}
+.timer{margin-top:10px;height:38px;padding:0 14px 0 11px;border:1.5px solid var(--line);border-radius:8px;background:var(--tile);display:inline-flex;align-items:center;gap:8px;font-size:15px;font-variant-numeric:tabular-nums}
+.timer svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.timer:hover{border-color:var(--link);color:var(--link)}
+.timer.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.timer.done{background:#B5452F;border-color:#B5452F;color:#fff}
+.notes{margin-top:22px;padding-top:26px;border-top:1.5px solid var(--line)}
+.notes ul{margin:0;padding:0;list-style:none}
+.notes li{padding:0 0 10px;max-width:66ch}
+.sketch{margin:22px 0 0;padding:11px 14px;background:var(--tile);border-radius:8px;font-size:15px;color:var(--mute);max-width:60ch}
+.kin{margin-top:34px;padding-top:26px;border-top:1.5px solid var(--line)}
+.kin h3{font-size:24px;line-height:1.2}
+.kin>p{margin:6px 0 16px;color:var(--mute);max-width:58ch}
+.kin div{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:5px}
+.kin .dish b{font-size:15.5px}.kin .dish .cap{padding:3px 10px 10px}
+.dock{position:fixed;z-index:30;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:6px;width:max-content;max-width:calc(100vw - 24px)}
+.dock div{display:flex;align-items:center;gap:10px;background:var(--blue);color:#fff;border-radius:10px;padding:5px 5px 5px 14px;box-shadow:0 5px 18px #0d142040;font-size:15px}
+.dock div.done{background:#B5452F}
+.dock time{font-weight:600;font-variant-numeric:tabular-nums}
+.dock button{width:36px;height:36px;border-radius:7px;display:grid;place-items:center;font-size:20px;line-height:1}
+.dock button:hover{background:#ffffff2e}
+.dock a{color:inherit;text-decoration:none}
+::view-transition-group(plate){animation-duration:.42s;animation-timing-function:cubic-bezier(.2,.8,.3,1)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.24s}
+
+@media (max-width:1180px){.cols{grid-template-columns:1fr}}
+@media (max-width:1320px) and (min-width:761px){.tools{flex-wrap:wrap}.chips{order:5;flex:1 0 100%}.search{margin-left:auto}}
+@media (max-width:860px){
+  .sheet{display:block}
+  .side{display:contents}
+  .nav{position:sticky;top:0;z-index:2;background:var(--g);color:var(--on-glaze);padding:5px 10px}
+  .side img{width:100%;height:min(80vw,400px);aspect-ratio:auto;object-fit:contain;background:var(--g);margin:-1px 0 0;padding:0 0 16px}
+  .body{padding-top:24px}
+}
+@media (max-width:760px){
+  .top,.tools,.foot{padding-left:14px;padding-right:14px}
+  .wall{padding:0 8px 24px;gap:4px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bar{position:static}
+  .tools{flex-wrap:wrap;gap:8px;padding-top:0;padding-bottom:0}
+  .search{flex:1 1 0;min-width:0}
+  .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:3px 14px}
+  .chips::-webkit-scrollbar{display:none}
+  .chipbar{position:sticky;top:0;z-index:5;background:var(--wall);padding:8px 14px 9px}
+  .cover{grid-row:auto;min-height:330px;padding:22px 20px}
+  .cover h1{font-size:clamp(46px,14.4vw,60px);max-width:6.2em}
+  .cover p{max-width:15em}
+  html[data-lang="zh"] .cover p{max-width:11em}
+  .cover img{width:58%;right:-15%;bottom:-27%}
+  .dish b{font-size:17.5px}.dish .cap{padding:3px 11px 11px}
+  .dish i{font-size:13px;flex-wrap:wrap;gap:0 8px}
+  .label{padding:13px 12px}.label h2{font-size:22px}.label p{font-size:13.5px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{.top,.bar,.chipbar,.wall,.foot,.dock,.nav,.kin,.timer,.awake,.step button{display:none!important}.sheet{position:static;display:block;overflow:visible}.side{position:static;height:auto;background:none}.side img{width:220px;margin:0}.body{padding:0}}
+</style>
+</head>
+<body>
+<div id="main">
+<header class="top"><a href="/projects/" id="back"></a>
+<div class="right"><div class="seg" role="group" aria-label="Language / 语言"><button data-l="zh" lang="zh">中文</button><button data-l="en" lang="en">English</button></div>
+<button class="icon" id="theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg></button></div></header>
+<div class="bar"><div class="tools"><div class="seg" role="group" id="view"></div><div class="chips" role="group" id="chips"></div><div class="search"><label class="sr" for="q" id="ql"></label><input id="q" type="search" autocomplete="off" enterkeyhint="search"></div><button class="icon" id="dice"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M8.6 8.6h.01M15.4 8.6h.01M12 12h.01M8.6 15.4h.01M15.4 15.4h.01" stroke-width="2.6"/></svg></button></div></div>
+<main class="wall" id="wall"></main>
+<footer class="foot" id="foot"></footer>
+</div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="name" hidden></div>
+<div class="dock" id="dock" aria-live="off"></div>
+<p class="sr" role="status" id="say"></p>
+<noscript><p style="padding:20px">This recipe book needs JavaScript. 这个菜谱需要打开 JavaScript。</p></noscript>
+<script>
+// Ingredient: [amount, unit, 中文, English, German shop name?]   amount 0 = to taste
+// ["#", 中文, English] starts a sub-list.   Step: [标题, Title, 中文, English, timer seconds?]
+const CATS = [
+  ["breakfast", "早饭", "Breakfast"],
+  ["starter", "前菜和素菜", "Starters & vegetables"],
+  ["meat", "肉菜", "Meat"],
+  ["sea", "海鲜和水产", "Seafood"],
+  ["soup", "汤", "Soup"],
+  ["staple", "主食", "Noodles, rice & dough"],
+  ["sweet", "甜点", "Sweet"]
+];
+const FORMS = [
+  ["braise", "煎香，慢炖", "Brown, then braise", "肉煎上色 + 蔬菜底 + 酒或番茄，小火慢炖", "Brown the meat + softened vegetables + wine or tomato, simmered low"],
+  ["reduce", "下酱，收汁", "Sauce, then reduce", "主料 + 一份有个性的酱汁，焖透再收浓", "Main ingredient + one sauce with character, cooked through, then reduced to a glaze"],
+  ["toss", "分头做，合炒", "Cook apart, toss together", "主料和配菜各自做到刚好，最后一起下锅", "Cook each part just right on its own, then bring them together at the end"],
+  ["oven", "交给烤箱", "Leave it to the oven", "切块 + 盐，烤到上色，好油和香草最后放", "Cut, salt, roast until golden; good oil and herbs go on last"],
+  ["plain", "白做，重蘸", "Plain meat, strong sauce", "肉只做熟，味道全在浇头或蘸料里", "Keep the meat plain and let the topping or dip do the talking"],
+  ["eggs", "酱底，卧蛋", "Eggs on a sauce", "一层有味道的底 + 刚凝固的蛋 + 面包", "A savoury base + just-set eggs + bread to mop up"],
+  ["onepot", "香料底，加汤", "Aromatics, then liquid", "先炒出香味，再加汤汁，主料煮熟就好", "Cook the aromatics first, add liquid, then just cook the main ingredient through"],
+  ["starch", "一份酱，一份主食", "One sauce, one starch", "酱先做好，面或饭最后和它相遇", "Get the sauce ready; the noodles or rice meet it at the last minute"],
+  ["dough", "面糊和面团", "Batter and dough", "面粉 + 水或奶 + 一种让它蓬起来的东西", "Flour + water or milk + something to make it rise"]
+];
+const R = [
+{ id:"cilbir", c:"breakfast", f:"eggs", g:"salmon", full:1, zh:"土耳其蛋", en:"Turkish eggs", o:"Çılbır", n:2, min:25,
+  dz:"蒜香酸奶打底，放上水波蛋，再浇一勺红椒黄油。", de:"Poached eggs on garlicky yogurt, finished with a spoonful of red-pepper butter.",
+  ing:[[250,"g","希腊酸奶（全脂）","Greek yogurt, full fat"],[1,"","大蒜，磨成泥","garlic clove, grated"],[.5,"tsp","盐","salt"],[4,"","鸡蛋，越新鲜越好","eggs, as fresh as possible"],[1,"tbsp","白醋","white vinegar"],[40,"g","黄油","butter"],[1,"tsp","阿勒颇辣椒碎","Aleppo pepper flakes","Pul Biber"],[.5,"tsp","烟熏红椒粉（可选）","smoked paprika (optional)"],[1,"tbsp","新鲜莳萝或薄荷，切碎","fresh dill or mint, chopped"],[4,"片|slice","酸面包或土耳其面包","sourdough or Turkish bread"]],
+  st:[["回温酸奶","Warm up the yogurt","酸奶、蒜泥和盐拌匀，室温放置。冰酸奶配热蛋，口感会割裂。","Mix the yogurt, garlic and salt and leave at room temperature. Fridge-cold yogurt under hot eggs is jarring.",900],
+  ["烧水","Heat the water","中小锅水烧到微滚，锅底冒小泡、不翻滚，加醋。","Bring a pan of water to a bare simmer, small bubbles and no rolling boil. Add the vinegar."],
+  ["水波蛋","Poach the eggs","鸡蛋分别磕进小碗。用勺子在水里搅出漩涡，逐个滑入，煮到蛋白凝固、蛋黄仍流心，捞出吸干水。","Crack each egg into a small bowl. Swirl the water, slide the eggs in one at a time and cook until the whites set and the yolks still run. Drain on kitchen paper.",180],
+  ["做红椒黄油","Make the pepper butter","小火融化黄油，起小泡后离火，再拌入辣椒碎和红椒粉。","Melt the butter over low heat. Once it foams, take it off the heat and stir in the pepper flakes and paprika.",60],
+  ["组装","Put it together","酸奶铺底，放上水波蛋，浇红椒黄油，撒香草，配烤过的面包趁热吃。","Spread the yogurt, set the eggs on top, pour over the butter and scatter the herbs. Eat hot, with toast."]],
+  nz:["辣椒要离火后再放，不然容易焦苦。","没有阿勒颇辣椒，用普通红椒粉加一小撮辣椒碎代替。","不会做水波蛋，用流心煎蛋也行。"], ne:["Add the pepper flakes off the heat, or they burn and turn bitter.","No Aleppo pepper? Use ordinary paprika with a pinch of chilli flakes.","A runny fried egg works if you would rather not poach."] },
+
+{ id:"shakshuka", c:"breakfast", f:"eggs", g:"celadon", full:1, zh:"沙克舒卡", en:"Shakshuka", o:"شكشوكة", n:2, min:35,
+  dz:"番茄甜椒炖蛋，一口平底锅从头做到尾，连锅上桌。", de:"Eggs set in a thick tomato and pepper sauce. One pan from start to table.",
+  ing:[[2,"tbsp","橄榄油","olive oil"],[1,"","中等洋葱，切丁","medium onion, diced"],[1,"","红甜椒，切丁","red pepper, diced"],[3,"","蒜瓣，切片","garlic cloves, sliced"],[1,"tsp","孜然粉","ground cumin","Kreuzkümmel"],[1,"tsp","甜红椒粉","sweet paprika","Paprika edelsüß"],[.25,"tsp","辣椒碎","chilli flakes"],[400,"g","罐装碎番茄","tinned chopped tomatoes"],[.5,"tsp","盐","salt"],[.5,"tsp","糖","sugar"],[4,"","鸡蛋","eggs"],[50,"g","菲达奶酪，捏碎","feta, crumbled"],[10,"g","香菜或欧芹，切碎","coriander or parsley, chopped"]],
+  st:[["炒软蔬菜","Soften the vegetables","中火热油，下洋葱和甜椒，炒到变软、边缘微焦。","Heat the oil over medium heat and cook the onion and pepper until soft and lightly browned at the edges.",600],
+  ["炒香料","Toast the spices","加蒜片、孜然、红椒粉和辣椒碎，不停翻炒到出香味。","Add the garlic, cumin, paprika and chilli. Stir constantly until fragrant.",60],
+  ["熬酱","Cook down the sauce","倒入番茄，加盐和糖，中小火敞盖煮到浓稠，用勺子划开能短暂看到锅底。","Add the tomatoes, salt and sugar. Simmer uncovered until a spoon dragged through leaves the base of the pan visible for a moment.",720],
+  ["下蛋","Add the eggs","用勺背压出小坑，逐个打入鸡蛋，盖盖小火焖到蛋白凝固、蛋黄仍会流动。","Press hollows with the back of a spoon and crack in the eggs. Cover and cook gently until the whites set and the yolks still run.",360],
+  ["出锅","Serve","关火，撒奶酪和香草，连锅上桌，配面包蘸着吃。","Turn off the heat, scatter over the feta and herbs, and bring the pan to the table with bread."]],
+  nz:["酱要先收浓再下蛋，不然蛋会沉下去，变成番茄蛋汤。","蛋白刚凝固就关火，余温还会继续加热。","想吃辣加 1 茶匙 harissa；想更有肉味，第一步加切片的 Merguez 或 Sucuk。"], ne:["Reduce the sauce before the eggs go in, or they sink and you get tomato egg soup.","Turn off the heat as soon as the whites set. The pan keeps cooking.","For heat, add 1 tsp harissa. For something meatier, fry sliced merguez or sucuk with the vegetables."] },
+
+{ id:"pancakes", c:"breakfast", f:"dough", g:"sky", full:1, zh:"经典松饼", en:"Classic pancakes", n:2, min:25,
+  dz:"不用酵母，泡打粉就够蓬松。能煎八张左右的小松饼。", de:"No yeast, just baking powder. Makes about eight small, fluffy pancakes.",
+  ing:[[150,"g","中筋面粉","plain flour"],[20,"g","白糖","sugar"],[2,"tsp","泡打粉","baking powder","Backpulver"],[.25,"tsp","盐","salt"],[1,"","鸡蛋","egg"],[180,"ml","牛奶","milk"],[20,"g","黄油，融化","butter, melted"]],
+  st:[["混合干料","Mix the dry things","面粉、糖、泡打粉和盐在大碗里混匀。","Combine the flour, sugar, baking powder and salt in a large bowl."],
+  ["混合湿料","Mix the wet things","另取一碗，把鸡蛋、牛奶和黄油搅匀。","In another bowl, whisk the egg, milk and butter."],
+  ["合并","Bring together","湿料倒进干料，轻轻拌到看不见干粉。有小疙瘩没关系，拌过头饼会发硬。","Pour wet into dry and fold until no dry flour shows. Lumps are fine; overmixing makes them tough."],
+  ["静置","Rest","让泡打粉开始起作用。","Let the baking powder get going.",300],
+  ["煎第一面","Cook the first side","平底锅中小火烧热，抹一层薄油。每次舀约 3 汤匙面糊，煎到表面布满气孔、边缘发干。","Heat a lightly oiled pan over medium-low. Use about 3 tbsp batter per pancake and cook until bubbles cover the top and the edges look dry.",120],
+  ["翻面","Flip","煎到底面金黄、按下去有弹性就好。","Cook until golden underneath and springy to the touch.",60]],
+  nz:["面糊要稠到能缓慢流动：太稠加牛奶，太稀加面粉。","第一张用来试火候，后面会越煎越好。"], ne:["The batter should flow slowly. Loosen with milk, thicken with flour.","The first one is for testing the heat. They get better from there."] },
+
+{ id:"poolish-pancakes", c:"breakfast", f:"dough", g:"butter", full:1, zh:"波兰种松饼", en:"Poolish pancakes", n:2, min:20,
+  dz:"用发了一夜的波兰种来做，更蓬松，带一点麦香和微酸。", de:"Made with an overnight poolish: lighter, a little wheaty, a little sour.",
+  ing:[[200,"g","波兰种（面粉和水 1:1）","poolish (equal flour and water)"],[1,"","鸡蛋","egg"],[80,"ml","牛奶","milk"],[60,"g","中筋面粉","plain flour"],[15,"g","白糖","sugar"],[.25,"tsp","盐","salt"],[1,"tsp","泡打粉","baking powder","Backpulver"],[.25,"tsp","小苏打","baking soda","Natron"],[20,"g","黄油，融化","butter, melted"]],
+  st:[["混合湿料","Mix the wet things","波兰种放进大碗，加鸡蛋、牛奶和黄油搅匀。","Put the poolish in a large bowl and stir in the egg, milk and butter."],
+  ["加干料","Add the dry things","加入面粉、糖、盐、泡打粉和小苏打，轻轻拌到看不见干粉。","Add the flour, sugar, salt, baking powder and soda. Fold until no dry flour shows."],
+  ["静置","Rest","表面会开始冒小泡。","Small bubbles will start to appear.",300],
+  ["煎第一面","Cook the first side","中小火，锅里抹一层薄油。每次约 3 汤匙面糊，煎到表面布满气孔、边缘发干。","Lightly oiled pan, medium-low heat, about 3 tbsp batter each. Cook until covered in bubbles and dry at the edges.",120],
+  ["翻面","Flip","煎到底面金黄、有弹性。","Cook until golden and springy.",60]],
+  nz:["波兰种没发起来也能用：去掉小苏打，泡打粉加到 1½ 茶匙。","用牛奶做的种，后加的牛奶减到约 70 ml，火再小一点，因为上色更快。","配黄油和枫糖浆，或者酸奶和水果。"], ne:["A poolish that never rose still works: skip the soda and use 1½ tsp baking powder.","If your poolish is made with milk, cut the added milk to about 70 ml and lower the heat. It browns faster.","Good with butter and maple syrup, or yogurt and fruit."] },
+
+{ id:"tofu-broccoli", c:"starter", f:"toss", g:"butter", full:1, zh:"蚝油西兰花煎豆腐", en:"Tofu and broccoli in oyster sauce", n:2, min:20,
+  dz:"豆腐煎到金黄，西兰花焯一下，蚝油汁一裹就好。", de:"Golden tofu, quickly blanched broccoli, and an oyster sauce that clings to both.",
+  ing:[[400,"g","老豆腐","firm tofu","Tofu fest"],[450,"g","西兰花","broccoli"],[3,"","蒜瓣","garlic cloves"],[2,"tbsp","食用油","cooking oil"],["#","酱汁","Sauce"],[1.5,"tbsp","蚝油","oyster sauce"],[1,"tbsp","生抽","light soy sauce"],[.5,"tsp","糖","sugar"],[1,"tsp","淀粉","cornflour","Speisestärke"],[4,"tbsp","清水","water"],["#","焯水","For blanching"],[1,"tsp","盐","salt"]],
+  st:[["切配","Prep","豆腐切约 2 厘米的方块，吸干表面水分。西兰花切小朵，粗茎去皮切片。蒜切末。","Cut the tofu into 2 cm cubes and pat very dry. Cut the broccoli into small florets; peel and slice the thick stem. Mince the garlic."],
+  ["调汁","Mix the sauce","酱汁材料在小碗里搅匀。","Stir the sauce ingredients together in a small bowl."],
+  ["焯西兰花","Blanch the broccoli","水开后放盐和几滴油，下西兰花，捞出沥干。","Boil water with the salt and a few drops of oil. Blanch the broccoli and drain well.",60],
+  ["煎豆腐","Fry the tofu","油烧热，豆腐铺开，中火煎到各面金黄。前两分钟别动它。","Heat the oil, spread out the tofu and fry over medium heat until golden on all sides. Leave it alone for the first two minutes.",480],
+  ["合炒","Toss","豆腐推到一边，蒜末炒香，倒入西兰花一起翻炒。","Push the tofu aside, fry the garlic until fragrant, then toss in the broccoli."],
+  ["收汁","Glaze","酱汁再搅一下倒进去，炒到变浓、裹住豆腐和西兰花。","Stir the sauce again, pour it in and toss until it thickens and coats everything.",90]],
+  nz:["豆腐吸得越干、动得越少，皮越脆。","没有蚝油：2 勺生抽加半勺老抽，糖多放一点。","想吃辣，爆蒜时加干辣椒。"], ne:["The drier the tofu and the less you move it, the better the crust.","No oyster sauce? Use 2 tbsp light soy, ½ tbsp dark soy and a little more sugar.","For heat, fry dried chillies with the garlic."] },
+
+{ id:"salted-yolk-pumpkin", c:"starter", f:"toss", g:"celadon", full:1, zh:"咸蛋黄焗南瓜", en:"Pumpkin in salted egg yolk", n:2, min:30,
+  dz:"外面一层金沙蛋黄，里面绵软带甜。关键是蛋黄要炒到起泡出沙。", de:"Soft, sweet pumpkin in a sandy, savoury yolk crust. The trick is frying the yolk until it foams.",
+  ing:[[400,"g","南瓜，去皮去籽后","pumpkin, peeled and seeded"],[3,"","咸鸭蛋黄","salted duck egg yolks"],[3,"tbsp","玉米淀粉","cornflour","Speisestärke"],[300,"ml","油，炸用","oil, for frying"],[1,"tbsp","黄油或油，炒蛋黄用","butter or oil, for the yolks"],[1,"tsp","料酒","cooking wine"],[.5,"tsp","白糖","sugar"],[1,"","小葱，切葱花","spring onion, sliced"]],
+  st:[["切南瓜","Cut the pumpkin","切成约 1 厘米粗、6 厘米长的条，太薄容易塌。","Cut into batons about 1 cm thick and 6 cm long. Thinner ones collapse."],
+  ["蒸蛋黄","Steam the yolks","蛋黄淋料酒，上锅蒸熟，趁热压碎，越细越好。","Sprinkle the yolks with the wine and steam. Mash while hot, as fine as you can.",480],
+  ["焯南瓜","Blanch","沸水里煮到半熟，捞出，彻底吸干。","Boil until half cooked, drain and dry thoroughly.",60],
+  ["裹粉，炸","Coat and fry","裹薄薄一层淀粉。油约 170°C，分批炸到表面微硬、边缘微黄。","Dust with a thin coat of cornflour. Fry in batches at about 170°C until the outside firms up and the edges colour.",180],
+  ["炒蛋黄沙","Foam the yolks","另起锅，小火化黄油，下蛋黄不停翻炒，直到冒起密集的细泡，加糖。","In another pan, melt the butter over low heat and stir the yolks constantly until they foam with fine bubbles. Add the sugar.",90],
+  ["翻拌","Toss","倒入南瓜快速翻拌裹匀，撒葱花。","Toss in the pumpkin quickly to coat, and finish with spring onion."]],
+  nz:["不想油炸：裹粉后喷一点油，空气炸锅 180°C 12 分钟，或烤箱 200°C 15 分钟，中途翻一次。","蛋黄不出沙，多半是火太大，或者没蒸透、没压碎。","剩下的咸蛋白切碎，留着炒青菜。"], ne:["To skip deep-frying, spray the coated pumpkin with oil and air-fry at 180°C for 12 minutes, or roast at 200°C for 15, turning once.","If the yolks will not foam, the heat was too high, or they were under-steamed or not mashed enough.","Chop the leftover salted whites and stir-fry them with greens."] },
+
+{ id:"roast-potatoes", c:"starter", f:"oven", g:"sky", zh:"烤土豆配两种橄榄油", en:"Roast potatoes, two olive oils", n:4, min:60,
+  dz:"同一盘土豆，一半淋柔和果香的油，一半淋苦辣的油，差别一口就能吃出来。", de:"One tray of potatoes, half with a soft fruity oil and half with a bitter, peppery one. You taste the difference in one bite.",
+  ing:[[0,"","小土豆","small potatoes"],[0,"","盐","salt"],[0,"","一瓶柔和果香的橄榄油","a mild, fruity olive oil"],[0,"","一瓶苦辣强烈的橄榄油","a robust, peppery olive oil"]],
+  st:[["切半，加盐","Halve and salt","土豆洗净切半，只加盐，先不放油。","Wash and halve the potatoes. Salt only, no oil yet."],
+  ["烤","Roast","200°C 烤 45–60 分钟，中途翻一次，叉子能轻松扎透就好。","Roast at 200°C for 45–60 minutes, turning once, until a fork slides in easily.",2700],
+  ["淋油","Dress","出炉马上分成两盘，各淋一种油，再撒一点盐。","Divide between two plates straight from the oven. Dress each with a different oil and a little more salt."]],
+  nz:["好油后加：高温会盖掉油本身的香气。"], ne:["Good oil goes on last. Oven heat flattens its aroma."] },
+
+{ id:"roast-vegetables", c:"starter", f:"oven", g:"butter", zh:"烤蔬菜", en:"Roast vegetables", n:4, min:35,
+  dz:"西葫芦、彩椒和红洋葱，切大块，烤到边缘微焦。", de:"Courgette, peppers and red onion, cut large and roasted until the edges catch.",
+  ing:[[0,"","西葫芦","courgette","Zucchini"],[0,"","彩椒","peppers","Paprika"],[0,"","红洋葱","red onion"],[0,"","盐和黑胡椒","salt and black pepper"],[0,"","干香草（可选）","dried herbs (optional)"],[0,"","橄榄油","olive oil"]],
+  st:[["切大块","Cut large","切小了容易烤干。用盐、黑胡椒和香草调味。","Small pieces dry out. Season with salt, pepper and herbs."],
+  ["烤","Roast","200°C 烤 20–30 分钟，到边缘微微焦。","Roast at 200°C for 20–30 minutes, until lightly charred at the edges.",1200],
+  ["淋油","Dress","出炉后再淋橄榄油。","Pour over the olive oil once it is out of the oven."]],
+  nz:["烤盘里别放太多油，留着最后淋。"], ne:["Go easy on oil in the tray. Save it for the end."] },
+
+{ id:"baked-brie", c:"starter", f:"oven", g:"moss", zh:"烤 Brie 配小番茄", en:"Baked brie with cherry tomatoes", n:4, min:12,
+  dz:"空气炸锅十分钟，抹在烤面包上，一上桌就没了。", de:"Ten minutes in the air fryer, then spread on toast. It never lasts long.",
+  ing:[[1,"小块|small piece","Brie 奶酪","brie"],[0,"","小番茄","cherry tomatoes"],[0,"","迷迭香","rosemary"],[4,"片|slice","面包","bread"]],
+  st:[["摆好","Arrange","Brie 和小番茄放进小烤碗，撒迷迭香。","Put the brie and tomatoes in a small dish and add the rosemary."],
+  ["烤","Bake","空气炸锅烤 10 分钟左右，到奶酪流心、番茄裂开。","Air-fry for about 10 minutes, until the cheese is molten and the tomatoes split.",600],
+  ["上桌","Serve","趁热抹在烤好的面包上。","Spread on toast while hot."]],
+  nz:["放到最后再烤，出炉马上吃。"], ne:["Bake it last and eat it straight away."] },
+
+{ id:"pumpkin-salad", c:"starter", f:"oven", g:"salmon", zh:"烤南瓜沙拉", en:"Roast pumpkin salad", n:4, min:35,
+  dz:"热南瓜配凉生菜，油醋汁一拌。", de:"Warm pumpkin, cool lettuce, a simple vinaigrette.",
+  ing:[[0,"","南瓜","pumpkin"],[0,"","生菜","lettuce"],[0,"","橄榄油和盐","olive oil and salt"],[0,"","油醋汁","vinaigrette"]],
+  st:[["烤南瓜","Roast the pumpkin","南瓜切块，拌橄榄油和盐，200°C 烤 25–30 分钟。","Cube the pumpkin, toss with olive oil and salt and roast at 200°C for 25–30 minutes.",1500],
+  ["拌","Toss","和生菜拌在一起，用油醋汁调味。","Toss with the lettuce and dress with the vinaigrette."]],
+  nz:["客人胃口大的话，改做南瓜汤更顶饱。"], ne:["For hungrier guests, make pumpkin soup instead."] },
+
+{ id:"three-cup-chicken", c:"meat", f:"reduce", g:"butter", full:1, zh:"三杯鸡", en:"Three-cup chicken", n:4, min:40,
+  dz:"麻油、酱油、米酒收成浓汁，起锅前下一大把九层塔。", de:"Sesame oil, soy sauce and rice wine cooked down to a glaze, with a big handful of Thai basil at the end.",
+  ing:[[1200,"g","带骨鸡腿，剁块（用去骨的，取三分之二重量）","bone-in chicken legs, chopped (or two thirds the weight in boneless thigh)","Hähnchenschenkel"],[3,"tbsp","黑麻油","toasted sesame oil","geröstetes Sesamöl"],[1,"tbsp","植物油","neutral oil"],[50,"g","老姜，带皮切薄片","mature ginger, unpeeled, thinly sliced"],[12,"","蒜瓣，整粒","garlic cloves, whole"],[3,"","干辣椒","dried chillies"],[120,"ml","米酒","rice wine"],[3,"tbsp","生抽","light soy sauce"],[1,"tbsp","老抽","dark soy sauce"],[1,"tbsp","冰糖或白糖","rock sugar or sugar"],[40,"g","九层塔，摘叶","Thai basil leaves","Thai-Basilikum"]],
+  st:[["擦干鸡肉","Dry the chicken","用厨房纸彻底擦干，不用焯水。","Pat completely dry. No need to blanch."],
+  ["煸姜","Fry the ginger","两种油一起下锅，中小火煸姜片到边缘卷曲。火大了麻油会发苦。","Heat both oils over medium-low and fry the ginger until the edges curl. Too much heat turns sesame oil bitter.",300],
+  ["煎鸡","Brown the chicken","转中火，鸡皮朝下，煎到两面金黄。","Turn up to medium. Start skin side down and brown both sides.",480],
+  ["蒜和辣椒","Garlic and chilli","炒到蒜表面微黄。","Fry until the garlic takes on some colour.",120],
+  ["焖","Braise","下糖、生抽、老抽翻匀上色，倒入米酒，煮开后盖盖小火焖透。去骨鸡腿肉焖 8 分钟左右。","Add the sugar and both soy sauces and toss to coat. Pour in the wine, bring to a boil, cover and simmer until cooked through. Boneless thigh takes about 8 minutes.",900],
+  ["收汁","Reduce","开盖转中大火，不断翻动，收到酱汁浓稠、裹住鸡块。","Uncover, raise the heat and keep turning until the sauce is thick and clings.",240],
+  ["下九层塔","Basil","关火，放九层塔翻几下，叶子刚变软就出锅。","Turn off the heat, fold in the basil and serve as soon as it wilts."]],
+  nz:["“三杯”不必真的各放一杯，那样又油又咸。","没有米酒用绍兴酒，老抽减半；料酒如果加了盐，生抽先少放 1 大匙。","收汁前先尝，偏咸就加一点水和糖。"], ne:["Despite the name, do not use a full cup of each. It would be greasy and far too salty.","Shaoxing wine can replace rice wine; halve the dark soy. If your cooking wine is salted, start with 1 tbsp less light soy.","Taste before reducing. If salty, add a little water and sugar."] },
+
+{ id:"teriyaki-chicken", c:"meat", f:"reduce", g:"moss", full:1, zh:"牛丼汁照烧鸡腿", en:"Teriyaki chicken with gyudon sauce", n:2, min:35, wait:["另加腌一晚","plus overnight marinating"],
+  dz:"没有照烧汁，用现成的牛丼汁也能做：皮脆，酱亮。", de:"No teriyaki sauce in the house? Bottled gyudon sauce does the job: crisp skin, glossy glaze.",
+  ing:[[2,"","去骨鸡腿肉（每片约 250 g）","boneless chicken thighs (about 250 g each)"],["#","腌料","Marinade"],[3,"tbsp","牛丼汁","gyudon sauce"],[1,"tbsp","清酒或料酒","sake or cooking wine"],[1,"tbsp","水","water"],[1,"tsp","姜泥（可选）","grated ginger (optional)"],["#","收汁","Glaze"],[4,"tbsp","牛丼汁","gyudon sauce"],[2,"tsp","蜂蜜或糖","honey or sugar"],[1,"tbsp","水","water"],[1,"tsp","白芝麻（可选）","white sesame (optional)"]],
+  st:[["前一晚腌","Marinate overnight","鸡腿擦干，鸡皮戳几下，和腌料抓匀，冷藏 12–24 小时。","Dry the chicken, prick the skin, rub with the marinade and refrigerate for 12–24 hours."],
+  ["回温，擦干","Bring up and dry","下锅前拿出来回温，把表面酱汁擦干。腌料别倒进锅。","Take it out of the fridge before cooking and wipe off the marinade. Do not pour it into the pan.",600],
+  ["煎鸡皮","Crisp the skin","冷锅，鸡皮朝下，中小火慢慢逼出油脂，煎到金黄酥脆。","Start in a cold pan, skin side down, over medium-low. Let the fat render until golden and crisp.",420],
+  ["翻面","Turn","把肉煎熟，最厚处不再有血水，吸掉多余的鸡油。","Cook through until the thickest part runs clear. Blot away most of the fat.",270],
+  ["收汁","Glaze","调小火，倒入收汁料，不停把酱汁淋到鸡上，收到能挂住、发亮。","Lower the heat, add the glaze and keep spooning it over until sticky and shiny.",180],
+  ["切块","Slice","静置一两分钟再切，淋酱汁，撒芝麻，配米饭。","Rest for a minute or two, slice, spoon over the sauce and scatter sesame. Serve with rice."]],
+  nz:["腌过生鸡肉的料别拿来收汁，用新的那份。","牛丼汁咸度差别很大，第一次做先少放，边尝边补。","想更挂汁，最后淋一点水淀粉。"], ne:["Never glaze with the marinade the raw chicken sat in. Use the fresh portion.","Gyudon sauces vary a lot in salt. Start with less and taste as you go.","For a thicker glaze, finish with a few drops of cornflour slurry."] },
+
+{ id:"cacciatora", c:"meat", f:"braise", g:"celadon", full:1, zh:"猎人炖鸡", en:"Hunter’s chicken", o:"Pollo alla cacciatora", n:4, min:45,
+  dz:"番茄红酒炖鸡腿，酱汁留得足，正好拌 tagliatelle。", de:"Chicken thighs in tomato and wine, with plenty of sauce for the tagliatelle.",
+  ing:[[420,"g","去骨鸡腿肉，切大块","boneless chicken thigh, in large pieces"],[1,"tsp","盐","salt"],[.5,"tsp","黑胡椒","black pepper"],[1,"tbsp","面粉","flour"],[2,"tbsp","橄榄油","olive oil"],[1,"","洋葱，切丁","onion, diced"],[3,"","蒜瓣，切片","garlic cloves, sliced"],[1,"","彩椒，切条","pepper, in strips"],[200,"g","蘑菇，切片","mushrooms, sliced"],[120,"ml","干红或干白葡萄酒","dry red or white wine"],[400,"g","罐装碎番茄","tinned chopped tomatoes"],[120,"ml","鸡高汤或水","chicken stock or water"],[1,"tsp","迷迭香或百里香，切碎","rosemary or thyme, chopped"],[60,"g","黑橄榄（可选）","black olives (optional)"],[1,"tbsp","欧芹，切碎","parsley, chopped"],[250,"g","鲜 tagliatelle","fresh tagliatelle"]],
+  st:[["调味","Season","鸡肉用盐、黑胡椒和面粉拌匀。","Toss the chicken with the salt, pepper and flour."],
+  ["煎鸡","Brown","热油，皮面朝下煎到两面金黄，盛出。不用煎熟。","Heat the oil and brown the chicken, skin side first. Set aside; it does not need to be cooked through.",360],
+  ["炒蔬菜","Cook the vegetables","同一口锅炒洋葱、彩椒和蘑菇，炒到蘑菇的水收干，再下蒜。","In the same pan, cook the onion, pepper and mushrooms until the liquid has gone. Add the garlic.",420],
+  ["烹酒","Add the wine","倒入酒，刮起锅底焦香，煮到剩一半左右。","Pour in the wine, scrape up the browned bits and reduce by about half.",120],
+  ["炖","Simmer","加番茄、高汤和香草，鸡肉回锅，盖盖小火炖。","Add the tomatoes, stock and herbs, return the chicken, cover and simmer.",1500],
+  ["收汁","Reduce","开盖加橄榄，收到能挂在面上，尝味补盐。","Uncover, add the olives and reduce until it coats pasta. Taste for salt.",300],
+  ["出锅","Serve","撒欧芹，和刚煮好的 tagliatelle 一起上桌。","Scatter with parsley and serve with just-cooked tagliatelle."]],
+  nz:["炖到还剩 10 分钟时烧水煮面，时间正好。鲜面只要 2–3 分钟。","红酒更浓，白酒更清爽。没有酒，用高汤加一小勺醋。","留一点煮面水，酱太稠时调开。"], ne:["Put the pasta water on with 10 minutes of simmering left. Fresh pasta needs only 2–3 minutes.","Red wine makes it deeper, white makes it lighter. Without wine, use stock and a small spoon of vinegar.","Keep some pasta water to loosen the sauce."] },
+
+{ id:"coq-au-vin", c:"meat", f:"braise", g:"salmon", full:1, zh:"红酒炖鸡", en:"Chicken in red wine", o:"Coq au vin", n:6, min:70,
+  dz:"带骨鸡腿、培根、蘑菇和一整瓶红酒，配土豆泥和法棍。两个人分工，一小时多一点。", de:"Bone-in thighs, bacon, mushrooms and a whole bottle of red, with mash and baguette. A little over an hour with two cooks.",
+  ing:[[12,"","带皮带骨鸡腿排（每个约 150 g）","chicken thighs, bone-in and skin-on (about 150 g each)","Hähnchenoberschenkel"],[200,"g","培根丁","bacon lardons","Speckwürfel"],[400,"g","棕蘑菇，切四瓣","brown mushrooms, quartered","braune Champignons"],[2,"","中等洋葱，切丁","medium onions, diced"],[2,"","胡萝卜，切片","carrots, sliced"],[4,"","蒜瓣，切末","garlic cloves, minced"],[2,"tbsp","面粉","plain flour"],[2,"tbsp","番茄膏","tomato paste","Tomatenmark"],[750,"ml","干红葡萄酒","dry red wine","Spätburgunder"],[200,"ml","鸡高汤","chicken stock","Hühnerbrühe"],[3,"枝|sprig","新鲜百里香","fresh thyme","Thymian"],[2,"","月桂叶","bay leaves","Lorbeerblätter"],[2,"tbsp","黄油","butter"],[3,"tbsp","橄榄油或植物油","olive or neutral oil"],[0,"","盐和黑胡椒","salt and black pepper"],[0,"","欧芹，切碎","parsley, chopped"],["#","土豆泥","Mash"],[1500,"g","粉质土豆","floury potatoes","mehligkochende Kartoffeln"],[200,"ml","牛奶，温热","milk, warmed"],[100,"g","黄油","butter"]],
+  st:[["备料","Prep","鸡肉擦干，两面用盐和胡椒调味。切好蔬菜。","Pat the chicken dry and season both sides. Cut the vegetables."],
+  ["煎鸡","Brown the chicken","平底锅用大部分油，中大火，皮朝下煎 5–6 分钟到深金黄，翻面再煎 2 分钟。分批煎，别挤。","Use most of the oil in a frying pan over medium-high. Brown skin side down for 5–6 minutes until deep golden, then 2 minutes more. Work in batches.",360],
+  ["做酱底","Start the sauce","大锅中火煸培根约 5 分钟出油，下洋葱和胡萝卜炒 5 分钟，再下蒜炒 1 分钟。","In the large pot, render the bacon for about 5 minutes. Add the onions and carrots for 5 minutes, then the garlic for 1.",660],
+  ["下面粉","Thicken","加番茄膏和面粉，炒 1 分钟。","Stir in the tomato paste and flour and cook for 1 minute.",60],
+  ["倒酒","Add the liquid","边搅边倒入红酒，加高汤、百里香和月桂叶，煮开。煎鸡的锅也用一点酒刮一刮，倒进来。","Pour in the wine while stirring, then the stock, thyme and bay. Bring to a boil. Rinse the browning pan with a splash of wine and add that too."],
+  ["炖","Braise","放入鸡肉，皮朝上，大半没在汤里。盖盖小火炖 30–35 分钟，到能轻松脱骨。","Nestle in the chicken, skin up and mostly submerged. Cover and simmer for 30–35 minutes, until it pulls from the bone.",1800],
+  ["蘑菇","Mushrooms","黄油大火煎蘑菇 6–8 分钟到上色，最后 10 分钟加进大锅。","Fry the mushrooms in the butter over high heat for 6–8 minutes until browned. Add them for the last 10 minutes.",420],
+  ["土豆泥","Mash","土豆冷盐水下锅，煮 15–20 分钟到软，沥干，加温牛奶和黄油压成泥。","Start the potatoes in cold salted water and boil for 15–20 minutes. Drain and mash with the warm milk and butter.",900],
+  ["收尾","Finish","尝味。太稀就捞出鸡肉，敞盖大火收 5 分钟。挑出香草，撒欧芹，浇在土豆泥上。","Taste. If thin, lift out the chicken and boil the sauce uncovered for 5 minutes. Remove the herbs, scatter parsley and serve over the mash."]],
+  nz:["酒选自己也愿意喝的干红，避开甜的和橡木味重的。酒精不会完全挥发，有人不喝酒要提前说。","太酸：加一小撮糖或一点黄油。","提前一天炖好更入味，当天热一下，只做土豆泥。"], ne:["Use a dry red you would happily drink; avoid sweet or very oaky ones. Not all the alcohol cooks off, so tell guests who avoid it.","Too sour? A pinch of sugar or a little more butter.","Even better the next day. Braise ahead, reheat gently and make only the mash fresh."] },
+
+{ id:"chili", c:"meat", f:"braise", g:"sky", full:1, zh:"墨西哥风味辣肉酱", en:"Chili con carne", n:8, min:60,
+  dz:"一大锅牛肉和豆子，配米饭，桌上摆满配料，大家自己加。", de:"A big pot of beef and beans over rice, with toppings on the table so everyone builds their own bowl.",
+  ing:[[1500,"g","牛肉末","ground beef","Rinderhackfleisch"],[3,"","洋葱，切丁","onions, diced"],[2,"","红甜椒，切丁","red peppers, diced"],[6,"","蒜瓣，切末","garlic cloves, minced"],[3,"罐|tin","碎番茄（每罐 400 g）","chopped tomatoes (400 g each)","gehackte Tomaten"],[3,"tbsp","番茄膏","tomato paste","Tomatenmark"],[3,"罐|tin","红腰豆，沥干（每罐 400 g）","kidney beans, drained (400 g each)","Kidneybohnen"],[1,"罐|tin","玉米（可选）","sweetcorn (optional)","Mais"],[400,"ml","牛肉高汤","beef stock"],[3.5,"tbsp","Chili con carne 混合香料","chili con carne spice mix","Chili-con-Carne-Gewürz"],[1,"tbsp","孜然粉","ground cumin","Kreuzkümmel"],[1,"tbsp","烟熏红椒粉","smoked paprika"],[2,"tsp","干牛至","dried oregano"],[20,"g","黑巧克力（可选）","dark chocolate (optional)"],[3,"tbsp","油","oil"],[2,"tsp","盐","salt"],["#","米饭和配料","Rice and toppings"],[800,"g","长粒米","long-grain rice"],[1200,"ml","煮饭的水","water for the rice"],[400,"g","酸奶油","sour cream","Schmand"],[300,"g","切达或高达，擦丝","cheddar or gouda, grated"],[1,"把|bunch","小葱","spring onions"],[2,"","青柠，切角","limes, in wedges"],[0,"","玉米片、香菜","tortilla chips, coriander"]],
+  st:[["煎牛肉","Brown the beef","大锅大火，用大部分油，分两批把牛肉煎到边缘焦脆，每批 4–5 分钟，盛出。","Use most of the oil in a large pot over high heat. Brown the beef in two batches until crisp at the edges, 4–5 minutes each. Set aside.",300],
+  ["炒蔬菜","Cook the vegetables","转中火，加剩下的油，洋葱和甜椒炒 6–8 分钟到软，下蒜炒 1 分钟。","Lower to medium, add the rest of the oil and cook the onions and peppers for 6–8 minutes until soft. Add the garlic for 1 minute.",480],
+  ["炒香料","Toast the spices","下所有香料和番茄膏，炒到出香味。","Stir in all the spices and the tomato paste until fragrant.",90],
+  ["加汤料","Add the rest","牛肉回锅，加番茄、豆子、玉米、高汤和盐，煮开。","Return the beef. Add the tomatoes, beans, corn, stock and salt, and bring to a boil."],
+  ["炖","Simmer","敞盖小火炖，每 5–10 分钟搅一搅，到勺子划过能留下痕迹。","Simmer uncovered, stirring every 5–10 minutes, until a spoon leaves a trail.",1800],
+  ["煮饭","Cook the rice","米淘净，加水和一小撮盐煮开，盖盖最小火 12 分钟，关火焖 10 分钟。","Rinse the rice. Boil with the water and a pinch of salt, cover and cook on the lowest heat for 12 minutes, then rest off the heat for 10.",720],
+  ["收尾","Finish","拌入巧克力，尝咸淡、辣度和酸度。味道平就挤一点青柠。","Stir in the chocolate. Taste for salt, heat and acidity; a squeeze of lime lifts it."]],
+  nz:["德国超市的 Chilipulver 常常是纯辣椒粉，比美式混合香料辣得多。只有这种的话，先放 1–2 茶匙。","太稀：再敞盖煮一会儿，或把一部分豆子压碎。","吃素：牛肉换成两罐豆子加扁豆，用蔬菜高汤。","提前一天做更好吃。"], ne:["German “Chilipulver” is often pure hot chilli, far stronger than an American blend. If that is all you have, start with 1–2 tsp.","Too thin? Simmer longer, or mash some of the beans.","Vegetarian: swap the beef for two more tins of beans plus lentils, and use vegetable stock.","Better the next day."] },
+
+{ id:"pork-belly-potatoes", c:"meat", f:"reduce", g:"bone", zh:"五花肉炖土豆", en:"Braised pork belly with potatoes", n:3, min:60,
+  dz:"总共约一小时，关键是土豆后放。", de:"About an hour in all. The one thing to remember: potatoes go in late.",
+  ing:[[0,"","五花肉，切块","pork belly, in chunks","Schweinebauch"],[0,"","土豆，滚刀块","potatoes, in large chunks"],[0,"","糖，炒糖色用","sugar, for caramel"],[0,"","酱油","soy sauce"]],
+  st:[["上色","Brown","五花肉冷水下锅焯一下，或直接小火煸出油，再炒糖色上色。","Blanch the pork from cold, or render it slowly in the pan, then colour it in caramelised sugar.",600],
+  ["炖肉","Simmer the pork","加热水没过肉，大火烧开转小火，炖 40–50 分钟。","Cover with hot water, bring to a boil, then simmer for 40–50 minutes.",2400],
+  ["下土豆","Add the potatoes","再炖 15–20 分钟，筷子能轻松扎透。","Cook for another 15–20 minutes, until a chopstick goes through easily.",900],
+  ["收汁","Reduce","大火收到汤汁挂住肉。","Turn up the heat until the sauce clings.",300]],
+  nz:["想要土豆完整，用黄心的，切大块；想让汤变稠，就早点放。","高压锅：上汽后 15–20 分钟，泄压后加土豆再煮 8–10 分钟。"], ne:["For whole pieces, use waxy potatoes cut large. For a thicker sauce, add them earlier.","Pressure cooker: 15–20 minutes at pressure, then release, add the potatoes and cook 8–10 minutes more."] },
+
+{ id:"celery-chicken", c:"meat", f:"toss", g:"salmon", zh:"芹菜炒鸡丝", en:"Chicken with celery", n:2, min:20,
+  dz:"鸡丝滑嫩，芹菜脆，二十分钟上桌。", de:"Silky strips of chicken, crisp celery, on the table in twenty minutes.",
+  ing:[[0,"","鸡胸肉","chicken breast"],[0,"","芹菜","celery"],[0,"","盐、料酒、蛋清、淀粉，腌鸡用","salt, cooking wine, egg white and cornflour, for the chicken"],[0,"","蒜末、姜末","garlic and ginger, minced"],[0,"","生抽、香油","light soy sauce, sesame oil"]],
+  st:[["腌鸡丝","Marinate","鸡胸横刀片薄再切丝，加盐、料酒、蛋清和淀粉抓匀。嫩不嫩就看这一步。","Slice the breast thin, then into strips. Massage with the salt, wine, egg white and cornflour. This is what makes it tender.",600],
+  ["焯芹菜","Blanch the celery","斜刀切段，焯一下过凉水，保住颜色和脆度。","Cut on the diagonal, blanch and cool in cold water to keep it green and crisp.",20],
+  ["滑鸡丝","Cook the chicken","热锅凉油，滑炒到变白就盛出，别炒老。","Hot pan, cool oil. Stir until the strips just turn white, then take them out."],
+  ["合炒","Toss","爆香蒜姜，芹菜大火翻两下，倒回鸡丝，用盐、少许生抽和几滴香油调味。","Fry the garlic and ginger, toss the celery over high heat, return the chicken and season with salt, a little soy and a few drops of sesame oil."]],
+  nz:["加胡萝卜丝、木耳、腰果或百合都合适。","凉拌：鸡胸煮熟撕丝，和焯过的芹菜用蒜泥、生抽、醋、辣油拌。","芹菜叶别扔，焯一下拌进去，或者做汤。"], ne:["Carrot, wood ear, cashews or lily bulb all fit in.","Cold version: poach and shred the chicken, then dress with the celery in garlic, soy, vinegar and chilli oil.","Keep the celery leaves. Blanch and add them, or put them in soup."] },
+
+{ id:"tray-chicken", c:"meat", f:"oven", g:"celadon", zh:"烤盘鸡腿配蔬菜", en:"Tray-baked chicken and vegetables", n:4, min:60,
+  dz:"动手十五分钟，剩下的交给烤箱。人多就多加一个烤盘。", de:"Fifteen minutes of work, then the oven takes over. For more people, add another tray.",
+  ing:[[0,"","带皮鸡腿","chicken legs, skin-on"],[0,"","土豆，切块（每人一两个）","potatoes, in chunks (1–2 per person)"],[0,"","胡萝卜、洋葱","carrots and onions"],[0,"","柠檬","lemon"],[0,"","橄榄油、盐、迷迭香","olive oil, salt, rosemary"]],
+  st:[["拌匀","Toss","所有东西加橄榄油、盐和迷迭香拌匀，铺在一两个烤盘上。","Toss everything with the olive oil, salt and rosemary and spread over one or two trays."],
+  ["烤","Roast","200°C 烤 40–45 分钟，鸡皮金黄、土豆软透。","Roast at 200°C for 40–45 minutes, until the skin is golden and the potatoes are soft.",2400]],
+  nz:["配一份沙拉和面包。想更顶饱，加一盘 couscous：倒开水焖 5 分钟就好。"], ne:["Serve with salad and bread. To stretch it, add couscous: pour over boiling water and cover for 5 minutes."] },
+
+{ id:"hotpot-beef", c:"meat", f:"plain", g:"butter", zh:"自制火锅牛肉片", en:"Hand-cut beef for hot pot", n:2, min:30, wait:["另加冷冻 2–4 小时","plus 2–4 hours in the freezer"],
+  dz:"买整块带油花的牛肉，卷紧，冻到半硬，逆纹切薄。", de:"Buy a marbled piece whole, roll it tight, half-freeze it, and slice thin across the grain.",
+  ing:[[700,"g","带油花的整块牛肉，去骨","well-marbled beef, boneless, in one piece","Hochrippe am Stück"],[0,"","自己喜欢的蘸料","your favourite dipping sauce"]],
+  st:[["卷紧","Roll","剔掉大块的筋，用保鲜膜卷紧成圆柱，两头拧死。让肉的纤维顺着圆柱的长边。","Trim the large sinews and roll tightly in cling film into a cylinder, twisting the ends. Keep the grain running along its length."],
+  ["冻","Freeze","冷冻到外硬、中心略软，看粗细大约 2–4 小时。","Freeze until hard outside and slightly soft in the centre, about 2–4 hours depending on thickness.",7200],
+  ["切","Slice","横着切薄片，正好断筋。","Cut thin slices straight across; that cuts the grain."]],
+  nz:["冻得太硬，先放冷藏室回软 30–60 分钟。","Rinderbrust 更便宜也更瘦，要切得极薄。Keule、Rouladen、Tafelspitz 太瘦，不适合涮。","省事的办法是请肉铺代切：„Könnten Sie das hauchdünn aufschneiden?“"], ne:["If frozen solid, soften in the fridge for 30–60 minutes first.","Brisket is cheaper and leaner, so cut it extra thin. Topside, roulade cuts and Tafelspitz are too lean.","Or ask the butcher to do it: “Könnten Sie das hauchdünn aufschneiden?”"] },
+
+{ id:"scallion-chicken", c:"meat", f:"plain", g:"sky", zh:"葱油鸡排（没有姜的那次）", en:"Scallion-oil chicken, without ginger", n:2, min:20,
+  dz:"做葱姜汁发现姜没了：葱白加倍，油烧得够烫，照样成立。", de:"Halfway to a ginger-scallion sauce with no ginger in the house. Double the scallion whites, get the oil properly hot, and it still works.",
+  ing:[[0,"","鸡排","chicken cutlets"],[0,"","盐和料酒，腌鸡用","salt and cooking wine, for the chicken"],[0,"","葱白，平时的两倍","scallion whites, twice the usual amount"],[0,"","白胡椒","white pepper"],[0,"","柠檬皮屑或青柠汁，几滴","lemon zest or a few drops of lime"],[.5,"tsp","鱼露或绍酒","fish sauce or Shaoxing wine"],[0,"","油","oil"]],
+  st:[["腌，煎","Season and fry","鸡排用盐和料酒腌一下，煎熟，切条。","Season the chicken with salt and wine, fry until cooked through and slice."],
+  ["切葱","Chop","葱白切细蓉，放进耐热的碗，加白胡椒、柠檬皮屑和鱼露。","Chop the scallion whites very fine. Put in a heatproof bowl with the pepper, zest and fish sauce."],
+  ["泼油","Pour the oil","油烧到 180°C 左右，泼下去要滋啦响，拌匀浇在鸡排上。","Heat the oil to about 180°C. It should sizzle loudly as it hits the scallions. Stir and spoon over the chicken."]],
+  nz:["有姜的话当然用姜。替代里最接近的是寿司姜，冲掉糖醋再剁；姜粉要拌进热油里激一下。","姜黄不能代替姜：颜色会染黄，味道是泥土味，没有辛辣。"], ne:["If you have ginger, use it. The closest stand-in is sushi ginger, rinsed and minced; ground ginger needs to bloom in the hot oil.","Turmeric is no substitute: it stains everything, and tastes earthy, not hot."] },
+
+{ id:"moules", c:"sea", f:"onepot", g:"moss", full:1, zh:"白葡萄酒淡菜", en:"Mussels in white wine", o:"Moules marinières", n:4, min:30,
+  dz:"红葱头、蒜、白葡萄酒、欧芹。下锅几分钟就好，汤汁留给法棍。", de:"Shallots, garlic, white wine, parsley. A few minutes in the pot, and baguette for the broth.",
+  ing:[[2000,"g","鲜活淡菜","live mussels","Miesmuscheln"],[250,"ml","干白葡萄酒","dry white wine","Weißburgunder trocken"],[3,"","红葱头，切碎","shallots, chopped","Schalotten"],[3,"","蒜瓣，切片","garlic cloves, sliced"],[40,"g","黄油","butter"],[1,"tbsp","橄榄油","olive oil"],[3,"枝|sprig","百里香","thyme","Thymian"],[1,"","月桂叶","bay leaf","Lorbeerblatt"],[4,"tbsp","平叶欧芹，切碎","flat-leaf parsley, chopped","glatte Petersilie"],[.5,"tsp","黑胡椒","black pepper"]],
+  st:[["清洗和挑拣","Clean and sort","冷水冲洗，刷净，扯掉足丝。壳破的扔掉；张开的轻敲，几分钟内不合拢的也扔掉。","Rinse in cold water, scrub and pull off the beards. Discard any with broken shells, and any open ones that do not close within a few minutes of a tap."],
+  ["炒底料","Soften the shallots","橄榄油和一半黄油，中火炒软红葱头，不要上色，再加蒜炒 1 分钟。","Heat the oil and half the butter over medium. Soften the shallots without colouring, then add the garlic for 1 minute.",240],
+  ["煮酒","Boil the wine","倒入酒，加百里香和月桂叶，大火煮开。","Add the wine, thyme and bay and bring to a fast boil.",120],
+  ["焖","Steam","倒入淡菜，盖紧，保持大火，中途端锅晃两次。壳全部张开后再煮 1–2 分钟。","Tip in the mussels, cover tightly and keep the heat high, shaking the pot twice. Once they have all opened, give them 1–2 minutes more.",360],
+  ["上桌","Serve","关火，扔掉没张开的。拌入剩下的黄油、欧芹和胡椒，先尝汤再决定加不加盐。","Off the heat, discard any that stayed shut. Stir in the rest of the butter, the parsley and pepper. Taste before adding salt."]],
+  nz:["2 kg 是四个人当主菜的量；和别的菜一起上，1–1.2 kg 配 150 ml 酒就够。","不要泡在淡水里，也不要密封。当天买当天做最好。","盛的时候别舀锅底，可能有沙。"], ne:["2 kg feeds four as a main. Alongside other dishes, 1–1.2 kg and 150 ml wine is enough.","Do not soak them in fresh water or seal them airtight. Best cooked the day you buy them.","Leave the last of the broth in the pot; that is where the sand is."] },
+
+{ id:"roast-shrimp", c:"sea", f:"oven", g:"celadon", zh:"橄榄油烤虾", en:"Roast prawns with olive oil", n:4, min:20,
+  dz:"虾要吸得很干，烤八分钟，出炉才淋最好的那瓶油。", de:"Dry the prawns well, roast for eight minutes, and save your best oil for the moment they come out.",
+  ing:[[0,"","大虾，去壳留尾","large prawns, peeled, tails on"],[0,"","盐、黑胡椒","salt and black pepper"],[0,"","蒜，切片","garlic, sliced"],[0,"","辣椒碎（可选）","chilli flakes (optional)"],[0,"","柠檬、欧芹","lemon and parsley"],[0,"","最好的那瓶橄榄油","your best olive oil"]],
+  st:[["吸干，调味","Dry and season","用厨房纸把虾彻底吸干，和盐、胡椒、蒜片拌匀，单层铺开。","Pat the prawns completely dry. Toss with salt, pepper and garlic and lay out in a single layer."],
+  ["烤","Roast","200°C 烤 8–10 分钟，变粉红、微微卷曲就好。宁早不晚。","Roast at 200°C for 8–10 minutes, until pink and just curling. Early is better than late.",480],
+  ["淋油","Dress","出炉马上挤柠檬、撒欧芹，画圈淋上橄榄油。","Straight away, squeeze over the lemon, scatter the parsley and pour the oil in circles."]],
+  nz:["虾不干，就成了蒸虾。","第 8 分钟开始盯着，余温还会继续加热。"], ne:["Wet prawns steam; they will not roast.","Start watching at 8 minutes. They keep cooking after they come out."] },
+
+{ id:"sea-cucumber-lotus", c:"sea", f:"reduce", g:"salmon", full:1, zh:"海参烧藕片", en:"Sea cucumber with lotus root", n:1, min:15,
+  dz:"葱烧海参的简化版：藕脆，海参弹。", de:"A quick take on braised sea cucumber with scallions. Crunchy lotus root, springy sea cucumber.",
+  ing:[[1,"","即食海参，切段","ready-to-eat sea cucumber, in pieces"],[100,"g","藕片","lotus root, sliced"],[1,"小把|small handful","青豆","peas"],[1,"","葱，切段","scallion, in lengths"],[1,"","番茄，切块","tomato, in chunks"],[1,"tbsp","生抽","light soy sauce"],[.5,"tsp","糖","sugar"],[0,"","水，小半碗","water, a small half bowl"],[0,"","油，稍多一点","oil, a little more than usual"]],
+  st:[["煸葱","Fry the scallion","小火把葱段煸到发焦发黄。味道都在这一步，别省。","Fry the scallion over low heat until dark gold. All the flavour comes from here."],
+  ["下藕片","Add the lotus root","翻炒一下，加生抽、糖和水。","Toss briefly, then add the soy, sugar and water.",60],
+  ["烧海参","Add the sea cucumber","放海参和青豆，中火烧 2–3 分钟收汁。","Add the sea cucumber and peas and cook over medium heat for 2–3 minutes, until reduced.",150],
+  ["番茄最后放","Tomato last","翻两下，断生就关火，保留一点酸。","Turn it a couple of times and stop while it is still a little sharp."]],
+  nz:["缺盐就切一点咸蛋白进去，或者撒碎咸蛋黄。","冷冻藕片化冻沥干再下锅。"], ne:["If it needs salt, chop in a little salted egg white, or crumble over some salted yolk.","Thaw and drain frozen lotus root first."] },
+
+{ id:"sea-cucumber-don", c:"sea", f:"starch", g:"butter", full:1, zh:"海参丼", en:"Sea cucumber rice bowl", n:1, min:15,
+  dz:"牛丼汁一煮，连汁浇在饭上。", de:"Simmered in gyudon sauce and poured over rice, juices and all.",
+  ing:[[1,"碗|bowl","米饭","cooked rice"],[3.5,"tbsp","牛丼汁","gyudon sauce"],[0,"","水，小半碗","water, a small half bowl"],[1,"","即食海参，切段","ready-to-eat sea cucumber, in pieces"],[100,"g","藕片","lotus root, sliced"],[1,"小把|small handful","青豆","peas"],[.5,"","咸蛋黄，压碎（可选）","salted egg yolk, crumbled (optional)"],[0,"","葱花","sliced scallion"]],
+  st:[["烧开酱汁","Heat the sauce","牛丼汁按包装比例兑水，烧开。","Dilute the gyudon sauce as the bottle says and bring to a boil."],
+  ["煮藕片","Lotus root first","先放藕片。","Add the lotus root.",180],
+  ["煮海参","Then the sea cucumber","放海参和青豆，小火煮 3–4 分钟，留一点汤汁。","Add the sea cucumber and peas and simmer for 3–4 minutes. Keep some of the liquid.",210],
+  ["盖饭","Over rice","连汁盖在饭上，撒葱花和咸蛋黄碎。","Spoon over the rice with the juices. Top with scallion and crumbled yolk."]],
+  nz:["照烧汁太稠太甜，海参滑，挂不住；牛丼汁更合适。","没有饭，用粉丝垫底也成立。"], ne:["Teriyaki sauce is too thick and sweet to cling to something this slippery. Gyudon sauce works better.","No rice? Serve it over glass noodles."] },
+
+{ id:"gombaleves", c:"soup", f:"onepot", g:"sky", full:1, zh:"匈牙利蘑菇汤", en:"Hungarian mushroom soup", o:"Gombaleves", n:4, min:45,
+  dz:"甜椒粉、莳萝和酸奶油调味的浓郁蘑菇汤。", de:"A rich mushroom soup with paprika, dill and sour cream.",
+  ing:[[600,"g","棕蘑菇，切片","brown mushrooms, sliced","braune Champignons"],[2,"","中等洋葱，切丁","medium onions, diced"],[2,"","蒜瓣，切末","garlic cloves, minced"],[50,"g","黄油","butter"],[1,"tbsp","匈牙利甜椒粉","sweet Hungarian paprika","Paprika edelsüß"],[3,"tbsp","面粉","flour"],[750,"ml","蔬菜或鸡高汤","vegetable or chicken stock"],[250,"ml","全脂牛奶","whole milk"],[1,"tbsp","酱油","soy sauce"],[150,"g","酸奶油，提前回温","sour cream, at room temperature","Schmand"],[3,"tbsp","新鲜莳萝，切碎","fresh dill, chopped","Dill"],[2,"tsp","柠檬汁","lemon juice"],[.5,"tsp","盐","salt"],[.25,"tsp","黑胡椒","black pepper"]],
+  st:[["炒洋葱","Cook the onions","中火化黄油，炒到洋葱透明、边缘微黄。","Melt the butter over medium heat and cook the onions until translucent and just golden at the edges.",480],
+  ["炒蘑菇","Brown the mushrooms","转中大火，炒到水分收干、蘑菇上色。汤鲜不鲜就看这一步。最后下蒜炒 30 秒。","Raise the heat and cook until their liquid is gone and they brown. This is where the flavour comes from. Add the garlic for the last 30 seconds.",600],
+  ["下面粉和甜椒粉","Flour and paprika","转小火，撒面粉翻炒 1 分钟，再下甜椒粉拌 15 秒，马上接下一步。","Lower the heat and stir in the flour for 1 minute, then the paprika for 15 seconds. Go straight on.",75],
+  ["煮汤","Simmer","分几次倒入高汤，边倒边搅，加酱油，煮开后半盖小火慢煮。","Add the stock in stages, stirring, then the soy sauce. Bring to a boil and simmer half covered.",900],
+  ["加牛奶","Add the milk","小火煮到略微浓稠，不要大滚。","Heat gently until slightly thickened. Do not let it boil hard.",300],
+  ["调入酸奶油","Stir in the sour cream","关火。先舀两勺热汤和酸奶油搅匀，再倒回锅里。","Off the heat, loosen the sour cream with two ladles of soup, then stir it back in."],
+  ["调味","Season","拌入莳萝和柠檬汁，用盐和胡椒调味。","Add the dill and lemon juice, and season."]],
+  nz:["甜椒粉只炒十几秒，炒焦会发苦。","Schmand 比 saure Sahne 脂肪高，更不容易结块。","剩汤小火加热，不要煮沸，否则酸奶油会分离。","配酸面包或黑麦面包。四个人当主菜，蘑菇加到 800 g。"], ne:["Give the paprika seconds, not minutes. Burnt paprika is bitter.","Schmand has more fat than saure Sahne and is less likely to curdle.","Reheat gently without boiling, or the cream splits.","Serve with sourdough or rye. As a main for four, use 800 g mushrooms."] },
+
+{ id:"duck-blood-soup", c:"soup", f:"onepot", g:"celadon", full:1, zh:"番茄藕片鸭血粉丝汤", en:"Duck blood and glass noodle soup with tomato", n:1, min:15,
+  dz:"把一盒速食鸭血粉丝拆开当食材，汤底换成自己炒的番茄。", de:"Take a packet of instant duck blood noodles apart, and swap the soup base for fried tomatoes.",
+  ing:[[1,"盒|packet","速食鸭血粉丝汤（用鸭血、豆腐和粉丝）","duck blood noodle soup (use the blood, tofu and noodles)"],[1,"","番茄，切块","tomato, in chunks"],[125,"g","藕片，冷冻的也行","lotus root, sliced (frozen is fine)"],[1,"小把|small handful","冷冻青豆","frozen peas"],[1,"","咸鸭蛋","salted duck egg"],[500,"ml","水","water"],[0,"","油，少许","a little oil"]],
+  st:[["炒番茄","Fry the tomato","少油小火，炒到出汁、发糊。","Cook over low heat with a little oil until it breaks down."],
+  ["煮藕片","Lotus root","加水烧开，放藕片。","Add the water, bring to a boil and add the lotus root.",180],
+  ["鸭血和豆腐","Duck blood and tofu","沥掉包装里的液体，再倒进锅。","Drain off the packing liquid, then add them.",180],
+  ["青豆和粉丝","Peas and noodles","放青豆和约一半粉丝（每人 30 g），煮到粉丝透明。","Add the peas and about half the noodles (30 g per person). Cook until clear.",210],
+  ["用咸蛋调味","Season with the egg","咸蛋白切碎当盐，半个蛋黄压碎搅进汤里，尝一下再决定要不要加料包。","Chop the salted white and use it as salt, then mash half the yolk into the broth. Taste before reaching for the sachet."]],
+  nz:["包装液很咸。忘了沥，就完全不放调料包，多加半碗水或一把青豆。","粉丝一次全放进去了也没事，煮软后用剪刀剪断，捞出一半留到第二天。"], ne:["The packing liquid is salty. If you forget to drain it, skip the sachet entirely and add half a bowl of water or more peas.","Too many noodles in the pot? Snip them with scissors once soft and keep half for tomorrow."] },
+
+{ id:"radish-fishball-soup", c:"soup", f:"onepot", g:"salmon", zh:"萝卜蘑菇鱼丸汤，五种调法", en:"Radish and fish ball soup, five ways", n:1, min:25,
+  dz:"同一锅清甜的底子，换一勺调料就是另一碗汤。下面按 500 ml 汤算。", de:"One light, sweet broth, and a different spoonful turns it into another soup. Amounts are for 500 ml.",
+  ing:[[0,"","白萝卜、蘑菇、鱼丸","white radish, mushrooms, fish balls"],[0,"","土豆，切小块（可选）","potato, in small pieces (optional)"]],
+  st:[["沙茶","Shacha","沙茶酱 1 大勺用少许油小火炒香，兑进汤里，加生抽 1 小勺、一小撮糖。想更浓，加一小勺花生酱，或一点椰奶。","Fry 1 tbsp shacha sauce gently in a little oil and stir into the soup with 1 tsp light soy and a pinch of sugar. For more body, add a little peanut butter or coconut milk."],
+  ["清汤白胡椒","Clear, with white pepper","只放盐、多一点白胡椒、几滴香油，撒葱花。最能喝出萝卜和鱼丸的鲜味。","Just salt, plenty of white pepper, a few drops of sesame oil and scallion. The best way to taste the radish and fish."],
+  ["酸辣","Hot and sour","生抽 1 勺、白胡椒多放，关火后加醋 1–2 勺和一点辣油。","1 tbsp light soy and plenty of white pepper. Off the heat, add 1–2 tbsp vinegar and a little chilli oil."],
+  ["关东煮风","Oden style","生抽 1 勺，味醂或一点糖，有木鱼花或昆布更好。","1 tbsp light soy and some mirin or sugar. Bonito flakes or kombu make it better."],
+  ["蚝油酱香","Oyster sauce","蚝油 1 小勺、生抽 1 小勺、姜片，稍微收浓，拌饭或下面条。","1 tsp oyster sauce, 1 tsp light soy and sliced ginger, reduced a little. Good over rice or noodles."]],
+  nz:["这些调料和鱼丸都咸，最后尝过再加盐。","土豆切小块要煮 15 分钟左右。鱼丸煮久会老，先捞出来，土豆软了再放回去。"], ne:["The sauces and fish balls are already salty. Taste at the end before adding any salt.","Small pieces of potato take about 15 minutes. Lift the fish balls out while they cook, or they toughen."] },
+
+{ id:"pumpkin-soup", c:"soup", f:"onepot", g:"bone", zh:"南瓜汤", en:"Pumpkin soup", n:4, min:35,
+  dz:"天凉的时候，配一片面包。", de:"For a cold day, with a slice of bread.",
+  ing:[[0,"","南瓜","pumpkin"],[0,"","洋葱","onion"],[0,"","高汤","stock"],[0,"","奶油或牛奶","cream or milk"]],
+  st:[["炒软","Soften","南瓜和洋葱炒软。","Cook the pumpkin and onion until soft."],
+  ["煮烂","Simmer","加高汤，煮到一压就烂。","Add stock and simmer until the pumpkin falls apart."],
+  ["打成泥","Blend","打到顺滑，最后加一点奶油或牛奶。","Blend until smooth and finish with a little cream or milk."]],
+  nz:["请客时用它做前菜，很顶饱，面包也能蘸着吃。"], ne:["A filling starter for guests, and good for dipping bread."] },
+
+{ id:"bolognese", c:"staple", f:"braise", g:"celadon", full:1, zh:"博洛尼亚肉酱面", en:"Ragù alla bolognese", o:"Tagliatelle al ragù", n:6, min:165,
+  dz:"慢炖两小时，番茄只是配角。成品是深褐带橘，不是红的。", de:"Two slow hours, with tomato in a supporting role. It should end up deep brown with an orange edge, not red.",
+  ing:[[800,"g","混合肉末，牛猪各半","mixed mince, half beef, half pork","gemischtes Hackfleisch"],[200,"g","Pancetta，切小丁","pancetta, finely diced"],[30,"g","黄油","butter"],[1,"","中等洋葱","medium onion"],[1,"","胡萝卜","carrot"],[2,"","西芹","celery sticks","Staudensellerie"],[250,"ml","干红，Chianti 或其他 Sangiovese","dry red, Chianti or another Sangiovese"],[2,"tbsp","番茄膏","tomato paste","Tomatenmark"],[400,"g","整颗去皮番茄罐头","tinned whole peeled tomatoes"],[500,"ml","牛肉或鸡高汤","beef or chicken stock"],[250,"ml","全脂牛奶","whole milk"],[2,"","月桂叶（就是香叶）","bay leaves","Lorbeerblätter"],[1,"pinch","肉豆蔻粉","nutmeg","Muskat"],[1,"tsp","盐，先放一半","salt, half of it at first"],[.5,"tsp","黑胡椒","black pepper"],[750,"g","鲜蛋宽面","fresh tagliatelle","frische Tagliatelle"],[100,"g","帕玛森，现刨","Parmigiano, freshly grated"]],
+  st:[["备料","Prep","三样蔬菜切 3–5 mm 细丁，番茄连汁捣碎，高汤加热，牛奶回温。","Dice the vegetables to 3–5 mm. Crush the tomatoes with their juice, warm the stock and take the milk out of the fridge."],
+  ["煸 pancetta","Render the pancetta","中小火化黄油，煸到边缘发金、油析出来。","Melt the butter over medium-low and cook the pancetta until golden at the edges and the fat runs.",300],
+  ["炒蔬菜底","Soffritto","下蔬菜丁，小火慢炒到完全变软、不上色，盛出。甜味从这里来。","Add the vegetables and cook slowly until completely soft but not coloured. Take out. This is where the sweetness comes from.",600],
+  ["分两批煎肉末","Brown the mince in two batches","空锅烧热，下一半肉末摊平，静置两三分钟，结出焦壳再压散，炒到水分全干。另一半照做。","Get the empty pot very hot. Spread half the mince flat and leave it for 2–3 minutes until it crusts, then break it up and cook until dry. Repeat.",900],
+  ["下酒","Add the wine","全部回锅，倒入红酒，刮起锅底焦香，煮到基本收干。","Return everything, add the wine, scrape the base and cook until nearly dry.",300],
+  ["番茄与高汤","Tomato and stock","番茄膏炒到颜色变深，再加番茄、高汤、月桂叶、肉豆蔻、一半盐和胡椒，煮到微沸。","Fry the tomato paste until it darkens. Add the tomatoes, stock, bay, nutmeg, half the salt and the pepper. Bring to a bare simmer.",180],
+  ["慢炖","The long simmer","最小火，盖子留条缝，炖两小时。牛奶分三四次加，每次等吸收了再加。发干就补热水。","Lowest heat, lid ajar, for two hours. Add the milk in three or four goes, letting each be absorbed. Top up with hot water if it looks dry.",7200],
+  ["定咸淡","Season","挑出月桂叶，这时才定盐。应该浓稠挂勺，不是红色汤水。","Remove the bay and only now settle the salt. It should be thick enough to sit on a spoon."],
+  ["煮面拌合","Toss with pasta","鲜面浮起来就捞，直接进酱锅，加一勺煮面水，翻炒半分钟，现刨帕玛森。","Lift the fresh pasta out as soon as it floats, straight into the sauce. Add a ladle of pasta water, toss for half a minute and grate over the Parmigiano.",150]],
+  nz:["第 4 步是分水岭。一次全下锅会出水，变成煮肉。","pancetta 够肥，所以不加橄榄油。","酒别用 Amarone、Ripasso 这类带甜味的，收汁后会发腻。","提前一天做明显更好吃，当天小火热 20 分钟。"], ne:["Step 4 makes or breaks it. All the mince at once will stew in its own water.","The pancetta brings enough fat, so there is no olive oil.","Avoid Amarone, Ripasso and other wines with a sweet edge. They turn cloying as they reduce.","Clearly better made a day ahead. Warm gently for 20 minutes."] },
+
+{ id:"amatriciana", c:"staple", f:"starch", g:"sky", full:1, zh:"阿马特里切意面", en:"Amatriciana", o:"Bucatini all’amatriciana", n:1, min:20,
+  dz:"猪脸肉加番茄，一个人的二十分钟。", de:"Guanciale and tomato. Twenty minutes for one.",
+  ing:[[100,"g","意面，bucatini 或 spaghetti","pasta, bucatini or spaghetti"],[50,"g","猪脸肉 guanciale，切条","guanciale, in strips"],[180,"g","番茄泥 passata","passata"],[25,"g","Pecorino Romano，磨碎","Pecorino Romano, grated"],[30,"ml","干白葡萄酒（可选）","dry white wine (optional)"],[1,"pinch","辣椒碎（可选）","chilli flakes (optional)"],[.25,"tsp","黑胡椒","black pepper"],[1,"tbsp","盐，煮面水用","salt, for the pasta water"]],
+  st:[["烧水","Boil the water","水烧开，加盐，尝起来要明显偏咸。","Bring a pot of water to a boil and salt it until it tastes distinctly salty."],
+  ["煸猪脸肉","Render the guanciale","冷锅，不放油，小火煸到金黄微脆。夹出一半留着最后撒。","Cold pan, no oil, low heat, until golden and just crisp. Keep half back for the top.",360],
+  ["下酒","Wine","倒入酒，刮起锅底，煮到酒味挥发。","Add the wine, scrape the pan and let the alcohol cook off.",60],
+  ["煮酱","Simmer the sauce","加番茄泥和辣椒碎，小火煮到颜色变深。","Add the passata and chilli and simmer until it darkens.",540],
+  ["煮面","Cook the pasta","比包装时间少煮 1–2 分钟。","Cook for 1–2 minutes less than the packet says.",480],
+  ["合体","Combine","面捞进酱锅，加一大勺煮面水，中大火翻炒 1 分钟。","Lift the pasta into the sauce with a big spoon of its water and toss over high heat for 1 minute.",60],
+  ["离火加奶酪","Cheese, off the heat","关火再下奶酪和黑胡椒，快速拌匀，撒上脆猪脸肉。","Turn off the heat, then quickly stir in the cheese and pepper. Top with the crisp guanciale."]],
+  nz:["火太大奶酪会结团，一定离火再放。","没有 Pecorino：帕玛森 30 g，先放一半尝一下，不够咸再补盐。","传统做法不放蒜，也不放洋葱。","去掉番茄是 Gricia，再加蛋黄就是 carbonara。"], ne:["Cheese clumps over high heat. Always add it off the flame.","No Pecorino? Use 30 g Parmigiano, half at first, then taste and correct the salt.","Traditionally there is no garlic and no onion.","Leave out the tomato and it is gricia. Add egg yolk to that and it is carbonara."] },
+
+{ id:"pesto-pasta", c:"staple", f:"starch", g:"salmon", full:1, zh:"蒜香番茄海参青酱面", en:"Pesto pasta with sea cucumber", n:1, min:15,
+  dz:"海参本身没味道，靠蒜、番茄和青酱来托。", de:"Sea cucumber has little taste of its own. Garlic, tomato and pesto carry it.",
+  ing:[[100,"g","意面","pasta"],[1,"","即食海参","ready-to-eat sea cucumber"],[2,"","中等番茄","medium tomatoes"],[3,"","蒜瓣","garlic cloves"],[2,"tbsp","青酱","pesto"],[1,"tbsp","橄榄油","olive oil"],[.5,"tsp","盐","salt"],[.25,"tsp","黑胡椒","black pepper"],[3,"tbsp","煮面水，留用","pasta water, reserved"]],
+  st:[["煮面","Cook the pasta","盐水煮到比包装时间少 1 分钟，捞之前舀出煮面水。","Boil in salted water for 1 minute less than the packet says. Scoop out some water before draining.",540],
+  ["处理海参","Prep","海参切 1 厘米斜片，开水焯一下沥干。番茄切块，蒜切片。","Slice the sea cucumber 1 cm thick, blanch briefly and drain. Chop the tomatoes and slice the garlic.",30],
+  ["炒蒜和番茄","Garlic and tomato","中火把蒜炒到微黄，下番茄炒成半酱状，加盐和胡椒。","Fry the garlic until pale gold, then cook the tomatoes down to a loose sauce. Season.",240],
+  ["下海参","Sea cucumber","只翻炒 1 分钟，久了会缩硬。","One minute only. Longer and it shrinks and toughens.",60],
+  ["拌青酱","Pesto","关火，下面条、青酱和煮面水，拌到油润发亮。","Off the heat, add the pasta, pesto and pasta water and toss until glossy."]],
+  nz:["青酱别在大火上煮，会发黑发苦。","更省事的清爽版：面还剩 1 分钟时把海参扔进去一起烫，捞出离火拌 2½ 汤匙青酱和蒜末，新鲜番茄最后铺上。"], ne:["Never cook pesto over high heat. It blackens and turns bitter.","A fresher, lazier version: drop the sea cucumber in with the pasta for its last minute, drain, toss off the heat with 2½ tbsp pesto and minced garlic, and top with raw tomato."] },
+
+{ id:"sea-cucumber-noodles", c:"staple", f:"starch", g:"moss", full:1, zh:"海参汤面", en:"Noodle soup with sea cucumber", n:1, min:15,
+  dz:"阳春面的底，浇上牛丼汁煮的海参和藕片。", de:"A plain soy broth in the Yangchun style, topped with sea cucumber and lotus root in gyudon sauce.",
+  ing:[[1,"人份|portion","面条","noodles"],["#","浇头","Topping"],[3,"tbsp","牛丼汁","gyudon sauce"],[0,"","水，小半碗","water, a small half bowl"],[1,"","即食海参，切段","ready-to-eat sea cucumber, in pieces"],[100,"g","藕片","lotus root, sliced"],[1,"小把|small handful","青豆","peas"],["#","汤底","Broth"],[.5,"tbsp","生抽","light soy sauce"],[0,"","几滴香油","a few drops of sesame oil"],[0,"","葱花","sliced scallion"],[0,"","滚水，小半碗","boiling water, a small half bowl"]],
+  st:[["煮浇头","Cook the topping","牛丼汁加水烧开，先煮藕片 3 分钟，再放海参和青豆，小火煮 3–4 分钟，汤汁别收干。","Boil the gyudon sauce with the water. Lotus root first for 3 minutes, then the sea cucumber and peas for 3–4. Keep it saucy.",390],
+  ["冲汤底","Make the broth","碗里放生抽、香油和葱花，冲进滚水。","Put the soy, sesame oil and scallion in a bowl and pour in the boiling water."],
+  ["煮面","Cook the noodles","按包装时间煮好，捞进碗里。","Cook as the packet says and lift into the bowl."],
+  ["浇上去","Top","浇头连汁倒在面上，再撒一点葱花。","Pour over the topping with its juices and add more scallion."]],
+  nz:["牛丼汁和汤底都是酱油味，生抽只放半勺就够。"], ne:["Both the topping and the broth are soy-based, so half a spoon of soy in the bowl is enough."] },
+
+{ id:"baked-pasta", c:"staple", f:"oven", g:"bone", zh:"焗意面", en:"Baked pasta", o:"Pasta al forno", n:8, min:45,
+  dz:"人多时的好办法：酱提前做好，上桌还是热的。", de:"The answer to cooking for a crowd. The sauce is made ahead and it reaches the table hot.",
+  ing:[[0,"","短管面，ziti 或 rigatoni","short tubes, ziti or rigatoni"],[0,"","番茄肉酱","tomato meat sauce"],[0,"","马苏里拉","mozzarella"]],
+  st:[["煮面","Cook the pasta","煮到七成熟。","Boil until about 70% done."],
+  ["拌酱","Mix","和肉酱拌匀，倒进大烤盘，铺满马苏里拉。","Mix with the sauce, tip into a large baking dish and cover with mozzarella."],
+  ["烤","Bake","进烤箱烤到奶酪冒泡、上色。","Bake until the cheese bubbles and browns.",1200]],
+  nz:["肉酱可以直接用博洛尼亚肉酱。","每 100 g 面用约 1 L 水，人多就分两锅煮。"], ne:["The bolognese ragù in this book works well here.","Allow about 1 litre of water per 100 g pasta, and use two pots for a crowd."] },
+
+{ id:"poolish-four", c:"staple", f:"dough", g:"moss", zh:"一份波兰种，四种饼", en:"One poolish, four breads", n:0, min:30, wait:["佛卡夏要 2½ 小时以上","focaccia takes 2½ hours or more"],
+  dz:"波兰种发了一夜，早上看时间决定做哪种。", de:"The poolish has been working all night. In the morning, the clock decides which bread you make.",
+  ing:[[0,"","波兰种（面粉和水 1:1，酵母极少）","poolish (equal flour and water, very little yeast)"],[0,"","再加的面粉，约和波兰种里的面粉等量","more flour, about as much as is in the poolish"],[0,"","盐，总面粉的 2%","salt, 2% of the total flour"]],
+  st:[["葱油饼，30 分钟","Scallion flatbread, 30 min","加面粉和盐揉成偏软的面团，醒 10–15 分钟，擀开抹油撒葱花，卷起再擀，平底锅烙。","Knead into a soft dough and rest for 10–15 minutes. Roll out, oil, scatter with scallion, roll up, flatten again and cook in a dry pan."],
+  ["平底锅馕，1 小时","Pan flatbread, 1 hour","揉好发 30–40 分钟，分小块擀薄，锅烧热干烙，会鼓起来。","Let the dough rise for 30–40 minutes, divide, roll thin and cook in a hot dry pan until it puffs."],
+  ["披萨，1–1½ 小时","Pizza, 1–1½ hours","面团同上，擀薄，烤箱开到最高温烤 8–10 分钟。","Same dough, rolled thin. Bake for 8–10 minutes in the hottest oven you have."],
+  ["佛卡夏，2½ 小时以上","Focaccia, 2½ hours or more","面团多放水，倒进有大量橄榄油的烤盘，发 1–2 小时，戳出坑，撒海盐和迷迭香，220°C 烤 20–25 分钟。","Make a wetter dough, pour into a tray with plenty of olive oil and let it rise for 1–2 hours. Dimple, add sea salt and rosemary, and bake at 220°C for 20–25 minutes."]],
+  nz:["过夜的波兰种（约 20°C）：1 kg 面粉、1 kg 水，鲜酵母只要约 1 g。","表面布满气泡、中间刚开始下陷，就是最好的时候。"], ne:["For an overnight poolish at about 20°C: 1 kg flour, 1 kg water and only about 1 g fresh yeast.","It is at its best when covered in bubbles and just starting to sink in the middle."] },
+
+{ id:"bao-dough", c:"staple", f:"dough", g:"sky", full:1, zh:"包子面皮", en:"Bao dough", n:30, u:"bun", min:120,
+  dz:"每个皮 50 g 的中号包子。后面几种馅都用它。", de:"For medium buns with 50 g of dough each. All the fillings that follow use it.",
+  ing:[[1000,"g","面粉","flour","Weizenmehl Type 405"],[500,"ml","温水，约 35°C","warm water, about 35°C"],[10,"g","干酵母","dried yeast","Trockenhefe"],[30,"g","白糖","sugar"],[20,"ml","食用油","neutral oil"]],
+  st:[["和面","Knead","揉到表面光滑。偏干就再加一点点水。","Knead until smooth. If it feels dry, add a splash more water."],
+  ["发面","First rise","盖好，发到两倍大：25°C 约 1 小时，冷的话 1½–2 小时。","Cover and let it double: about 1 hour at 25°C, 1½–2 hours if cooler.",3600],
+  ["分剂子","Divide","揉匀排气，搓长条，切成 50 g 一个，擀成中间厚、边缘薄的皮。","Knead out the air, roll into a rope, cut 50 g pieces and roll each into a disc, thicker in the middle."],
+  ["包，再醒","Fill and rest","每个包约 45 g 馅。盖布醒 15–20 分钟，按一下能慢慢回弹就可以蒸。","Fill with about 45 g each. Cover and rest for 15–20 minutes, until a gentle press springs back slowly.",900],
+  ["蒸","Steam","冷水上锅，水开后中大火蒸 15 分钟。","Start over cold water. Once it boils, steam over medium-high for 15 minutes.",900],
+  ["焖","Wait","关火焖 3–5 分钟再开盖，不容易塌。","Turn off the heat and wait 3–5 minutes before lifting the lid, or they collapse.",180]],
+  nz:["鲜酵母的用量约是干酵母的 3 倍。","用波兰种：1 kg 面粉、1 kg 水和 9 g 鲜酵母先发好，再加 4 kg 面粉、约 1.5 kg 水和 60 g 鲜酵母，够一大群人。","冷冻熟包子：晾凉再装袋，吃时不用解冻，水开后蒸 12–15 分钟。冻生坯：水开后蒸 20–25 分钟，焖 5 分钟。"], ne:["Use about three times as much fresh yeast as dried.","For a crowd, with poolish: ferment 1 kg flour, 1 kg water and 9 g fresh yeast, then add 4 kg flour, about 1.5 kg water and 60 g fresh yeast.","To freeze cooked buns, cool them before bagging and steam from frozen for 12–15 minutes after the water boils. Raw frozen buns need 20–25 minutes, plus 5 with the heat off."] },
+
+{ id:"pork-leek-bao", c:"staple", f:"dough", g:"butter", full:1, zh:"猪肉大葱包", en:"Pork and leek bao", n:20, u:"bun", min:40, wait:["另加做面皮","plus the dough"],
+  dz:"北方最经典的馅。肉里要打水，口感才多汁。", de:"The northern classic. Beating water into the pork is what makes it juicy.",
+  ing:[[500,"g","猪肉馅，别太瘦","pork mince, not too lean","Schweinehackfleisch"],[250,"g","大葱，切碎","leek, finely chopped","Lauch"],[75,"ml","葱姜水","ginger-scallion water"],[25,"ml","生抽","light soy sauce"],[10,"ml","蚝油","oyster sauce"],[2.5,"ml","老抽（上色，可选）","dark soy sauce (for colour, optional)"],[3,"g","盐","salt"],[2.5,"g","糖","sugar"],[1.5,"g","白胡椒粉","white pepper"],[15,"ml","食用油","neutral oil"],[10,"ml","香油","sesame oil"],[20,"","包子皮","bao wrappers"]],
+  st:[["泡葱姜水","Make the water","40 g 姜拍碎，加一把葱叶，在 250 ml 清水里泡着，滤掉渣。用不完的可以冷藏。","Crush 40 g ginger with a handful of scallion greens in 250 ml water. Let it steep, then strain.",900],
+  ["搅肉馅","Beat the pork","肉馅加生抽、蚝油、老抽、盐、糖和胡椒，顺一个方向搅到发黏。葱姜水分 3 次加，每次吃进去再加。","Add the soys, oyster sauce, salt, sugar and pepper to the pork and stir in one direction until sticky. Add the water in three goes, letting each be absorbed."],
+  ["拌大葱","Coat the leek","大葱碎先用两种油拌匀，把水分锁住。","Toss the leek with both oils to seal in its moisture."],
+  ["包之前再合","Combine at the last minute","包之前才把大葱拌进肉馅，然后包，醒，蒸 15 分钟。","Fold the leek into the pork just before filling. Then fill, rest and steam for 15 minutes.",900]],
+  nz:["加白菜：先用盐杀水挤干，包之前再拌。","Lauchzwiebeln 是小葱，水多味淡，要用 Lauch。","馅冷藏半小时会更好包。"], ne:["To add napa cabbage, salt it, squeeze it dry and mix it in just before filling.","In German shops you want Lauch, not Lauchzwiebeln, which are watery and mild.","Half an hour in the fridge makes the filling easier to wrap."] },
+
+{ id:"mushroom-bao", c:"staple", f:"dough", g:"salmon", full:1, zh:"香菇青菜包", en:"Shiitake and greens bao", n:20, u:"bun", min:60, wait:["另加做面皮","plus the dough"],
+  dz:"清爽不出水的素馅。秘诀就是挤干、拌油、最后放盐。", de:"A clean filling that stays dry. Squeeze hard, oil first, salt last.",
+  ing:[[600,"g","上海青","green pak choi","Pak Choi"],[10,"","干香菇","dried shiitake"],[2,"块|piece","香干（可选）","pressed tofu (optional)"],[30,"g","泡发粉丝（可选）","soaked glass noodles (optional)"],[1,"tbsp","姜末","ginger, minced"],[1,"tbsp","生抽","light soy sauce"],[1,"tbsp","蚝油","oyster sauce"],[1,"tsp","白糖","sugar"],[1,"tsp","盐","salt"],[.5,"tsp","白胡椒粉","white pepper"],[2,"tbsp","香油","sesame oil"],[2,"tbsp","食用油","neutral oil"]],
+  st:[["泡香菇","Soak the shiitake","温水泡软，挤干切小丁。泡香菇的水可以拿来和面。","Soften in warm water, squeeze and dice small. Use the soaking water for the dough.",1800],
+  ["焯青菜","Blanch the greens","水开下锅，变色就捞出过凉水。","Into boiling water, out as soon as the colour changes, then into cold water.",40],
+  ["挤干，切碎","Squeeze and chop","挤干，切碎，再挤一次。包子会不会塌底就看这一步。","Squeeze dry, chop, then squeeze again. This decides whether the buns go soggy."],
+  ["炒香菇","Fry the shiitake","小火炒香姜末和香菇，加生抽、蚝油、糖炒匀，放凉。","Fry the ginger and shiitake gently, stir in the soy, oyster sauce and sugar, and let it cool.",180],
+  ["拌馅","Mix","青菜先拌香油锁水，再加香菇、香干、粉丝和胡椒。","Toss the greens in sesame oil first, then add the shiitake, tofu, noodles and pepper."],
+  ["包前放盐","Salt last","准备包了才加盐，拌匀马上包。","Add the salt only when you are ready to fill, and fill straight away."]],
+  nz:["这个量适合小号包子：皮约 40 g，馅约 25 g。","另一版用新鲜香菇加炒鸡蛋，馅更抱团。","粉丝和豆干能吸掉多余的汤汁。"], ne:["This amount suits smaller buns: about 40 g dough and 25 g filling.","Another version uses fresh shiitake and scrambled egg, which helps the filling hold together.","Glass noodles and pressed tofu soak up stray juices."] },
+
+{ id:"lamb-carrot-bao", c:"staple", f:"dough", g:"celadon", full:1, zh:"牛羊肉胡萝卜包", en:"Lamb or beef and carrot bao", n:20, u:"bun", min:40, wait:["另加做面皮","plus the dough"],
+  dz:"羊肉加孜然，牛肉多一勺油。", de:"Cumin with lamb, an extra spoon of oil with beef.",
+  ing:[[500,"g","羊肉馅或牛肉馅","lamb or beef mince","Lammhack / Rinderhack"],[180,"g","胡萝卜，擦丝后剁碎","carrot, grated and chopped"],[100,"g","洋葱，切碎","onion, finely chopped"],[65,"ml","葱姜水","ginger-scallion water"],[25,"ml","生抽","light soy sauce"],[15,"ml","蚝油","oyster sauce"],[3,"g","盐","salt"],[2,"g","白胡椒粉","white pepper"],[4,"g","孜然粉，配羊肉","ground cumin, for lamb","Kreuzkümmel"],[35,"ml","食用油","neutral oil"],[10,"ml","香油","sesame oil"],[20,"","包子皮","bao wrappers"]],
+  st:[["搅肉馅","Beat the meat","肉馅加调料，葱姜水分次加入，搅上劲。","Season the meat, then work in the ginger-scallion water a little at a time until sticky."],
+  ["炒胡萝卜","Cook the carrot","胡萝卜用油炒一下，颜色和香味都更好，放凉。","Fry the carrot briefly in the oil for better colour and flavour. Let it cool.",60],
+  ["合馅，包","Combine and fill","包之前拌进胡萝卜和洋葱，然后包，醒，蒸 15 分钟。","Fold in the carrot and onion just before filling. Then fill, rest and steam for 15 minutes.",900]],
+  nz:["羊肉去膻：葱姜水里泡一小撮花椒。","几种包子一起蒸，在收口处粘一小粒胡萝卜做记号。"], ne:["To soften the flavour of lamb, steep a pinch of Sichuan pepper in the ginger-scallion water.","Steaming several kinds at once? Press a cube of carrot into the top as a marker."] },
+
+{ id:"custard-bao", c:"staple", f:"dough", g:"moss", full:1, zh:"奶黄包", en:"Custard bao", n:20, u:"bun", min:120, wait:["馅最好前一天做","filling best made the day before"],
+  dz:"馅要炒到抱团才包得住，冷藏之后才好分。", de:"Cook the custard until it holds together, and chill it before you try to shape it.",
+  ing:[["#","奶黄馅","Custard"],[3,"","鸡蛋","eggs"],[80,"g","白糖","sugar"],[170,"ml","牛奶","milk"],[40,"g","黄油，融化","butter, melted"],[50,"g","玉米淀粉","cornflour","Speisestärke"],[35,"g","面粉","flour"],[35,"g","奶粉（可选，更香）","milk powder (optional, for flavour)","Milchpulver"],["#","面皮","Dough"],[500,"g","面粉","flour","Weizenmehl Type 405"],[270,"ml","牛奶，或稍少一点的温水","milk, or slightly less warm water"],[5,"g","干酵母","dried yeast"],[15,"g","糖","sugar"],[10,"ml","油","oil"]],
+  st:[["调蛋糊","Mix the custard","鸡蛋加糖打匀，倒入牛奶，筛入淀粉、面粉和奶粉搅到没有颗粒，再加黄油。","Beat the eggs and sugar, add the milk, sift in the cornflour, flour and milk powder and whisk smooth. Stir in the butter."],
+  ["炒馅","Cook it down","不粘锅小火不停翻炒，直到抱成团、不粘锅。","Stir constantly in a non-stick pan over low heat until it forms one mass and leaves the sides clean.",600],
+  ["冷藏，分馅","Chill and portion","放凉后冷藏，每份 25 g 搓圆。","Cool, refrigerate, then roll into 25 g balls."],
+  ["做面皮","Make the dough","和法同包子面皮，发到两倍大，每个皮 35 g。","Make it like the bao dough, let it double and divide into 35 g pieces.",3600],
+  ["包，醒，蒸","Fill, rest, steam","包成光面圆球，收口朝下。醒 15–20 分钟，水开后蒸 12 分钟，焖 3 分钟。","Shape into smooth balls, seam down. Rest for 15–20 minutes, steam for 12 minutes from the boil, then wait 3 minutes.",720]],
+  nz:["也可以隔水蒸 25 分钟，每 10 分钟搅一次。","淀粉放少了馅像布丁，包不住。"], ne:["You can also steam the custard for 25 minutes, stirring every 10.","Too little starch and the filling stays a pudding you cannot wrap."] },
+
+{ id:"dumplings", c:"staple", f:"dough", g:"sky", zh:"猪肉白菜饺子", en:"Pork and napa cabbage dumplings", n:80, u:"pc", min:120,
+  dz:"冬至那天包的量：两个人吃一顿，剩下的冻起来。", de:"A winter solstice batch: one dinner for two, and the rest for the freezer.",
+  ing:[[500,"g","猪肉馅，别太瘦","pork mince, not too lean","Schweinehackfleisch"],[750,"g","大白菜","napa cabbage","Chinakohl"],[1,"把|bunch","小葱","spring onions"],[1,"小块|small piece","姜","ginger"],[1,"","鸡蛋","egg"],[500,"g","面粉，另备扑面（或约 80 张圆饺子皮）","flour, plus extra for dusting (or about 80 round wrappers)","Weizenmehl Type 550"],[0,"","生抽、香油、料酒、白胡椒粉","light soy, sesame oil, cooking wine, white pepper"],[0,"","香醋，做蘸料","black vinegar, for dipping"]],
+  st:[["腌白菜","Salt the cabbage","切碎加盐，腌出水后挤干，不然会破皮。","Chop, salt, and squeeze dry once it has wept. Skip this and the wrappers tear.",900],
+  ["调馅","Mix the filling","肉馅加鸡蛋、葱姜和调料拌匀，再拌白菜。白菜有咸味了，少放盐。","Mix the pork with the egg, aromatics and seasonings, then the cabbage. It is already salty, so go easy on salt."],
+  ["包","Fill","擀皮，包。","Roll the wrappers and fill them."],
+  ["煮","Boil","煮到浮起、肉馅熟透。","Boil until they float and the filling is cooked through."]],
+  nz:["要冻的包好就生着冻：先在撒了面粉的盘子上分开冻硬，再装袋，一两个月内吃完。","冻饺子不用解冻，直接下锅，多煮两三分钟。","料酒可以用干型雪利代替。"], ne:["Freeze them raw straight away: spaced out on a floured tray until hard, then bagged. Eat within a month or two.","Cook from frozen, two or three minutes longer.","Dry sherry can stand in for the cooking wine."] },
+
+{ id:"matcha-chiffon", c:"sweet", f:"dough", g:"salmon", full:1, zh:"抹茶戚风奶油蛋糕", en:"Matcha chiffon cream cake", n:1, u:"cake", min:180, wait:["包括凉透的 2 小时","including 2 hours of cooling"],
+  dz:"18 cm 的绿色戚风，夹一层奶油，顶上放树莓、石榴和迷迭香。", de:"An 18 cm green chiffon with cream in the middle, topped with raspberries, pomegranate and rosemary.",
+  ing:[["#","蛋糕","Cake"],[3,"","鸡蛋（M）","eggs (M)"],[48,"g","面粉","flour","Weizenmehl Type 405"],[7,"g","无糖抹茶粉","unsweetened matcha"],[40,"ml","牛奶","milk"],[30,"ml","无味的油","neutral oil","Rapsöl"],[50,"g","细砂糖","fine sugar"],[0,"","柠檬汁，几滴","a few drops of lemon juice"],["#","奶油和装饰","Cream and topping"],[400,"ml","动物奶油","whipping cream","Schlagsahne"],[2,"包|sachet","奶油稳定剂","cream stabiliser","Sahnesteif"],[30,"g","糖粉","icing sugar","Puderzucker"],[0,"","树莓、石榴、迷迭香","raspberries, pomegranate, rosemary"]],
+  st:[["准备","Get ready","烤箱 150°C 上下火，不开热风。模具只在底部垫纸，侧壁不抹油。","Heat the oven to 150°C, top and bottom heat, no fan. Line only the base of the tin and do not grease the sides."],
+  ["蛋黄糊","Yolk batter","牛奶、油和五分之一的糖搅匀，筛入面粉和抹茶，再加蛋黄拌顺。","Whisk the milk, oil and a fifth of the sugar. Sift in the flour and matcha, then mix in the yolks."],
+  ["打蛋白","Whip the whites","蛋白加柠檬汁，剩下的糖分三次加，打到提起有挺立的小弯钩。","Whip the whites with the lemon juice, adding the rest of the sugar in three goes, until the peaks stand with a small hook."],
+  ["翻拌","Fold","先取三分之一蛋白拌进蛋黄糊，再倒回去，从底部往上轻轻翻拌，不要画圈。","Fold a third of the whites into the yolks, then pour that back and fold gently from the bottom up. No stirring in circles."],
+  ["烤","Bake","中下层烤 45–50 分钟，前 35 分钟别开门，竹签拔出来干净就好。","Bake on a lower-middle shelf for 45–50 minutes. Keep the door shut for the first 35. It is done when a skewer comes out clean.",2700],
+  ["倒扣凉透","Cool upside down","轻震一下，倒扣在架子上，完全凉透再脱模。","Tap the tin, turn it upside down on a rack and let it cool completely before removing.",7200],
+  ["抹奶油","Cream it","奶油加糖粉和稳定剂，中速打到有小尖。蛋糕横切两片，夹一层，抹满外面，放水果。","Whip the cream with the icing sugar and stabiliser to soft peaks. Split the cake, fill, cover and decorate."]],
+  nz:["油别用特级初榨橄榄油，会盖过抹茶。","蛋白里混了一点蛋黄，用半个蛋壳去舀，比勺子好用。","圣诞双色版：再烤一个红的，把抹茶换成 3 g 可可粉加红色膏状色素，面粉用 52 g，红绿各切两片叠成四层。","冷冻莓果会出水染色，用新鲜的。"], ne:["Skip extra virgin olive oil here; it drowns out the matcha.","A streak of yolk in the whites? Scoop it out with half an eggshell. It works better than a spoon.","For a red and green Christmas version, bake a second cake with 3 g cocoa and red gel colour in place of the matcha and 52 g flour, then stack the halves in four layers.","Use fresh berries. Frozen ones bleed into the cream."] }
+];
+
+</script>
+<script>
+(function(){
+const $=s=>document.querySelector(s), root=document.documentElement, IMG="/assets/img/recipes/";
+const by=Object.fromEntries(R.map(r=>[r.id,r]));
+const T={
+ zh:{back:"← Haiwen Huang",cat:"按分类",form:"按公式",all:"全部",ph:"找菜名或食材",ql:"搜索菜名或食材",dice:"随便来一道",theme:"切换深浅色",
+  lead:"<span>"+R.length+" 道菜。</span><span>份量可以调，</span><span>步骤里有计时。</span>",note:"随手记",count:n=>n+" 道",none:"没有找到这道菜",hint:"换个食材试试，比如“藕”或“Lauch”。",
+  ing:"用料",steps:"步骤",ways:"做法",tips:"小提醒",close:"关上，回到目录",prev:"上一道",next:"下一道",less:"减少份量",more:"增加份量",awake:"屏幕常亮",
+  sketch:"这一道是随手记：只写了做法要点，没有精确用量，凭手感来。",some:"适量",kin:"同一个公式",done:"时间到",stop:"停止计时",start:"开始计时",tick:"划掉",
+  unit:{serving:"人份",bun:"个",pc:"个",cake:"个 18 cm"},
+  foot:["标着“随手记”的只有做法要点，没有精确用量。","灰色小字是德国超市里的叫法。","插图是用代码画的，不是实物照片。"]},
+ en:{back:"← Haiwen Huang",cat:"By category",form:"By formula",all:"All",ph:"Dish or ingredient",ql:"Search dishes or ingredients",dice:"Surprise me",theme:"Switch light or dark",
+  lead:R.length+" dishes. Amounts scale, and timed steps have a timer.",note:"Kitchen note",count:n=>n+(n===1?" dish":" dishes"),none:"Nothing by that name",hint:"Try an ingredient, such as “lotus” or “Lauch”.",
+  ing:"Ingredients",steps:"Method",ways:"Variations",tips:"Worth knowing",close:"Close and go back to all dishes",prev:"Previous dish",next:"Next dish",less:"Fewer",more:"More",awake:"Keep screen on",
+  sketch:"This one is a kitchen note: the method, without exact amounts. Go by feel.",some:"to taste",kin:"Same formula",done:"Time’s up",stop:"Stop timer",start:"Start timer",tick:"Tick off",
+  unit:{serving:["serving","servings"],bun:["bun","buns"],pc:["dumpling","dumplings"],cake:["18 cm cake","18 cm cakes"]},
+  foot:["Dishes marked “Kitchen note” give the method without exact amounts.","The small grey words are what to look for in a German supermarket.","The pictures are drawn in code. They are not photographs."]}
+};
+let L=root.dataset.lang, view="cat", pick="all", query="", cur=null, lastFocus=null, scale={}, ticks={};
+const t=()=>T[L], zh=()=>L==="zh", esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const svg=d=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>';
+
+/* ---- amounts ---- */
+const FR=[[0,""],[.25,"¼"],[.333,"⅓"],[.5,"½"],[.667,"⅔"],[.75,"¾"],[1,""]];
+function frac(x){let w=Math.floor(x+1e-6),r=x-w,b=FR[0];for(const f of FR)if(Math.abs(f[0]-r)<Math.abs(b[0]-r))b=f;if(b[0]===1)w++;return (w||(b[1]?"":"0"))+b[1]||"¼";}
+function metric(x,u,same){if(!same)x=x>=200?Math.round(x/10)*10:x>=50?Math.round(x/5)*5:x>=10?Math.round(x):Math.round(x*2)/2||.5;
+  if(x>=1000){x=x/1000;u=u==="g"?"kg":"l";x=Math.round(x*100)/100;}return x+" "+u;}
+function amount(i,k){const q=i[0]*k,u=i[1];if(!i[0])return null;if(u==="g"||u==="ml")return metric(q,u,k===1);
+  const n=q<.2?"¼":frac(q);if(!u)return n;
+  if(u==="tbsp")return n+(zh()?" 汤匙":" tbsp");if(u==="tsp")return n+(zh()?" 茶匙":" tsp");if(u==="pinch")return n+(zh()?" 小撮":q>1.1?" pinches":" pinch");
+  const [a,b]=u.split("|");return n+" "+(zh()?a:q>1.1?(b.endsWith("ch")?b+"es":b+"s"):b);}
+function mins(m){if(m<90)return zh()?"约 "+m+" 分钟":"about "+m+" min";const h=frac(Math.round(m/15)/4);return zh()?"约 "+h+" 小时":"about "+h+" hours";}
+function clock(s){s=Math.max(0,Math.ceil(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),p=n=>String(n).padStart(2,"0");return h?h+":"+p(m)+":"+p(s%60):m+":"+p(s%60);}
+function span(s){return s<90&&s%60?(zh()?s+" 秒":s+" sec"):s>=5400?(zh()?frac(s/3600)+" 小时":frac(s/3600)+" hours"):(zh()?frac(s/60)+" 分钟":frac(s/60)+" min");}
+function serves(r,n){const u=r.u||"serving",x=t().unit[u];return n+" "+(zh()?x:x[n===1?0:1]);}
+
+/* ---- wall ---- */
+const name=r=>zh()?r.zh:r.en, other=r=>zh()?(r.o&&/[a-z]/i.test(r.o)?r.o:r.en):r.zh;
+function tile(r,small){return '<a class="t dish g-'+r.g+'" href="#'+r.id+'" data-id="'+r.id+'"><span class="pic"><img src="'+IMG+r.id+'.svg" alt="" loading="lazy" width="400" height="400"></span><span class="cap"><b>'+esc(name(r))+'</b>'+(small?"":'<i><span lang="'+(zh()?"en":"zh")+'">'+esc(other(r))+'</span><span>'+(r.full?mins(r.min).replace(/^(约|about) /,""):t().note)+'</span></i>')+'</span></a>';}
+function hay(r){return r.hay||(r.hay=[r.zh,r.en,r.o||"",r.dz,r.de].concat(r.ing.map(i=>i.slice(i[0]==="#"?1:2).join(" "))).join(" ").toLowerCase());}
+function groups(){return view==="cat"?CATS.map(c=>({k:c[0],zh:c[1],en:c[2],list:R.filter(r=>r.c===c[0])})):FORMS.map(f=>({k:f[0],zh:f[1],en:f[2],fz:f[3],fe:f[4],list:R.filter(r=>r.f===f[0])}));}
+function order(){return groups().flatMap(g=>g.list);}
+function wall(){
+  const words=query.toLowerCase().split(/\s+/).filter(Boolean);let h="",n=0;
+  if(!words.length&&pick==="all")h+='<section class="t cover"><h1>My Recipe<br>Book</h1><div class="zh" lang="zh">我的菜谱</div><p>'+t().lead+'</p><img src="'+IMG+'cover.svg" alt="" width="400" height="400"></section>';
+  for(const g of groups()){if(pick!=="all"&&g.k!==pick)continue;
+    const l=g.list.filter(r=>words.every(w=>hay(r).includes(w)));if(!l.length)continue;n+=l.length;
+    h+='<section class="t label"><div><h2>'+(zh()?g.zh:g.en)+'</h2><p class="o" lang="'+(zh()?"en":"zh")+'">'+(zh()?g.en:g.zh)+'</p>'+(g.fz?"<p>"+(zh()?g.fz:g.fe)+"</p>":"")+'</div><span>'+t().count(l.length)+'</span></section>'+l.map(r=>tile(r)).join("");}
+  if(!n)h='<div class="none"><b>'+t().none+"</b>"+t().hint+"</div>";
+  $("#wall").innerHTML=h;
+}
+function chrome(){
+  const x=t();root.dataset.lang=L;root.lang=zh()?"zh-CN":"en";
+  $("#back").textContent=x.back;$("#ql").textContent=x.ql;$("#q").placeholder=x.ph;
+  for(const [s,v] of [["#dice",x.dice],["#theme",x.theme]]){$(s).title=v;$(s).setAttribute("aria-label",v);}
+  document.querySelectorAll("[data-l]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===L));
+  $("#view").innerHTML=["cat","form"].map(v=>'<button data-v="'+v+'" aria-pressed="'+(v===view)+'">'+x[v]+"</button>").join("");
+  $("#chips").innerHTML='<button data-k="all" aria-pressed="'+(pick==="all")+'">'+x.all+"</button>"+groups().map(g=>'<button data-k="'+g.k+'" aria-pressed="'+(pick===g.k)+'">'+(zh()?g.zh:g.en)+"</button>").join("");
+  $("#foot").innerHTML=x.foot.map(p=>"<p>"+p+"</p>").join("");
+}
+function all(){chrome();wall();if(cur)sheet(cur);dock();}
+
+/* ---- recipe ---- */
+function sheet(r){
+  const x=t(),n=scale[r.id]||r.n,k=r.n?n/r.n:1,f=FORMS.find(f=>f[0]===r.f),tk=ticks[r.id]||(ticks[r.id]={}),ways=r.id==="radish-fishball-soup"||r.id==="poolish-four";
+  const alt=[zh()?r.en:r.zh];if(r.o)alt.push(r.o);
+  const kin=R.filter(q=>q.f===r.f&&q!==r);
+  $("#sheet").className="sheet g-"+r.g;
+  $("#sheet").innerHTML='<div class="side"><div class="nav"><button data-a="close" aria-label="'+x.close+'" title="'+x.close+'">'+svg("M6 6l12 12M18 6L6 18")+'</button><div><button data-a="prev" aria-label="'+x.prev+'" title="'+x.prev+'">'+svg("M14.5 5.5L8 12l6.5 6.5")+'</button><button data-a="next" aria-label="'+x.next+'" title="'+x.next+'">'+svg("M9.5 5.5L16 12l-6.5 6.5")+'</button></div></div><img src="'+IMG+r.id+'.svg" alt="'+esc(name(r))+'" width="400" height="400" id="big"></div>'
+  +'<article class="body"><h2 id="name" tabindex="-1">'+esc(name(r))+'</h2><p class="alt">'+alt.map(esc).join(" · ")+'</p><p class="desc">'+esc(zh()?r.dz:r.de)+'</p>'
+  +'<div class="meta"><span>'+mins(r.min)+(r.wait?" <small>"+(zh()?"（"+r.wait[0]+"）":"("+r.wait[1]+")")+"</small>":"")+"</span>"
+  +(r.n&&r.full?'<span class="step"><button data-a="less" aria-label="'+x.less+'">−</button><output id="serv">'+serves(r,n)+'</output><button data-a="more" aria-label="'+x.more+'">+</button></span>':r.n?"<span>"+serves(r,r.n)+"</span>":"")
+  +("wakeLock" in navigator?'<label class="awake"><input type="checkbox" id="awake"'+(lock?" checked":"")+">"+x.awake+"</label>":"")+"</div>"
+  +(r.full?"":'<p class="sketch">'+x.sketch+"</p>")
+  +'<div class="cols"><section><h3>'+x.ing+'</h3><ul class="ing" id="ing">'+ings(r,k,tk)+'</ul></section><section><h3>'+(ways?x.ways:x.steps)+'</h3><ol class="steps'+(ways?" ways":"")+'">'
+  +r.st.map((s,i)=>"<li><div><b>"+esc(s[zh()?0:1])+"</b><p>"+esc(s[zh()?2:3]).replace(/(\d) (?=(g|ml|cm|mm|kg|L|°C|min|分|秒|小时|度|个)(?![a-z]))/g,"$1\u00a0")+"</p>"+(s[4]?'<button class="timer" data-t="'+r.id+":"+i+'"></button>':"")+"</div></li>").join("")+"</ol></section></div>"
+  +'<section class="notes"><h3>'+x.tips+"</h3><ul>"+(zh()?r.nz:r.ne).map(s=>"<li>"+esc(s)+"</li>").join("")+"</ul></section>"
+  +'<section class="kin"><h3>'+(zh()?x.kin+"："+f[1]:x.kin+": "+f[2].charAt(0).toLowerCase()+f[2].slice(1))+"</h3><p>"+(zh()?f[3]:f[4])+"</p><div>"+kin.map(q=>tile(q,1)).join("")+"</div></section></article>";
+  paint();
+}
+function ings(r,k,tk){return r.ing.map((i,j)=>{if(i[0]==="#")return '<li class="sub">'+i[zh()?1:2]+"</li>";const a=amount(i,k);
+  return '<li><label><input type="checkbox" data-i="'+j+'"'+(tk[j]?" checked":"")+'><span class="q'+(a?"":" soft")+'">'+(a||t().some)+"</span><span>"+esc(i[zh()?2:3])+(i[4]?'<small lang="de">'+esc(i[4])+"</small>":"")+"</span></label></li>";}).join("");}
+const calm=matchMedia("(prefers-reduced-motion:reduce)");
+function fly(from,change,to){
+  if(!document.startViewTransition||calm.matches||!from){change();return;}
+  from.style.viewTransitionName="plate";
+  const v=document.startViewTransition(()=>{from.style.viewTransitionName="";change();const e=to();if(e)e.style.viewTransitionName="plate";});
+  v.ready.catch(()=>{});
+  v.finished.catch(()=>{}).finally(()=>{const e=to();if(e)e.style.viewTransitionName="";});
+}
+const inView=e=>{if(!e)return null;const b=e.getBoundingClientRect();return b.bottom>0&&b.top<innerHeight?e:null;};
+const thumb=id=>document.querySelector('#wall [data-id="'+id+'"] img');
+function route(){
+  const r=by[decodeURIComponent(location.hash.slice(1))]||null;if(r===cur)return;
+  if(r){const was=cur;if(!was)lastFocus=document.activeElement;
+    const go=()=>{cur=r;sheet(r);$("#sheet").hidden=false;$("#sheet").scrollTop=0;$("#main").inert=true;root.classList.add("locked");document.title=name(r)+" · My Recipe Book";$("#name").focus({preventScroll:true});};
+    was?go():fly(inView(thumb(r.id)),go,()=>$("#big"));
+  }else{const id=cur.id,go=()=>{cur=null;$("#sheet").hidden=true;$("#main").inert=false;root.classList.remove("locked");document.title="My Recipe Book";const a=thumb(id);if(a&&!inView(a))a.closest("a").scrollIntoView({block:"center"});(a?a.closest("a"):lastFocus||document.body).focus({preventScroll:true});};
+    fly($("#sheet").scrollTop<300?$("#big"):null,go,()=>thumb(id));wake(false);}
+}
+/* One history entry per visit to the book, so the phone's back button always returns to the wall. */
+function go(id){if(cur)history.replaceState(history.state,"","#"+id);else history.pushState({wall:1},"","#"+id);route();}
+function shut(){if(history.state&&history.state.wall)history.back();else{history.replaceState(null,"",location.pathname+location.search);route();}}
+function move(d){const o=order(),i=o.indexOf(cur);go(o[(i+d+o.length)%o.length].id);}
+
+/* ---- timers ---- */
+const timers=new Map();let ctx=null,tickId=0;
+function beep(){try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();[0,.28,.56].forEach(d=>{const o=ctx.createOscillator(),g=ctx.createGain(),s=ctx.currentTime+d;o.frequency.value=880;g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(.3,s+.02);g.gain.exponentialRampToValueAtTime(.0001,s+.22);o.connect(g).connect(ctx.destination);o.start(s);o.stop(s+.24);});}catch(e){}if(navigator.vibrate)navigator.vibrate([200,100,200]);}
+function info(key){const [id,i]=key.split(":");return {r:by[id],s:by[id].st[i]};}
+function toggle(key){
+  if(timers.has(key))timers.delete(key);else{timers.set(key,{end:Date.now()+info(key).s[4]*1000,done:false});try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume();}catch(e){}}
+  if(!tickId&&timers.size)tickId=setInterval(tick,250);tick();dock();}
+function tick(){for(const [k,v] of timers)if(!v.done&&Date.now()>=v.end){v.done=true;beep();const {r,s}=info(k);$("#say").textContent=name(r)+", "+s[zh()?0:1]+": "+t().done;}
+  if(!timers.size&&tickId){clearInterval(tickId);tickId=0;}paint();}
+function left(v){return v.done?t().done:clock((v.end-Date.now())/1000);}
+function paint(){
+  document.querySelectorAll(".timer").forEach(b=>{const k=b.dataset.t,v=timers.get(k),s=info(k).s,c="timer"+(v?v.done?" done":" on":""),txt=v?left(v):span(s[4]);
+    if(b.className!==c||!b.firstChild){b.className=c;b.innerHTML=svg("M12 8v5l3 2M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16ZM9.5 2.5h5")+"<span></span>";b.setAttribute("aria-label",(v?t().stop:t().start)+": "+s[zh()?0:1]+", "+span(s[4]));}
+    b.lastChild.textContent=txt;});
+  document.querySelectorAll("#dock time").forEach(e=>{const v=timers.get(e.dataset.k);if(!v)return;e.textContent=left(v);e.parentNode.className=v.done?"done":"";});}
+function dock(){$("#dock").innerHTML=[...timers.keys()].map(k=>{const {r,s}=info(k);return '<div><a href="#'+r.id+'">'+esc(name(r))+(zh()?"，":", ")+esc(zh()?s[0]:s[1].charAt(0).toLowerCase()+s[1].slice(1))+'</a><time data-k="'+k+'"></time><button data-x="'+k+'" aria-label="'+t().stop+'">×</button></div>';}).join("");paint();}
+let lock=null;
+async function wake(on){try{if(on)lock=await navigator.wakeLock.request("screen");else if(lock){const l=lock;lock=null;await l.release();}}catch(e){lock=null;}const c=$("#awake");if(c)c.checked=!!lock;}
+document.addEventListener("visibilitychange",()=>{if(lock&&document.visibilityState==="visible")wake(true);});
+
+/* ---- events ---- */
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button,a");if(!b)return;const d=b.dataset,h=b.getAttribute("href");
+  if(h&&h[0]==="#"){if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();go(h.slice(1));return;}
+  if(d.l){L=d.l;try{localStorage.setItem("f2f:lang",JSON.stringify(L));}catch(_){}all();}
+  else if(d.v){view=d.v;pick="all";chrome();wall();$('[data-v="'+view+'"]').focus();}
+  else if(d.k){pick=d.k;chrome();wall();const c=$('#chips [data-k="'+pick+'"]');c.focus({preventScroll:true});c.scrollIntoView({block:"nearest",inline:"center"});}
+  else if(d.t)toggle(d.t);
+  else if(d.x)toggle(d.x);
+  else if(d.a==="close")shut();
+  else if(d.a==="prev")move(-1);
+  else if(d.a==="next")move(1);
+  else if(d.a==="less"||d.a==="more"){const s=cur.u==="bun"?5:cur.u==="pc"?10:1,n=Math.min(200,Math.max(s,(scale[cur.id]||cur.n)+(d.a==="more"?s:-s)));scale[cur.id]=n;$("#serv").textContent=serves(cur,n);$("#ing").innerHTML=ings(cur,n/cur.n,ticks[cur.id]);}
+  else if(b.id==="dice"){const o=[...document.querySelectorAll("#wall .dish")];const p=o.length?o[Math.floor(Math.random()*o.length)].dataset.id:R[Math.floor(Math.random()*R.length)].id;go(p);}
+  else if(b.id==="theme"){const dark=root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;root.dataset.theme=dark?"light":"dark";try{localStorage.setItem("theme",root.dataset.theme);}catch(_){}}
+});
+document.addEventListener("change",e=>{if(e.target.dataset.i&&cur)ticks[cur.id][e.target.dataset.i]=e.target.checked;if(e.target.id==="awake")wake(e.target.checked);});
+document.addEventListener("keydown",e=>{if(!cur||e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==="Escape")shut();else if(e.target.tagName!=="INPUT"&&e.key==="ArrowLeft")move(-1);else if(e.target.tagName!=="INPUT"&&e.key==="ArrowRight")move(1);});
+$("#q").addEventListener("input",e=>{query=e.target.value.trim();wall();});
+addEventListener("hashchange",route);addEventListener("popstate",route);
+/* On phones the filter row sticks on its own. */
+const mq=matchMedia("(max-width:760px)"),place=()=>{const c=$("#chips");if(mq.matches){let b=$(".chipbar");if(!b){b=document.createElement("div");b.className="chipbar";$("#wall").before(b);}b.append(c);}else{$("#view").after(c);}};
+mq.addEventListener("change",place);place();all();route();
+})();
+</script>
+</body>
+</html>

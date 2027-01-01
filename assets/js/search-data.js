@@ -145,6 +145,11 @@ ninja.data = [{
           description: "一个译丛——把缺乏中文译本的社会理论著作，做成带校注的中英对照「校勘本」。当前主题：群体如何成为实体（how an aggregate of individuals becomes an entity）。以 scholarly-translation skill 完成。",
           section: "Projects",handler: () => {
               window.location.href = "/projects/social-theory-translations/";
+            },},{id: "projects-my-recipe-book",
+          title: 'My Recipe Book',
+          description: "我的菜谱。An illustrated home cookbook in Chinese and English, with 41 dishes grouped by category or by the formula they share. Amounts scale and steps have timers.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/6_recipe_book/";
             },},{id: "travel-在河南-看见农民",
           title: '在河南，看见农民',
           description: "周口婚礼小记",
