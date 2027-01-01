@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>My Recipe Book</title>
-<meta name="description" content="A small bilingual recipe book in Chinese and English: 66 illustrated dishes and 9 kitchen guides, with adjustable servings and step timers.">
+<meta name="description" content="A small bilingual recipe book in Chinese and English: 67 illustrated dishes and 9 kitchen guides, with adjustable servings and step timers.">
 <meta property="og:title" content="My Recipe Book · 我的菜谱">
-<meta property="og:description" content="66 illustrated dishes and 9 kitchen guides in Chinese and English.">
+<meta property="og:description" content="67 illustrated dishes and 9 kitchen guides in Chinese and English.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://andrehuang.github.io/assets/html/my-recipe-book.html">
 <meta property="og:image" content="https://andrehuang.github.io/assets/img/recipes/og.png">
@@ -239,6 +239,7 @@ const CATS = [
   ["sweet", "甜点", "Sweet"]
 ];
 const FORMS = [
+  ["chill","打匀，冷藏","Blend and chill","留一点脆口的配料，其余打细，冰凉后再尝咸淡","Keep a little crunch for the top, blend the rest and check seasoning once cold"],
   ["dress","拌汁，入味","Dress and rest","拌匀酸、甜和咸，按食材的质地决定腌多久","Balance the dressing and let the texture decide how long to rest"],
   ["steam","隔水蒸","Steam gently","水在下，食物在上，蒸汽把热带进碗里","Steam carries the heat from the water below to the food above"],
   ["braise", "煎香，慢炖", "Brown, then braise", "肉煎上色 + 蔬菜底 + 酒或番茄，小火慢炖", "Brown the meat + softened vegetables + wine or tomato, simmered low"],
@@ -662,6 +663,31 @@ const R = [
 (function(){
 const $=s=>document.querySelector(s), root=document.documentElement, IMG="/assets/img/recipes/";
 const additions=[
+{ id:"cucumber-soup", c:"soup", f:"chill", g:"sky", full:1, n:2, min:10, wait:["另加冷藏时间","plus chilling"],
+  zh:"薄荷酸奶黄瓜冷汤", en:"Chilled cucumber soup with mint", o:"Kalte Gurkensuppe mit Joghurt und Minze",
+  dz:"黄瓜和原味酸奶打成清凉的汤，柠檬提酸，薄荷留香。特意留一小把黄瓜丁，和番茄丁一起撒在冰凉的汤面上。",
+  de:"Cucumber and plain yogurt make a cool, smooth soup with lemon and mint. Save a handful of cucumber dice for a crisp finish with fresh tomato.",
+  ing:[
+    [2,"","黄瓜","cucumbers","Gurken"],
+    [85,"g","原味酸奶（约）","plain yogurt, approximately","Naturjoghurt"],
+    [0.5,"","蒜瓣","garlic clove","Knoblauchzehe"],
+    [5,"g","薄荷和欧芹叶，打汤用（约）","mint and parsley leaves for blending, approximately","Minze und Petersilie"],
+    [200,"ml","冷水，分次加","cold water, added gradually","Wasser"],
+    [0.5,"","柠檬，取汁","lemon, juiced","Zitrone"],
+    [1,"tsp","盐，按口味分次加","salt, added to taste","Salz"],
+    [0,"","现磨黑胡椒","freshly ground black pepper","Pfeffer"],
+    ["#","上桌前","To finish"],
+    [0.5,"","番茄","tomato","Tomate"],
+    [0,"","另留几片薄荷叶、少许柠檬汁","extra mint leaves and a little lemon juice","Minze und Zitronensaft"]
+  ],
+  st:[
+    ["留一点黄瓜丁","Save some crunch","黄瓜削皮、纵向对半切。每人留出约 1 汤匙黄瓜，切成 1 厘米的小丁，其余切大块。蒜去皮，薄荷和欧芹摘叶。","Peel the cucumbers and halve lengthwise. Cut about 1 tbsp per person into 1 cm dice and set aside. Roughly chop the rest. Peel the garlic and pick the herbs."],
+    ["打细","Blend","黄瓜块、酸奶、蒜、薄荷和欧芹放进高杯。先加一半冷水，用手持搅拌棒打约 1 分钟，边打边补水至顺滑。","Put the cucumber chunks, yogurt, garlic, mint and parsley in a tall jug. Start with half the cold water and blend with a stick blender for about a minute, adding water until smooth.",60],
+    ["调味冷藏","Season and chill","挤入柠檬汁，磨足黑胡椒。盐先加一部分，搅匀尝味，放冰箱冷藏至冰凉。","Squeeze in the lemon juice and grind in plenty of pepper. Stir in some of the salt, taste and refrigerate until thoroughly chilled."],
+    ["撒上脆丁","Finish cold","番茄切成 1 厘米小丁，薄荷切细丝。冷汤取出再尝，用柠檬汁、盐和胡椒调好味，分碗撒上黄瓜丁、番茄丁和薄荷丝。","Dice the tomato into 1 cm pieces and finely slice the reserved mint. Taste the cold soup again for lemon, salt and pepper. Ladle into bowls and top with cucumber, tomato and mint."]
+  ],
+  nz:["从 HelloFresh 牛肉馅薄饼配餐里单独摘出的黄瓜汤。原方两人份的 100 g 酸奶中有 1 汤匙用于肉馅，汤里约用 85 g。","两人份食材表列了 100 ml 水，打汤步骤写的是 200 ml。先加 100 ml，再按黄瓜的出水量和喜欢的浓稠度补水。"],
+  ne:["The soup from a HelloFresh beef flatbread meal, written here on its own. For two, the original sets aside 1 tbsp of a 100 g pot of yogurt for the filling, leaving about 85 g for the soup.","For two, the ingredient list gives 100 ml of water and the blending step gives 200 ml. Start with 100 ml and adjust for the juiciness of the cucumbers and your preferred consistency."] },
 { id:"broccoli-gratin", c:"starter", f:"oven", g:"butter", full:1, n:4, min:40,
   zh:"奶油脆皮焗西兰花", en:"Broccoli gratin with panko", o:"Brokkoli-Gratin",
   dz:"我们很喜欢这道配菜。西兰花直接拌奶油高汤，表面撒日式面包糠和欧芹。底下吸足了汁，上面烤得金黄酥脆。",
@@ -790,7 +816,7 @@ function picture(id){
  ring=c=>circle(7,c)+circle(4,"F9F1BB"),
  spoon=c=>box(-8,0,16,130,7,"B77941")+e(0,-25,30,44,"D9A264")+e(0,-25,24,36,"A56D3E")+e(0,-21,23,31,c)+path("M-15 -28Q-11 -44 0 -45","FFF3B5",3),
  bottle=(c,k)=>box(-18,-114,36,75,7,c)+box(-48,-65,96,164,22,c)+box(-20,-119,40,25,4,k)+box(-48,-26,96,82,2,"FFF2D6")+path("M-33 -48V-38M-33 69V77","FFFFC3",5)+at(leaf(),0,15,-42,.86),
- bowl=["steam-chicken","sea-cucumber-egg","lamb-pot","lamb-daikon","braised-beef","wine-beef","bamboo-rice","wakame"].includes(id);
+ bowl=["cucumber-soup","steam-chicken","sea-cucumber-egg","lamb-pot","lamb-daikon","braised-beef","wine-beef","bamboo-rice","wakame"].includes(id);
  const base=e(8,14,166,166,"1B253629")+circle(164,"2D4FA2")+circle(158,"FDFDFB")+circle(132,bowl?"DEE1DD":"EFF0EC")+e(-1,-2,127,127,"F8F8F5")+path("M-142 -32A142 142 0 0 1 -32 -142","FFFFFF",5);
  function pasta(color){
  put(circle(69,"F6CF7D"));for(let i=0;i<25;i++){let a=ri(360),x=ri(41)-20,y=ri(41)-20,r=i<6?18+ri(30):50+ri(38);
@@ -815,6 +841,18 @@ function picture(id){
  case "lamb-pot":pool("E6AF5C");scatter(box(-35,-9,70,19,4,"FBECAD")+path("M-28 0H25","C4C767",5),36,91);scatter(path("M-22 3Q0 -35 22 6L17 17Q-5 -3 -17 22Z","B9755D")+path("M-17 8Q0 -19 18 10","F4D6B0",5),14,97);herbs();break;
  case "steam-chicken":case "lamb-daikon":pool("F5D391");scatter(chunk(id==="steam-chicken"?"E1A454":"AE7854","FFDDA0"),13,100);if(id==="lamb-daikon")scatter(radish,13,95);else put(circle(37,"9D4A29")+circle(28,"C66E3E")+circle(17,"6D301F"));scatter(ring("5F9738"),16);break;
  case "braised-beef":case "wine-beef":pool(id==="wine-beef"?"743026":"A24E20",126);scatter(chunk("8E4426","BF6942"),18,103);scatter(id==="wine-beef"?circle(14,"E07528")+circle(9,"F99C38"):chunk("F0BC50","FFE19A"),10,98);if(id==="wine-beef")scatter(mushroom,6);herbs();break;
+ case "cucumber-soup":{
+  pool("C8E1A3",125);
+  put(path("M-91 46Q-64 110 38 90Q100 71 95 5","E7EFC7",7)+path("M-70 -50Q-12 -102 65 -52","EDF4D6",4));
+  scatter(e(0,0,2,3,"79A65F"),48,112);
+  const cucumber=box(-12,-9,24,22,4,"74A84A")+box(-11,-12,22,20,4,"E7F5BB")+e(0,0,2,5,"B6DA88");
+  const dice=box(-10,-8,19,18,3,"C74428")+box(-9,-10,17,15,3,"EF6342")+path("M-5 -6H4","FFAD7C",3);
+  scatter(i=>i%2?cucumber:dice,17,74);
+  scatter(path("M-12 3Q-6 -5 12 0","38824D",4),14,86);
+  put(leaf("337844"),-18,-12,32,.92);put(leaf("529349"),17,-17,-42,.84);
+  scatter(circle(1.7,"54442B"),18,95);
+  break;
+ }
  case "broccoli-gratin":{
   put(box(-152,-33,304,66,14,"2D4FA2")+box(-147,-26,294,52,10,"FDFDFB")+box(-125,-114,250,238,32,"1B253629")+box(-127,-119,254,238,32,"2D4FA2")+box(-121,-113,242,226,28,"FDFDFB")+box(-111,-103,222,206,21,"CF9144")+box(-106,-98,212,196,18,"FFE5A8"),0,0,-8);
   for(let row=-2;row<=2;row++)for(let col=-2;col<=2;col++){
@@ -960,7 +998,7 @@ function sheet(r){
   +'<div class="cols"><section><h3>'+x.ing+'</h3><ul class="ing" id="ing">'+ings(r,k,tk)+'</ul></section><section><h3>'+(ways?x.ways:x.steps)+'</h3><ol class="steps'+(ways?" ways":"")+'">'
   +r.st.map((s,i)=>"<li><div><b>"+esc(s[zh()?0:1])+"</b><p>"+esc(s[zh()?2:3]).replace(/(\d) (?=(g|ml|cm|mm|kg|L|°C|min|分|秒|小时|度|个)(?![a-z]))/g,"$1\u00a0")+"</p>"+(s[4]?'<button class="timer" data-t="'+r.id+":"+i+'"></button>':"")+"</div></li>").join("")+"</ol></section></div>"
   +'<section class="notes"><h3>'+x.tips+"</h3><ul>"+(zh()?r.nz:r.ne).map(s=>"<li>"+esc(s)+"</li>").join("")+"</ul></section>"
-  +relatedGuides(r)+'<section class="kin"><h3>'+(zh()?x.kin+"："+f[1]:x.kin+": "+f[2].charAt(0).toLowerCase()+f[2].slice(1))+"</h3><p>"+(zh()?f[3]:f[4])+"</p><div>"+kin.map(q=>tile(q,1)).join("")+"</div></section></article>";
+  +relatedGuides(r)+(kin.length?'<section class="kin"><h3>'+(zh()?x.kin+"："+f[1]:x.kin+": "+f[2].charAt(0).toLowerCase()+f[2].slice(1))+"</h3><p>"+(zh()?f[3]:f[4])+"</p><div>"+kin.map(q=>tile(q,1)).join("")+"</div></section>":'<section class="kin"><h3>'+(zh()?"同类菜谱":"In the same category")+'</h3><div class="links">'+R.filter(q=>q.c===r.c&&q!==r).map(q=>tile(q,1)).join("")+"</div></section>")+"</article>";
   paint();
 }
 function ings(r,k,tk){return r.ing.map((i,j)=>{if(i[0]==="#")return '<li class="sub">'+i[zh()?1:2]+"</li>";const portions=r.n?Math.round(r.n*k):0;
