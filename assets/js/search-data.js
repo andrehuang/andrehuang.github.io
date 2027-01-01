@@ -147,7 +147,7 @@ ninja.data = [{
               window.location.href = "/projects/social-theory-translations/";
             },},{id: "projects-my-recipe-book",
           title: 'My Recipe Book',
-          description: "我的菜谱。An illustrated home cookbook in Chinese and English, with 64 dishes and 9 kitchen guides. Browse by category or cooking method, scale ingredients and set timers.",
+          description: "我的菜谱。An illustrated home cookbook in Chinese and English, with 66 dishes and 9 kitchen guides. Browse by category or cooking method, scale ingredients and set timers.",
           section: "Projects",handler: () => {
               window.location.href = "/projects/6_recipe_book/";
             },},{id: "travel-在河南-看见农民",
