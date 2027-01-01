@@ -157,6 +157,13 @@ html[data-lang="zh"] .desc{max-width:33em}
 .timer.on{background:var(--blue);border-color:var(--blue);color:#fff}
 .timer.done{background:#B5452F;border-color:#B5452F;color:#fff}
 .notes{margin-top:22px;padding-top:26px;border-top:1.5px solid var(--line)}
+.home-plate{display:grid;grid-template-columns:min(44%,290px) 1fr;align-items:center;gap:clamp(20px,3vw,38px);margin:18px 0 32px;padding-top:26px;border-top:1.5px solid var(--line)}
+.home-plate a{display:block;border-radius:10px;overflow:hidden;cursor:zoom-in}
+.home-plate img{display:block;width:100%;height:auto}
+.home-plate time{color:var(--mute);font-size:14px}
+.home-plate h3{margin:5px 0 10px;font-size:24px;line-height:1.25}
+.home-plate p{margin:0;max-width:34ch}
+@media(max-width:540px){.home-plate{grid-template-columns:1fr;gap:15px}.home-plate p{max-width:none}}
 .notes ul{margin:0;padding:0;list-style:none}
 .notes li{padding:0 0 10px;max-width:66ch}
 .sketch{margin:22px 0 0;padding:11px 14px;background:var(--tile);border-radius:8px;font-size:15px;color:var(--mute);max-width:60ch}
@@ -754,6 +761,11 @@ const additions=[
     ["拌面调味","Toss and taste","面放进酱锅翻拌，让酱挂住面条。加柠檬皮屑，挤少许柠檬汁，辣椒粉从一小撮开始加。尝过再补盐和黑胡椒。","Toss the spaghetti in the sauce until coated. Add the zest, a small squeeze of lemon and a pinch of chilli. Taste before adjusting the chilli, salt and black pepper."],
     ["撒奶酪，淋罗勒酱","Plate up","把面卷进深盘，锅底剩下的橄榄和酸豆也舀上去。先撒硬奶酪碎，再把罗勒酱淋在面上。","Twirl into deep plates and spoon over the olives and capers left in the pan. Scatter with grated cheese and drizzle with basil paste."]
   ],
+  plate:{
+    path:"/assets/img/recipes/puttanesca-fusilli.webp",date:"2027-01-01",
+    zh:["没放酸豆的那一盘","这回没放酸豆（Kapern），长面换成了螺旋面。番茄酱裹进一道道螺纹里，面上撒了核桃碎，旁边配了几枝长茎西兰花。","黑盘里的番茄橄榄螺旋面，撒着核桃和芝士，左边配长茎西兰花"],
+    en:["The day we skipped the capers","We left out the capers and swapped spaghetti for fusilli. The tomato sauce tucked into the spirals. We scattered walnuts on top and served long-stem broccoli alongside.","Tomato and olive fusilli topped with walnuts and cheese on a black plate, with long-stem broccoli on the side"]
+  },
   nz:["改编自 HelloFresh 第 30 号食谱卡。备料约 10 分钟，全程 35–45 分钟。","三、四人份按原卡用量。照片未拍到两人份一栏，两人份为参考量，其他份数按比例换算。辣椒粉标的是备料量，不必全部放完。"],
   ne:["Adapted from HelloFresh recipe card 30. Allow 10 minutes for prep and 35–45 minutes overall.","The card shows the amounts for three and four. The column for two is cropped, so those amounts are estimates. Other sizes scale proportionally. Use only as much of the chilli mix as you like."] },
 {"id":"carbonara","c":"staple","f":"starch","g":"butter","n":3,"min":25,"full":1,"zh":"罗马蛋酱意面","en":"Spaghetti carbonara","o":"Carbonara","dz":"咸香来自猪颊肉和羊奶酪，稠度靠蛋和面水。","de":"Cured pork and pecorino bring the salt. Eggs and pasta water give the sauce its silk.","ing":[[300,"g","意面","spaghetti"],[150,"g","腌猪颊肉，切条","cured pork jowl, sliced","Guanciale"],[3,"","巴氏杀菌全蛋","pasteurised whole eggs"],[2,"","巴氏杀菌蛋黄","pasteurised yolks"],[90,"g","罗马佩科里诺，细刨","finely grated Pecorino Romano"],[1.5,"tsp","粗磨黑胡椒","cracked black pepper"],[0,"","盐","salt"]],"st":[["煎猪颊肉","Render","冷锅放肉，中小火慢慢煎出油，边缘变脆就盛出，锅里留油。","Start the pork in a cold pan over medium-low heat. When crisp at the edges, lift it out and keep the fat.",480],["调蛋酱","Whisk","全蛋、蛋黄、黑胡椒和大部分奶酪搅成厚糊。","Whisk whole eggs, yolks, pepper and most of the cheese to a thick paste."],["煮面","Boil","水里少放盐，面比包装时间少煮一分钟。舀出一大杯面水，面捞入油锅，加少许面水翻到刚好。","Lightly salt the water. Cook one minute short of the packet time. Save a mug of water. Toss the pasta in the fat with a splash of that water until al dente."],["离火拌","Toss off the heat","锅离火等滋滋声停，倒蛋酱不停翻，逐勺补面水，酱能薄薄挂住面就好。放回肉，撒余下奶酪。","Pull the pan off the heat. Once the sizzling stops, toss continuously while adding the egg mix. Loosen a spoonful at a time until glossy. Finish with the pork and remaining cheese."]],"nz":["盛盘后还会变稠，出锅时让酱略松一点。"],"ne":["Leave the sauce slightly loose. It thickens on the way to the table."]},
@@ -939,7 +951,7 @@ function serves(r,n){const u=r.u||"serving",x=t().unit[u];return n+" "+(zh()?x:x
 /* ---- wall ---- */
 const name=r=>zh()?r.zh:r.en, other=r=>zh()?(r.o&&/[a-z]/i.test(r.o)?r.o:r.en):r.zh;
 function tile(r,small){return '<a class="t dish g-'+r.g+'" href="#'+r.id+'" data-id="'+r.id+'"><span class="pic"><img src="'+picture(r.id)+'" alt="" loading="lazy" width="400" height="400"></span><span class="cap"><b>'+esc(name(r))+'</b>'+(small?"":'<i><span lang="'+(zh()?"en":"zh")+'">'+esc(other(r))+'</span><span>'+(r.guide?"":r.full?mins(r.min).replace(/^(约|about) /,""):t().note)+'</span></i>')+'</span></a>';}
-function hay(r){if(r.guide)return [r.zh,r.en,r.dz,r.de,...r.sections.flat()].join(" ").toLowerCase();return r.hay||(r.hay=[r.zh,r.en,r.o||"",r.dz,r.de,...r.nz,...r.ne].concat(r.ing.map(i=>i.slice(i[0]==="#"?1:2).join(" "))).join(" ").toLowerCase());}
+function hay(r){if(r.guide)return [r.zh,r.en,r.dz,r.de,...r.sections.flat()].join(" ").toLowerCase();return r.hay||(r.hay=[r.zh,r.en,r.o||"",r.dz,r.de,...r.nz,...r.ne,...(r.plate?[...r.plate.zh,...r.plate.en]:[])].concat(r.ing.map(i=>i.slice(i[0]==="#"?1:2).join(" "))).join(" ").toLowerCase());}
 function groups(){if(view==="guide")return topics.map(([k,zh,en])=>({k,zh,en,list:guides.filter(r=>r.c===k)}));return view==="cat"?CATS.map(c=>({k:c[0],zh:c[1],en:c[2],list:R.filter(r=>r.c===c[0])})):FORMS.map(f=>({k:f[0],zh:f[1],en:f[2],fz:f[3],fe:f[4],list:R.filter(r=>r.f===f[0])}));}
 function order(){
  const visible=[...document.querySelectorAll("#wall .dish")].map(a=>by.get(a.dataset.id));
@@ -984,6 +996,12 @@ function guideSheet(r){
  +r.sections.map(s=>'<section class="notes"><h3>'+esc(s[index])+'</h3><p>'+esc(s[index+2])+'</p></section>').join("")
  +'<section class="kin"><h3>'+(zh()?"相关菜谱":"Recipes to try")+'</h3><div class="links">'+r.related.map(id=>tile(by.get(id),1)).join("")+'</div></section></article>';
 }
+function homePlate(p){
+  if(!p)return "";
+  const [title,caption,alt]=zh()?p.zh:p.en;
+  const date=new Date(p.date).toLocaleDateString(zh()?"zh-CN":"en-GB",{year:"numeric",month:"long",day:"numeric",timeZone:"UTC"});
+  return '<figure class="home-plate"><a href="'+esc(p.path)+'" target="_blank" rel="noopener" aria-label="'+(zh()?'新窗口查看大图':'Open full photo in a new tab')+'"><img src="'+esc(p.path)+'" width="1152" height="1536" loading="lazy" decoding="async" alt="'+esc(alt)+'"></a><figcaption><time datetime="'+esc(p.date)+'">'+esc(date)+'</time><h3>'+esc(title)+'</h3><p>'+esc(caption)+'</p></figcaption></figure>';
+}
 function sheet(r){
   if(r.guide){guideSheet(r);return}
   const x=t(),n=scale[r.id]||r.n,k=r.n?n/r.n:1,f=FORMS.find(f=>f[0]===r.f),tk=ticks[r.id]||(ticks[r.id]={}),ways=r.id==="radish-fishball-soup"||r.id==="poolish-four";
@@ -997,6 +1015,7 @@ function sheet(r){
   +(r.full?"":'<p class="sketch">'+x.sketch+"</p>")
   +'<div class="cols"><section><h3>'+x.ing+'</h3><ul class="ing" id="ing">'+ings(r,k,tk)+'</ul></section><section><h3>'+(ways?x.ways:x.steps)+'</h3><ol class="steps'+(ways?" ways":"")+'">'
   +r.st.map((s,i)=>"<li><div><b>"+esc(s[zh()?0:1])+"</b><p>"+esc(s[zh()?2:3]).replace(/(\d) (?=(g|ml|cm|mm|kg|L|°C|min|分|秒|小时|度|个)(?![a-z]))/g,"$1\u00a0")+"</p>"+(s[4]?'<button class="timer" data-t="'+r.id+":"+i+'"></button>':"")+"</div></li>").join("")+"</ol></section></div>"
+  +homePlate(r.plate)
   +'<section class="notes"><h3>'+x.tips+"</h3><ul>"+(zh()?r.nz:r.ne).map(s=>"<li>"+esc(s)+"</li>").join("")+"</ul></section>"
   +relatedGuides(r)+(kin.length?'<section class="kin"><h3>'+(zh()?x.kin+"："+f[1]:x.kin+": "+f[2].charAt(0).toLowerCase()+f[2].slice(1))+"</h3><p>"+(zh()?f[3]:f[4])+"</p><div>"+kin.map(q=>tile(q,1)).join("")+"</div></section>":'<section class="kin"><h3>'+(zh()?"同类菜谱":"In the same category")+'</h3><div class="links">'+R.filter(q=>q.c===r.c&&q!==r).map(q=>tile(q,1)).join("")+"</div></section>")+"</article>";
   paint();
