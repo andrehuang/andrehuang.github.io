@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>My Recipe Book</title>
-<meta name="description" content="A small bilingual recipe book in Chinese and English: 41 illustrated dishes, with amounts that scale and timers in the steps.">
+<meta name="description" content="A small bilingual recipe book in Chinese and English: 64 illustrated dishes and 9 kitchen guides, with adjustable servings and step timers.">
 <meta property="og:title" content="My Recipe Book · 我的菜谱">
-<meta property="og:description" content="41 illustrated dishes in Chinese and English, grouped by category or by the formula they share.">
+<meta property="og:description" content="64 illustrated dishes and 9 kitchen guides in Chinese and English.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://andrehuang.github.io/assets/html/my-recipe-book.html">
 <meta property="og:image" content="https://andrehuang.github.io/assets/img/recipes/og.png">
@@ -38,7 +38,7 @@ document.documentElement.dataset.lang=l;document.documentElement.lang=l==="zh"?"
   --butter:#7A6122;--celadon:#3E5E50;--salmon:#844733;--sky:#33536C;--bone:#575143;--moss:#4D5C2D;--on-glaze:#F5F3EA;color-scheme:dark}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;background:var(--wall)}
-html.locked{overflow:hidden}
+html.locked{overflow:hidden}.body{min-width:0;overflow-wrap:anywhere}.cols>*{min-width:0}.nav{flex-shrink:0}
 body{margin:0;background:var(--wall);color:var(--ink);font:400 16px/1.6 var(--body)}
 button,input{font:inherit;color:inherit}
 button{background:none;border:0;padding:0;cursor:pointer}
@@ -204,6 +204,13 @@ html[data-lang="zh"] .desc{max-width:33em}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media print{.top,.bar,.chipbar,.wall,.foot,.dock,.nav,.kin,.timer,.awake,.step button{display:none!important}.sheet{position:static;display:block;overflow:visible}.side{position:static;height:auto;background:none}.side img{width:220px;margin:0}.body{padding:0}}
+#wall[data-view=guide] .cap i{display:block}
+.guide .notes p{max-width:60ch;margin:0}
+.kin .links{margin-top:16px}
+#dice:disabled{opacity:.45;cursor:default}
+@media(min-width:761px){.tools{flex-wrap:wrap}.search{margin-left:auto}.chips{order:5;flex:1 0 100%}}
+@media(max-width:760px){#view{flex:1 0 100%;display:flex}#view button{flex:1;padding:0 4px;font-size:clamp(12px,3.55vw,15px)}.tools .search{flex:1 1 50%}.top{gap:4px}.top .seg button{padding:0 8px}.top a{font-size:14px}.body{min-width:0}.guide h2{line-height:1.2}}
+@media(min-width:761px) and (max-width:1050px){.chips button{font-size:14px;padding:0 8px}}
 </style>
 </head>
 <body>
@@ -211,7 +218,7 @@ html[data-lang="zh"] .desc{max-width:33em}
 <header class="top"><a href="/projects/" id="back"></a>
 <div class="right"><div class="seg" role="group" aria-label="Language / 语言"><button data-l="zh" lang="zh">中文</button><button data-l="en" lang="en">English</button></div>
 <button class="icon" id="theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg></button></div></header>
-<div class="bar"><div class="tools"><div class="seg" role="group" id="view"></div><div class="chips" role="group" id="chips"></div><div class="search"><label class="sr" for="q" id="ql"></label><input id="q" type="search" autocomplete="off" enterkeyhint="search"></div><button class="icon" id="dice"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M8.6 8.6h.01M15.4 8.6h.01M12 12h.01M8.6 15.4h.01M15.4 15.4h.01" stroke-width="2.6"/></svg></button></div></div>
+<div class="bar"><div class="tools"><div class="seg" role="group" aria-label="Browse / 浏览" id="view"></div><div class="chips" role="group" id="chips"></div><div class="search"><label class="sr" for="q" id="ql"></label><input id="q" type="search" autocomplete="off" enterkeyhint="search"></div><button class="icon" id="dice"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M8.6 8.6h.01M15.4 8.6h.01M12 12h.01M8.6 15.4h.01M15.4 15.4h.01" stroke-width="2.6"/></svg></button></div></div>
 <main class="wall" id="wall"></main>
 <footer class="foot" id="foot"></footer>
 </div>
@@ -232,13 +239,15 @@ const CATS = [
   ["sweet", "甜点", "Sweet"]
 ];
 const FORMS = [
+  ["dress","拌汁，入味","Dress and rest","拌匀酸、甜和咸，按食材的质地决定腌多久","Balance the dressing and let the texture decide how long to rest"],
+  ["steam","隔水蒸","Steam gently","水在下，食物在上，蒸汽把热带进碗里","Steam carries the heat from the water below to the food above"],
   ["braise", "煎香，慢炖", "Brown, then braise", "肉煎上色 + 蔬菜底 + 酒或番茄，小火慢炖", "Brown the meat + softened vegetables + wine or tomato, simmered low"],
   ["reduce", "下酱，收汁", "Sauce, then reduce", "主料 + 一份有个性的酱汁，焖透再收浓", "Main ingredient + one sauce with character, cooked through, then reduced to a glaze"],
   ["toss", "分头做，合炒", "Cook apart, toss together", "主料和配菜各自做到刚好，最后一起下锅", "Cook each part just right on its own, then bring them together at the end"],
   ["oven", "交给烤箱", "Leave it to the oven", "切块 + 盐，烤到上色，好油和香草最后放", "Cut, salt, roast until golden; good oil and herbs go on last"],
-  ["plain", "白做，重蘸", "Plain meat, strong sauce", "肉只做熟，味道全在浇头或蘸料里", "Keep the meat plain and let the topping or dip do the talking"],
+  ["plain","白做，重蘸","Plain with a bold sauce","主料清淡，味道在浇头或蘸料里","Keep the base plain and let the topping or dip do the talking"],
   ["eggs", "酱底，卧蛋", "Eggs on a sauce", "一层有味道的底 + 刚凝固的蛋 + 面包", "A savoury base + just-set eggs + bread to mop up"],
-  ["onepot", "香料底，加汤", "Aromatics, then liquid", "先炒出香味，再加汤汁，主料煮熟就好", "Cook the aromatics first, add liquid, then just cook the main ingredient through"],
+  ["onepot","一锅煮","One pot","先做好汤底或调味油，再按火候依次下料","Build a broth or fragrant oil, then add ingredients in order of cooking time"],
   ["starch", "一份酱，一份主食", "One sauce, one starch", "酱先做好，面或饭最后和它相遇", "Get the sauce ready; the noodles or rice meet it at the last minute"],
   ["dough", "面糊和面团", "Batter and dough", "面粉 + 水或奶 + 一种让它蓬起来的东西", "Flour + water or milk + something to make it rise"]
 ];
@@ -652,22 +661,148 @@ const R = [
 <script>
 (function(){
 const $=s=>document.querySelector(s), root=document.documentElement, IMG="/assets/img/recipes/";
-const by=Object.fromEntries(R.map(r=>[r.id,r]));
+const additions=[
+{"id":"wakame","c":"starter","f":"dress","g":"butter","n":4,"min":25,"full":1,"zh":"香醋芝麻裙带菜","en":"Sesame wakame salad","dz":"香醋里化开一点糖，拌进挤干的裙带菜。芝麻一半压碎，一半留整。","de":"Chinkiang vinegar and sugar dress these springy ribbons. Crush half the sesame seeds and leave the rest whole.","ing":[[9,"g","干裙带菜","dried wakame","Wakame getrocknet"],[1.5,"tbsp","镇江香醋","Chinkiang vinegar"],[1.5,"tbsp","生抽","light soy sauce"],[1,"tbsp","芝麻油","toasted sesame oil"],[1,"tbsp","糖","sugar"],[1,"tbsp","水","water"],[2,"tbsp","熟芝麻","toasted sesame seeds"]],"st":[["泡发","Soak","按包装说明处理。即食干裙带菜用冷水泡开，捞出挤干，剪短。","Follow the packet. For instant wakame, soak in cold water until tender, squeeze dry and snip into short lengths.",240],["调汁","Mix","水、醋、生抽和糖搅到糖化开，再拌入芝麻油和压碎的芝麻。","Dissolve the sugar in water, vinegar and soy. Stir in sesame oil and the crushed seeds."],["冷藏","Chill","和裙带菜拌匀，冷藏一刻钟，吃前撒剩余芝麻。","Toss with the wakame, chill for a quarter of an hour and scatter the remaining seeds on top.",900]],"nz":["先挤水再调味，否则放一会儿汁就淡了。"],"ne":["Squeeze well before dressing so the seasoning stays punchy."]},
+{"id":"tomato-salad","c":"starter","f":"dress","g":"sky","n":3,"min":10,"full":1,"zh":"番茄橄榄油沙拉","en":"Tomatoes with olive oil","dz":"番茄汁、盐和好油在盘底自然拌成汁，留块面包来蘸。","de":"Ripe tomatoes make their own dressing with salt and oil. Save some bread for the juices.","ing":[[3,"","熟番茄","ripe tomatoes","Fleischtomaten"],[2,"tbsp","特级初榨橄榄油","extra virgin olive oil"],[0,"","海盐、现磨黑胡椒","sea salt and black pepper"]],"st":[["切块","Slice","番茄去硬蒂，切成不规则的块，连汁放入浅盘。","Core the tomatoes and cut into uneven wedges. Slide them and their juices onto a shallow plate."],["等它出汁","Let them weep","撒盐轻拌，静置五分钟。","Salt lightly, turn once and wait for the juices to pool.",300],["淋油","Dress","淋上橄榄油，磨黑胡椒，翻两下就上桌。","Drizzle with oil, grind over pepper and turn twice before serving."]],"nz":["番茄在室温下香气更足。"],"ne":["Let the tomatoes come to room temperature before slicing."]},
+{"id":"tomato-bread","c":"starter","f":"dress","g":"moss","n":3,"min":10,"zh":"西班牙番茄面包","en":"Catalan tomato bread","o":"Pan con tomate","dz":"面包烤到能当擦板，番茄直接往上抹。","de":"Toast the bread just enough to grate a tomato against it.","ing":[[0,"","乡村面包","rustic bread","Bauernbrot"],[0,"","熟番茄","ripe tomato"],[0,"","蒜瓣","garlic"],[0,"","特级初榨橄榄油、盐","extra virgin olive oil and salt"]],"st":[["烤面包","Toast","面包切厚片，两面烤脆，里面留软心。","Toast thick slices on both sides, keeping the middle soft."],["擦番茄","Rub","趁热用切开的蒜轻擦一下，再用半个番茄把果肉擦在面包上。","Brush the hot toast once with a cut clove, then rub the flesh of a halved tomato into the crumb."],["调味","Finish","撒盐，淋油，马上吃。","Add salt and a generous thread of oil. Eat at once."]],"nz":["人多时把番茄先刨成泥，滤掉多余的水，吃前再铺。"],"ne":["For a crowd, grate the tomatoes and drain excess liquid. Spoon on at the last minute."]},
+{"id":"garlic-greens","c":"starter","f":"plain","g":"salmon","n":2,"min":10,"zh":"蒜蓉白灼菜心","en":"Choy sum with garlic","dz":"菜心先沥干，热油只浇在蒜末上。","de":"Drain the greens well and aim the hot oil straight at the garlic.","ing":[[0,"","菜心","choy sum","Choi Sum"],[0,"","蒜末","chopped garlic"],[0,"","生抽","light soy sauce"],[0,"","植物油、盐","neutral oil and salt"]],"st":[["整菜","Trim","粗梗纵向剖开，叶和梗留在一起。","Split thick stalks lengthwise, leaving the leaves attached."],["白灼","Blanch","沸水加盐，先把梗浸进去，再压下叶子。梗刚能咬断就捞起沥干。","Salt boiling water. Dip the stems first, then submerge the leaves. Drain when the stalks are tender with a little snap."],["浇蒜","Sizzle","菜摆盘，铺蒜末。小锅热油至流动，关火，少量淋在蒜上，沿盘边加生抽。","Pile garlic on the greens. Heat a little oil until it shimmers, take off the heat and spoon over the garlic. Pour soy around the edge."]],"nz":["菜梗一头厚一头薄，分先后下水口感更齐。"],"ne":["Give the thicker ends a head start so the whole stalk cooks evenly."]},
+{"id":"radish-pickle","c":"starter","f":"dress","g":"celadon","n":2,"min":25,"zh":"糖醋白萝卜","en":"Quick sweet daikon","dz":"一碟脆萝卜，切薄了很快就入味。","de":"Thin slices take up a light rice-vinegar dressing in minutes.","ing":[[0,"","白萝卜","daikon","Rettich"],[0,"","米醋","rice vinegar","Reisessig"],[0,"","糖、盐","sugar and salt"]],"st":[["切片","Slice","萝卜去皮切薄半月片，焯至刚熟，过凉沥干。","Peel and thinly slice into half-moons. Blanch until just tender, cool and drain well."],["调汁","Dress","米醋里搅入少量糖和盐，尝到酸里回甜，拌进萝卜。","Dissolve a little sugar and salt in rice vinegar. Aim for a tart first taste with a sweet finish. Toss through."],["冰镇","Chill","冷藏一刻钟，中途翻一次。","Refrigerate for a quarter of an hour, turning once.",900]],"nz":["这是现拌小菜，吃多少拌多少。"],"ne":["Make just enough for the meal. This is a quick salad."]},
+{"id":"tofu-skin","c":"starter","f":"toss","g":"bone","n":2,"min":20,"zh":"黄油蒜香蘑菇豆腐皮","en":"Mushrooms with tofu skin","dz":"蘑菇先煎黄，豆腐皮最后来吸锅里的蒜香黄油。","de":"Brown the mushrooms first. Tofu ribbons soak up the garlic butter at the end.","ing":[[0,"","鲜豆腐皮","fresh tofu sheets","Tofuhaut"],[0,"","棕蘑菇","brown mushrooms","braune Champignons"],[0,"","黄油、蒜末","butter and minced garlic"],[0,"","盐、黑胡椒","salt and black pepper"]],"st":[["备料","Prep","豆腐皮切宽条，按包装煮熟，沥水。蘑菇切厚片。","Cut the tofu sheets into ribbons, cook as directed and drain. Slice the mushrooms thickly."],["煎香","Brown","黄油化开，蘑菇单层煎上色，转小火加蒜末。","Melt butter and brown the mushrooms in one layer. Lower the heat and stir in garlic."],["合炒","Toss","加豆腐皮和一小勺水，翻到汁裹住豆皮，盐和胡椒收尾。","Add the tofu skin and a splash of water. Toss until glossy and season with salt and pepper."]],"nz":["干腐竹也能用，先按包装泡透、煮熟。"],"ne":["Dried bean curd sticks work too. Soak and cook them according to the packet first."]},
+{"id":"aubergine","c":"starter","f":"toss","g":"butter","n":2,"min":25,"zh":"青椒炒茄子","en":"Aubergine and green pepper","dz":"茄子先焖软，青椒留到最后，吃起来还有一点脆。","de":"Soften the aubergine under a lid and keep the green pepper crisp.","ing":[[0,"","茄子","aubergine","Aubergine"],[0,"","青椒","green pepper","grüne Paprika"],[0,"","蒜、生抽、油","garlic, light soy and oil"]],"st":[["切条","Cut","茄子带皮切条，青椒去籽切成差不多大的块。","Cut unpeeled aubergine into batons and seeded pepper into similar pieces."],["焖软","Soften","少油煎茄子，转中小火，沿锅边加一点水，盖盖焖到筷子能穿透。","Sear the aubergine in a little oil. Lower the heat, add a splash of water and cover until tender."],["收汁","Finish","揭盖收干水分，拨到旁边，炒香蒜和青椒，再和茄子、生抽翻匀。","Uncover and let the water cook off. Push aside, stir-fry the garlic and pepper, then toss everything with soy."]],"nz":["茄子软了再放生抽，锅底不容易糊。"],"ne":["Add soy once the aubergine is soft to keep it from catching."]},
+{"id":"chive-gluten","c":"starter","f":"toss","g":"sky","n":2,"min":20,"zh":"韭菜香菇炒面筋","en":"Chives, shiitake and wheat gluten","dz":"面筋吸足香菇汁，最后才加一把韭菜。","de":"Wheat gluten catches the mushroom juices. The chives go in at the very end.","ing":[[0,"","熟水面筋","cooked wheat gluten","Seitan natur"],[0,"","鲜香菇","fresh shiitake"],[0,"","韭菜","garlic chives","Schnittknoblauch"],[0,"","生抽、油","soy sauce and oil"]],"st":[["撕面筋","Tear","面筋撕小块，香菇切片，韭菜切段，根叶分开。","Tear the gluten, slice the mushrooms and cut the chives, keeping the firm ends apart."],["炒香菇","Brown","热油炒香菇至边缘发黄，加面筋、生抽和一勺水，翻到汁将干。","Brown the mushrooms in oil. Add gluten, soy and a splash of water. Toss until almost dry."],["下韭菜","Finish","放韭菜根，翻几下再放叶子，刚断生就出锅。","Stir in the chive stems, then the leaves. Serve as soon as they wilt."]],"nz":["面筋撕开的孔隙比切面更容易挂汁。"],"ne":["Torn edges hold the sauce especially well."]},
+{"id":"garlic-prawns","c":"sea","f":"onepot","g":"salmon","n":6,"min":25,"full":1,"zh":"西班牙蒜香虾","en":"Garlic prawns","o":"Gambas al ajillo","dz":"蒜片在油里慢慢出香，虾分批煎，面包负责把盘底擦干净。","de":"Let the garlic perfume the oil, sear the prawns in batches and mop up the pan with bread.","ing":[[1150,"g","去壳去虾线的大虾","peeled, deveined prawns","Garnelen"],[160,"ml","橄榄油，入锅","olive oil for cooking"],[20,"ml","橄榄油，收尾","olive oil to finish"],[12,"","蒜瓣，切片","garlic cloves, sliced"],[2,"","干辣椒","dried chillies"],[1,"tsp","烟熏甜椒粉","sweet smoked paprika","Paprika geräuchert"],[30,"g","欧芹，切碎","chopped parsley","Petersilie"],[10,"g","盐","salt"],[0.5,"","柠檬（可选）","lemon (optional)"]],"st":[["备虾","Dry","虾擦干，拌盐。将入锅的油、蒜、辣椒和虾按锅的大小分批。","Pat prawns dry and season with salt. Divide the cooking oil, garlic, chillies and prawns into batches that fit the pan."],["煸蒜","Infuse","冷油下蒜片和辣椒，小火加热，蒜边缘刚泛金色就捞出。","Start each batch of garlic and chillies in cool oil. Heat gently and lift out as the edges turn pale gold."],["煎虾","Sear","转中大火，虾铺一层，每面约一到两分钟，中心熟透呈不透明状就盛出。余下几批照做。","Raise the heat to medium-high. Cook in a single layer for about a minute or two per side until opaque throughout. Set aside and repeat."],["收尾","Finish","离火把甜椒粉搅进温热的油里，混合所有虾和蒜片，拌入欧芹，淋收尾的油，挤柠檬。","Off the heat stir paprika into the warm oil. Combine all the prawns and garlic, fold in parsley and finish with the reserved oil and lemon."]],"nz":["过滤掉锅里焦黑的蒜片，余油趁热蘸面包。"],"ne":["Remove any scorched garlic and serve the fragrant oil warm with bread."]},
+{"id":"tuscan-salmon","c":"sea","f":"reduce","g":"butter","n":2,"min":25,"full":1,"zh":"小番茄奶油三文鱼","en":"Tuscan salmon with Chablis","dz":"小番茄炒到破皮，白葡萄酒把锅底的鲜味带进奶油。","de":"Burst cherry tomatoes and a little Chablis turn the browned bits in the pan into a cream sauce.","ing":[[2,"","带皮三文鱼排","skin-on salmon fillets","Lachsfilet"],[10,"","小番茄，对半切","cherry tomatoes, halved"],[0.25,"","洋葱，切碎","onion, minced"],[2,"","蒜瓣，切碎","garlic cloves, chopped"],[30,"ml","夏布利干白","Chablis"],[120,"ml","淡奶油","cream","Schlagsahne"],[1,"","百里香枝","sprig of thyme","Thymian"],[1,"tbsp","橄榄油","olive oil"],[0,"","盐、黑胡椒、欧芹","salt, pepper and parsley"]],"st":[["煎鱼","Sear","鱼擦干调味，中火热油，鱼皮朝下煎三四分钟，翻面煎一两分钟，暂时盛出。","Dry and season the fish. Heat oil over medium heat. Sear skin down for 3–4 minutes, then 1–2 on the other side. Lift out."],["炒小番茄","Soften","原锅炒软洋葱，加蒜、百里香和小番茄，炒到番茄出汁。","Soften onion in the same pan. Add garlic, thyme and tomatoes. Cook until they release their juices.",300],["做酱","Deglaze","倒酒刮起锅底焦香，煮约一分钟，转小火加奶油，轻煮到挂勺。","Add the wine, scrape up the browned bits and bubble for a minute. Lower the heat and simmer the cream until it coats a spoon."],["回锅","Finish","鱼皮朝上放回，煮到中心熟透。取出百里香，撒欧芹。","Return the fish skin up. Cook until opaque and flaking in the centre. Remove the thyme and add parsley."]],"nz":["换成风干番茄和一把菠菜也好吃，菠菜最后放，先尝再加盐。"],"ne":["For a second version, use sun-dried tomatoes and wilt a handful of spinach at the end. Taste before salting."]},
+{"id":"sea-cucumber-egg","c":"sea","f":"steam","g":"sky","n":2,"min":20,"zh":"海参蒸蛋","en":"Steamed egg with sea cucumber","dz":"把熟海参切薄，蒸蛋快凝住时再铺上去。","de":"Thin slices of cooked sea cucumber sit on a just-set savoury custard.","ing":[[0,"","鸡蛋","eggs"],[0,"","水发并煮熟的海参","rehydrated, cooked sea cucumber"],[0,"","温水、盐","warm water and salt"],[0,"","葱花、香油","spring onion and sesame oil"]],"st":[["调蛋液","Whisk","鸡蛋打散，加约一倍半体积的温水和少许盐，过筛到浅碗。","Beat the eggs with about one and a half times their volume of warm water and a pinch of salt. Strain into a shallow bowl."],["小火蒸","Steam","用盘子盖住碗，水开后小火蒸到表面刚凝固，约八分钟。","Cover with a plate and steam gently over simmering water until the surface sets, about eight minutes.",480],["铺海参","Top","铺上熟海参薄片，盖回去蒸到中心完全凝固、海参热透，撒葱花点香油。","Lay on thin slices of cooked sea cucumber. Cover and steam until set through and piping hot. Finish with spring onion and sesame oil."]],"nz":["浅碗比深碗受热均匀，蒸多久看蛋液厚度。"],"ne":["A shallow bowl cooks evenly. Depth determines how long the custard needs."]},
+{"id":"lamb-pot","c":"soup","f":"onepot","g":"butter","n":2,"min":25,"zh":"酸菜羊肉白菜锅","en":"Sour cabbage and lamb hotpot","dz":"酸菜先煮出底味，白菜帮吸汤，羊肉卷一小盘一小盘地下。","de":"Simmer the pickled cabbage first, then let the fresh stems soak up the broth. Cook the lamb a few slices at a time.","ing":[[0,"","东北酸菜，切丝","Chinese pickled napa cabbage"],[0,"","羊肉卷","thinly sliced lamb"],[0,"","大白菜","napa cabbage","Chinakohl"],[0,"","姜片、葱段","ginger and spring onion"],[0,"","白胡椒、盐、生抽","white pepper, salt and light soy"]],"st":[["煮酸菜","Make the broth","酸菜加水、姜片和葱段，煮开后小火煮出酸香。先尝一口汤。","Cover the pickled cabbage, ginger and spring onion with water. Bring to a boil and simmer until tangy. Taste the broth.",600],["下白菜","Add cabbage","先下切成条的白菜帮，变软再放叶子。","Add strips of cabbage stem. Once tender, tuck in the leaves."],["涮羊肉","Cook the lamb","汤滚后分批下羊肉卷，拨散煮熟，撒白胡椒。按酸菜的咸度补盐或生抽。","Bring back to a boil. Separate the lamb slices and cook through in batches. Add white pepper, then salt or soy as needed."]],"nz":["汤太酸先添热水，等白菜煮软再定味。"],"ne":["If the broth is sharp, add hot water and let the cabbage soften before adjusting again."]},
+{"id":"lamb-daikon","c":"soup","f":"onepot","g":"celadon","n":4,"min":135,"full":1,"zh":"清炖羊肉萝卜汤","en":"Lamb and daikon soup","dz":"羊肋排带油香，羊腱子有嚼头。白萝卜只炖最后半小时。","de":"Ribs lend richness and shank gives the broth body. Daikon goes in for the last half hour.","ing":[[600,"g","羊肋排，切块","lamb ribs, cut up","Lammrippchen"],[400,"g","羊腱，切块","lamb shank, chopped","Lammhaxe"],[500,"g","白萝卜","daikon","Rettich"],[2000,"ml","水","water"],[0,"","炖羊肉料、盐","lamb spice mix and salt"]],"st":[["焯水","Blanch","羊肉加冷水煮开，撇去浮沫，捞出洗净。","Cover the lamb with cold water, bring to a boil, skim, drain and rinse."],["慢炖","Simmer","另加热水没过羊肉，放炖料，小火微沸，炖到肉开始变软。","Cover with fresh hot water and add the spices. Keep at a bare simmer until the meat starts to soften.",4500],["下萝卜","Add daikon","萝卜去皮切滚刀块，放入汤里炖至透明、羊肉软嫩。捞掉料包，最后加盐。","Peel and cut the daikon into chunks. Simmer until translucent and the lamb is tender. Remove the spice bag and salt to taste.",1800]],"nz":["换成带一点肥和筋的羊腩也行，肉还硬就先别加萝卜。"],"ne":["Fatty lamb breast works too. Hold the radish back if the meat is still tough."]},
+{"id":"steam-chicken","c":"soup","f":"steam","g":"salmon","n":4,"min":150,"zh":"汽锅鸡","en":"Yunnan steam-pot chicken","dz":"汽锅中央的管子送进蒸汽，锅盖上凝成的水滴慢慢攒出一锅汤。","de":"Steam rises through the central chimney and condenses under the lid, gradually making the broth.","ing":[[0,"","带骨鸡块","bone-in chicken pieces"],[0,"","姜片、葱段","ginger and spring onion"],[0,"","盐","salt"]],"st":[["装锅","Arrange","鸡块和姜葱松松码进汽锅，留出中间的汽孔，盖好。","Loosely layer chicken, ginger and spring onion around the chimney. Leave the vent clear and cover."],["架锅","Set up","汽锅稳稳架在配套水锅上。水烧开后保持蒸汽稳定，按锅具说明及时补水。","Seat the pot securely on its matching water pan. Bring to a boil, keep steam steady and replenish the lower pan as directed."],["看汤","Check","约两小时后看汤量和鸡肉状态，继续蒸至鸡肉熟透软嫩，去葱姜，加盐。","After about two hours check the broth and chicken. Steam until fully cooked and tender. Remove the aromatics and season."]],"nz":["锅盖上的水珠就是汤，少揭几次盖。"],"ne":["Keep the lid on as much as possible to catch the condensation."]},
+{"id":"braised-beef","c":"meat","f":"braise","g":"moss","n":4,"min":130,"zh":"土豆烧牛肉","en":"Braised beef and potatoes","dz":"牛肉先炖到七八分软，再让土豆吸汤。","de":"Give the beef a long head start so the potatoes keep their shape.","ing":[[0,"","牛肋条或炖牛肉块","beef short rib or stewing beef","Rindergulasch"],[0,"","土豆","potatoes","vorwiegend festkochend"],[0,"","姜、葱、八角","ginger, spring onion and star anise"],[0,"","油、生抽、老抽","oil, light and dark soy"]],"st":[["煎肉","Brown","牛肉擦干，热油分批煎出焦边，加姜葱和八角。","Pat the beef dry and brown in batches in hot oil. Add ginger, spring onion and star anise."],["慢炖","Braise","加生抽和少许老抽，添热水没过，小火盖盖炖到筷子能插入。","Add light soy and a dash of dark soy. Cover with hot water, put the lid on and simmer until a skewer goes in with little resistance."],["烧土豆","Finish","下大块土豆，炖到粉糯，揭盖轻晃锅子收浓汤汁。","Add large chunks of potato. Once tender, uncover and swirl the pan to thicken the juices."]],"nz":["土豆下锅晚一点，最后收汁时就不容易碎。"],"ne":["Adding the potatoes late helps them survive the final reduction."]},
+{"id":"wine-beef","c":"meat","f":"braise","g":"sky","n":4,"min":180,"zh":"红酒炖牛肉","en":"Red wine beef stew","dz":"牛肉煎出的焦香用红酒刮起来，胡萝卜慢慢煮甜。","de":"Red wine lifts the brown crust from the pot while the carrots slowly sweeten.","ing":[[0,"","炖牛肉块","stewing beef","Rindergulasch"],[0,"","洋葱、胡萝卜、蒜","onion, carrot and garlic"],[0,"","干红、高汤","dry red wine and stock"],[0,"","番茄膏、百里香、月桂叶","tomato paste, thyme and bay"],[0,"","油、盐、黑胡椒","oil, salt and pepper"]],"st":[["煎牛肉","Brown","厚锅烧热，牛肉擦干调味，分批煎至四周深褐，取出。","Season dry beef and brown deeply in batches in a hot oiled pot. Lift out."],["刮锅底","Deglaze","炒软洋葱、胡萝卜和蒜，炒香番茄膏，加红酒刮净锅底，煮至酒量减半。","Soften onion, carrot and garlic. Fry the tomato paste briefly. Add wine, scrape the pot and reduce by half."],["慢炖","Braise","牛肉回锅，加香草和高汤至将没过肉。盖盖微沸炖至酥软，去香草，尝味收汁。","Return the beef with herbs and stock to barely cover. Simmer gently under a lid until fork-tender. Remove herbs, reduce and season."]],"nz":["肉已经软了、汁还稀，就先捞肉再收浓。"],"ne":["If the beef is ready before the sauce, take it out while reducing."]},
+{"id":"carbonara","c":"staple","f":"starch","g":"butter","n":3,"min":25,"full":1,"zh":"罗马蛋酱意面","en":"Spaghetti carbonara","o":"Carbonara","dz":"咸香来自猪颊肉和羊奶酪，稠度靠蛋和面水。","de":"Cured pork and pecorino bring the salt. Eggs and pasta water give the sauce its silk.","ing":[[300,"g","意面","spaghetti"],[150,"g","腌猪颊肉，切条","cured pork jowl, sliced","Guanciale"],[3,"","巴氏杀菌全蛋","pasteurised whole eggs"],[2,"","巴氏杀菌蛋黄","pasteurised yolks"],[90,"g","罗马佩科里诺，细刨","finely grated Pecorino Romano"],[1.5,"tsp","粗磨黑胡椒","cracked black pepper"],[0,"","盐","salt"]],"st":[["煎猪颊肉","Render","冷锅放肉，中小火慢慢煎出油，边缘变脆就盛出，锅里留油。","Start the pork in a cold pan over medium-low heat. When crisp at the edges, lift it out and keep the fat.",480],["调蛋酱","Whisk","全蛋、蛋黄、黑胡椒和大部分奶酪搅成厚糊。","Whisk whole eggs, yolks, pepper and most of the cheese to a thick paste."],["煮面","Boil","水里少放盐，面比包装时间少煮一分钟。舀出一大杯面水，面捞入油锅，加少许面水翻到刚好。","Lightly salt the water. Cook one minute short of the packet time. Save a mug of water. Toss the pasta in the fat with a splash of that water until al dente."],["离火拌","Toss off the heat","锅离火等滋滋声停，倒蛋酱不停翻，逐勺补面水，酱能薄薄挂住面就好。放回肉，撒余下奶酪。","Pull the pan off the heat. Once the sizzling stops, toss continuously while adding the egg mix. Loosen a spoonful at a time until glossy. Finish with the pork and remaining cheese."]],"nz":["盛盘后还会变稠，出锅时让酱略松一点。"],"ne":["Leave the sauce slightly loose. It thickens on the way to the table."]},
+{"id":"truffle-pasta","c":"staple","f":"starch","g":"salmon","n":2,"min":25,"zh":"黑松露蘑菇黄油意面","en":"Black truffle and mushroom pasta","dz":"蘑菇煎出焦边，黑松露留到关火后现刨。","de":"Give the mushrooms dark edges and shave the truffle over the finished pasta.","ing":[[0,"","意面","pasta"],[0,"","蘑菇","mushrooms","Champignons"],[0,"","黑松露","black truffle","schwarzer Trüffel"],[0,"","蒜末、黄油、橄榄油","garlic, butter and olive oil"],[0,"","盐、黑胡椒","salt and black pepper"]],"st":[["煮面","Boil","盐水煮面，快到弹牙时捞出，留半杯面水。","Cook in salted water until just shy of al dente. Keep half a cup of pasta water."],["煎蘑菇","Brown","煮面时用橄榄油和少量黄油煎蘑菇，边缘微焦后下蒜末，炒半分钟，撒盐。","Meanwhile brown the mushrooms in oil and a little butter. When golden, add garlic for half a minute and salt.",30],["拌面","Toss","面和面水入锅，补一小块黄油，翻到酱挂住面。关火刨松露，磨黑胡椒。","Toss pasta and a splash of water with a knob of butter until glossy. Turn off the heat and shave over truffle and pepper."]],"nz":["蘑菇铺一层，先别急着翻。"],"ne":["Make a single layer and give the mushrooms time to colour."]},
+{"id":"ham-pasta","c":"staple","f":"starch","g":"celadon","n":1,"min":20,"full":1,"zh":"火腿上海青蛋奶意面","en":"Ham and bok choy spaghetti","dz":"一人份的蛋奶酱，烟熏火腿带咸味，上海青的梗还脆着。","de":"A single bowl of creamy pasta with smoky ham and crunchy bok choy stems.","ing":[[90,"g","意面","spaghetti"],[55,"g","熟烟熏火腿","cooked smoked ham","Kochschinken geräuchert"],[1,"","巴氏杀菌鸡蛋","pasteurised egg"],[1,"tbsp","淡奶油","cream"],[1,"tbsp","牛奶","milk"],[1,"","上海青","baby bok choy","Pak Choi"],[0,"","黑胡椒、盐、油","black pepper, salt and oil"]],"st":[["打蛋","Whisk","蛋、奶油、牛奶和黑胡椒打匀。上海青梗叶分开切。","Whisk egg, cream, milk and plenty of pepper. Slice the stems and leaves separately."],["煮面煎火腿","Boil and fry","面少煮一分钟，留一杯面水。同时少油煎香火腿，放菜梗，再放叶子。","Undercook pasta by a minute and keep a mug of water. Meanwhile fry ham in a little oil, then add stems followed by leaves."],["拌蛋奶","Finish","面入锅加几勺面水翻熟，关火等半分钟，边倒蛋液边翻到酱汁裹住面，尝味补盐。","Toss pasta in the pan with a few spoonfuls of water until tender. Remove from heat for half a minute, then toss in the egg mix until it coats the strands. Taste for salt."]],"nz":["锅太烫就换到大碗里拌，这一版不加奶酪。"],"ne":["Transfer to a bowl if the pan is too hot. This version skips cheese."]},
+{"id":"aglio-olio","c":"staple","f":"starch","g":"sky","n":2,"min":15,"zh":"蒜香橄榄油意面","en":"Garlic and olive oil spaghetti","o":"Spaghetti aglio e olio","dz":"一勺浑浊的面水，让蒜油薄薄裹住每根面。","de":"A ladle of cloudy water turns the garlic oil into a light sauce.","ing":[[0,"","意大利细面","spaghetti"],[0,"","蒜片、干辣椒","sliced garlic and dried chilli"],[0,"","橄榄油、盐、欧芹","olive oil, salt and parsley"]],"st":[["煮面","Boil","盐水煮面，提前一分钟捞出，留一杯面水。","Boil in salted water. Drain one minute early, reserving a mug of cooking water."],["煸蒜","Infuse","趁煮面，冷油放蒜和辣椒，小火到蒜片边缘泛金。","Meanwhile start garlic and chilli in cold oil. Warm gently until the garlic just starts to colour."],["拌面","Toss","锅离火稍凉，加湿面和少量面水，再用中火翻拌到锅底只剩薄汁，撒欧芹。","Let the pan cool briefly off the heat. Add the wet pasta and a little cooking water. Toss over medium heat until glossy and scatter with parsley."]],"nz":["蒜片先上色了就把锅移到一旁等面。"],"ne":["If the garlic colours early, take the pan off the heat while the pasta finishes."]},
+{"id":"rice-cakes","c":"staple","f":"toss","g":"moss","n":2,"min":15,"zh":"青菜炒年糕","en":"Rice cakes with bok choy","dz":"上海青的汁水刚好把年糕焖软，最后磨一点白胡椒。","de":"The greens release just enough liquid to soften the rice cakes. Finish with white pepper.","ing":[[0,"","切片水磨年糕","sliced rice cakes","Reiskuchen"],[0,"","上海青","bok choy","Pak Choi"],[0,"","蒜片、生抽、油","garlic, light soy and oil"],[0,"","盐、白胡椒","salt and white pepper"]],"st":[["拆片","Separate","按包装解冻或泡软年糕，一片片分开。菜梗和菜叶分开切。","Thaw or soak the rice cakes as directed. Separate the slices. Cut the stalks and leaves separately."],["炒菜梗","Sauté","油里炒香蒜片，先下菜梗，翻至边缘透亮。","Fry garlic in oil, then toss in the stalks until translucent at the edges."],["焖年糕","Soften","下年糕，加一点水盖盖焖至透软。加叶子和生抽翻匀，补盐和白胡椒。","Add rice cakes and a splash of water. Cover until soft through. Fold in leaves and soy. Season with salt and white pepper."]],"nz":["年糕开始粘锅时，沿边补一匙水再翻。"],"ne":["If the slices stick, trickle a spoonful of water around the edge."]},
+{"id":"bamboo-rice","c":"staple","f":"onepot","g":"bone","n":2,"min":45,"zh":"春笋焖饭","en":"Bamboo shoot rice","dz":"笋丁先炒过，再和米一起焖，开盖才拌葱花。","de":"Sauté the shoots before steaming them with rice. Add spring onions as you fluff.","ing":[[0,"","大米","rice"],[0,"","熟春笋","cooked bamboo shoots","Bambussprossen, gekocht"],[0,"","葱花、油、生抽","spring onion, oil and light soy"]],"st":[["备笋","Prep","米淘净沥干，熟笋切小丁，罐装笋先冲洗。","Rinse and drain the rice. Dice the cooked shoots, rinsing canned ones first."],["炒香","Sauté","少油炒笋丁至边角微黄，加一点生抽翻匀。","Sauté shoots in a little oil until golden at the edges and toss with soy."],["焖饭","Steam","米按平常水量加水，笋铺上面，正常煮饭。煮好焖十分钟，撒葱花翻松。","Add the usual amount of water to the rice. Spread shoots on top and cook as usual. Rest covered for ten minutes, then fluff with spring onion.",600]],"nz":["没有笋就换成藕丁。芦笋易软，另炒后拌入。"],"ne":["Try diced lotus root in place of bamboo. Sauté delicate asparagus separately and fold in last."]},
+{"id":"potato-salad","c":"starter","f":"dress","g":"salmon","n":4,"min":45,"zh":"温拌土豆沙拉","en":"Warm potato salad","o":"Kartoffelsalat","dz":"趁土豆还温热，分几次拌进带芥末的酸香高汤。","de":"Warm potato slices drink in a mustard and vinegar broth a little at a time.","ing":[[0,"","蜡质土豆","waxy potatoes","festkochende Kartoffeln"],[0,"","洋葱末、蔬菜高汤","minced onion and vegetable broth"],[0,"","葡萄酒醋、芥末","wine vinegar and mustard","Weinessig, Senf"],[0,"","油、盐、黑胡椒、细香葱","oil, salt, pepper and chives"]],"st":[["煮土豆","Cook","土豆带皮煮到小刀能轻松穿透，趁温去皮切片。","Boil in their skins until a knife slips through. Peel and slice while warm."],["调味","Dress","高汤里煮软洋葱末，关火加醋、芥末、盐和胡椒。分次倒进土豆里轻拌。","Soften onion in broth. Off the heat stir in vinegar, mustard, salt and pepper. Fold into the potatoes gradually."],["静置","Rest","等一刻钟，尝味，拌油和细香葱。","Rest for a quarter of an hour, adjust seasoning, then fold in oil and chives.",900]],"nz":["先让土豆吸汤，再加油，盘底留一点湿润的汁。"],"ne":["Let the potatoes absorb broth before the oil. Leave a little dressing in the bowl."]}
+];
+const guides=[
+{"id":"olive-oil","c":"pantry","g":"butter","zh":"橄榄油怎么尝","en":"Tasting olive oil","dz":"用一片番茄、两只小杯，挑出更想淋到盘子里的那瓶油。","de":"Two small cups and a ripe tomato are enough to compare a pair of oils.","guide":true,"related":["tomato-salad","tomato-bread","roast-potatoes","garlic-prawns","aglio-olio"],"sections":[["先闻再尝","Smell first","两杯各倒一点油，用手心温杯，盖住杯口轻晃。掀开闻青草、番茄叶或熟果的气味，再各尝一小口。","Warm a little oil in each cup in your palm. Cover and swirl. Smell for cut grass, tomato leaf or ripe fruit, then taste a little of each."],["分开记三件事","Three separate notes","果香用鼻子闻，苦味在舌面，辛辣感常出现在喉咙。苦和辣都可能是新鲜橄榄油的特点。油耗味像放久的坚果。","Notice fruit on the nose, bitterness on the tongue and pepper in the throat. Bitterness and pungency can both be welcome. Rancid oil smells like stale nuts."],["回到餐桌","Try it with food","找同一庄园的 Arbequina 和 Picual 对比，前者常较柔和，后者常有青草味。两片番茄撒同样多的盐，分别淋油，再尝一次。","Try Arbequina and Picual from one producer. The former often tastes milder, the latter grassier. Salt two tomato slices equally and try an oil on each."]]},
+{"id":"paprika","c":"pantry","g":"celadon","zh":"甜椒粉与烟熏椒粉","en":"Choosing paprika","dz":"在德国买椒粉，先看甜辣，再看有没有烟熏。","de":"Read the German label for heat first, then smoke.","guide":true,"related":["gombaleves","garlic-prawns","cilbir","chili"],"sections":[["看标签","Read the label","Paprika edelsüß 通常温和，rosenscharf 较辣。Geräuchert 表示烟熏，烟熏椒粉也分甜辣。","Edelsüß is usually mild and rosenscharf hotter. Geräuchert means smoked. Smoked paprika can be sweet or hot."],["什么时候放","When to add it","锅先离火，椒粉在温油里搅十几秒，香味出来就接高汤或番茄。粉末变黑发苦，要重新来。","Take the pan off the heat. Stir the spice in warm fat for a few seconds and add stock or tomatoes as soon as it smells fragrant. Start again if it burns."],["同一罐的两种用法","Two finishes","蘑菇汤用甜椒粉托住莳萝香。蒜香虾关火后加一点烟熏甜椒粉，先少放，再尝。","Sweet paprika lets the dill come through in mushroom soup. Add a little sweet smoked paprika off the heat for garlic prawns and taste before adding more."]]},
+{"id":"wine","c":"pantry","g":"salmon","zh":"酒与锅底的焦香","en":"Cooking with wine","dz":"把锅底褐色的肉汁化进酱里，酒的酸度也留在里面。","de":"Wine loosens the brown crust on the pan and leaves its acidity in the sauce.","guide":true,"related":["tuscan-salmon","moules","wine-beef","coq-au-vin","bolognese"],"sections":[["选干型","Look for trocken","白葡萄酒配淡菜、小番茄和奶油。红酒适合牛肉、红酒炖鸡。标签上的 trocken 是干型。","Use dry white wine for mussels, tomatoes and cream, or red for beef and chicken braises. Trocken on a German label means dry."],["先看颜色","Check the pan","盛出主料，舀掉多余的油。锅底金褐色的部分加酒刮起，发黑的碎屑先去掉。","Remove the main ingredient and spoon off excess fat. Discard blackened bits. Add wine and scrape up the golden brown layer."],["把握酸度","Balance the acidity","酒先单独收一收，再转小火加奶油。没有酒，用无盐高汤刮锅，起锅前滴几滴柠檬汁。","Reduce the wine before adding cream over low heat. For a wine-free version, deglaze with unsalted stock and finish with lemon drops."]]},
+{"id":"pasta-water","c":"skills","g":"sky","zh":"面水与乳化","en":"Pasta water and emulsions","dz":"看锅底的油珠，判断下一步该加水还是继续翻拌。","de":"Look at the oil at the bottom of the pan to decide whether to add water or keep tossing.","guide":true,"related":["carbonara","aglio-olio","truffle-pasta","ham-pasta","amatriciana"],"sections":[["留一杯","Save a mug","面快煮好时舀一杯浑浊的面水。淀粉能帮助油和水保持混合。用羊奶酪、腌肉时，煮面水少放盐。","Save cloudy water near the end of cooking. Starch helps hold oil and water together. Salt lightly when using pecorino or cured meat."],["看挂面","Read the sauce","锅底有散开的油珠，就添一勺面水，快速翻拌。酱变亮、薄薄裹住面，提起来不滴油，就可以装盘。","If beads of oil collect, toss briskly with a spoonful of water. Stop when a glossy film coats each strand without dripping oil."],["蛋酱怕烫","Handle eggs gently","蒜油面可以在火上翻，蛋酱面先离火。锅里还有滋滋声就先等一等，或换温碗拌。酱太紧，一次补一小勺面水。","Toss garlic oil pasta over heat. For egg sauces, remove from heat and wait until sizzling stops or switch to a warm bowl. Loosen a thick sauce one spoonful at a time."]]},
+{"id":"steam","c":"skills","g":"bone","zh":"两种蒸法","en":"Two ways to steam","dz":"一碗蛋羹要挡住水滴，汽锅鸡却正好靠这些水滴成汤。","de":"Shield custard from droplets. For steam-pot chicken, collect them as broth.","guide":true,"related":["sea-cucumber-egg","steam-chicken","bao-dough","pork-leek-bao"],"sections":[["蒸蛋看厚度","Custard depth","同样多的蛋液分装在两个浅碗里，中心更快热透。过筛去泡，盖小盘挡水，水开后转小火。","Two shallow bowls cook through faster than one deep bowl. Strain the bubbles out, cover with a small plate and keep the water at a gentle simmer."],["汽锅看水路","Follow the steam","蒸汽从中间的管子上来，碰到锅盖凝成水，顺着内壁流回鸡肉。下锅保持有水，上锅少开盖。","Steam rises up the chimney and condenses under the lid. Drops run back down over the chicken. Keep water in the lower pan and the upper lid closed."],["蒸包子留空","Make room for bao","面团还要膨胀，摆的时候留出空隙。做两层时别让上层的底压住下层包子。","Leave gaps for the dough to expand. With stacked baskets, check there is enough headroom under the upper tier."]]},
+{"id":"braising","c":"skills","g":"moss","zh":"慢炖与收汁","en":"Braising and reducing","dz":"先让肉变软，再决定锅里该剩多少汁。","de":"Tenderness and sauce thickness rarely arrive at the same moment.","guide":true,"related":["braised-beef","wine-beef","lamb-daikon","coq-au-vin","pork-belly-potatoes"],"sections":[["先选汤色","Choose the broth","红烧先把肉擦干，分批煎出褐色。想喝清亮的羊肉汤，冷水焯肉、洗净浮沫，再换水炖。","For a dark sauce, pat meat dry and sear in batches. For clear lamb soup, blanch from cold, rinse off the foam and start again with fresh water."],["看气泡","Watch the bubbles","转小火，汤面偶尔冒泡。筷子能插入肉里时，再放土豆或萝卜，留足时间让它们吸汤。","Turn down to occasional bubbles. When a skewer enters the meat easily, add potatoes or radish so they can absorb the broth."],["分开收汁","Finish separately","肉软了就先捞起，汤汁敞盖煮浓再放回去。盐和生抽留到最后尝过再补。","Lift out tender meat. Reduce the liquid uncovered and return the meat. Adjust salt and soy only after tasting the reduced sauce."]]},
+{"id":"butcher","c":"shopping","g":"salmon","zh":"德国肉铺选肉","en":"At the German butcher","dz":"从要做的菜出发，选部位，再说怎么切。","de":"Choose the cut for the dish, then tell the butcher how to prepare it.","guide":true,"related":["pork-leek-bao","dumplings","braised-beef","lamb-daikon"],"sections":[["包子和饺子","Pork filling","Schweinenacken 是猪颈肩肉，适合带点肥的肉馅。可以说 „Bitte einmal mittelfein durchdrehen, ungewürzt.“ 请中等粗细绞一次，不调味。","Schweinenacken is pork neck, useful for juicy fillings. Ask for it ground once, medium-fine and plain with “Bitte einmal mittelfein durchdrehen, ungewürzt.”"],["土豆烧牛肉","Beef for stewing","Rindergulasch 是切好的炖牛肉块。想自己切，可以问 Rinderschulter，牛肩肉。尽量切成同样大小。","Rindergulasch is diced stewing beef. Ask for Rinderschulter for a piece of shoulder you can cut into even chunks."],["羊肉汤","Lamb for soup","Lammbrust 是羊胸腹肉，Lammrippchen 是羊肋排，Lammhaxe 是羊小腿。想要带筋和一点肥，可以说 „Mit etwas Fett und Sehnen, bitte.“","Lammbrust is breast, Lammrippchen ribs and Lammhaxe shank. For some fat and connective tissue, ask for “Mit etwas Fett und Sehnen, bitte.”"]]},
+{"id":"substitutes","c":"shopping","g":"sky","zh":"亚洲调料替换","en":"Soy, vinegar and mirin","dz":"先尝原料的咸、甜、酸，再调一小勺试味。","de":"Taste for salt, sweetness and acidity in a spoonful before scaling up.","guide":true,"related":["wakame","radish-pickle","teriyaki-chicken","sea-cucumber-don"],"sections":[["味淋","Mirin","在煮过的照烧汁里，一汤匙味淋可先试一汤匙清酒加半茶匙糖，再按口味调整。用咸料酒时先减酱油。","For cooked teriyaki, try a tablespoon of sake and half a teaspoon of sugar per tablespoon of mirin, then adjust. Reduce soy first if the cooking wine is salted."],["米醋","Rice vinegar","米醋清淡，镇江香醋更浓。拌裙带菜时先减量，加一点水调开，再补糖。德国店里找 Reisessig。","Rice vinegar is mild. Start with less Chinkiang vinegar, dilute with a little water and adjust sugar for wakame. Look for Reisessig."],["生抽和老抽","Two soy sauces","生抽调咸鲜，老抽上色。拌菜先用生抽，红烧汁要加深颜色时才逐滴补老抽。","Light soy seasons, dark soy deepens colour. Use light soy for dressings and add dark soy by the drop to a braise."]]},
+{"id":"vegetables","c":"shopping","g":"celadon","zh":"笋和青菜怎么换","en":"Swapping vegetables","dz":"想保留的口感是脆、嫩，还是吸饱汤汁的软糯？","de":"Choose a substitute for its crunch, tenderness or ability to soak up broth.","guide":true,"related":["bamboo-rice","rice-cakes","garlic-greens","lamb-pot","pumpkin-soup"],"sections":[["笋焖饭","Bamboo shoots","德国超市找 Bambussprossen。没有熟笋，藕丁能保留脆感。芦笋 Spargel 更嫩，单独炒好最后拌。","Look for Bambussprossen. Diced lotus root keeps its crunch. Cook delicate asparagus, Spargel, separately and fold in last."],["菜心和上海青","Chinese greens","菜心常标作 Choi Sum，上海青可找 Pak Choi。菜梗厚就剖开先炒，叶片最后下。大白菜 Chinakohl 适合煮锅。","Look for Choi Sum or Pak Choi. Split thick stems and give them a head start. Add leaves last. Chinakohl is napa cabbage for hotpots."],["南瓜","Pumpkin","Hokkaido 做汤会比较稠，先留一部分高汤，打碎后再调浓度。做烤南瓜时切成等厚的块。","Hokkaido makes a thick soup. Hold back some stock until after blending. For roasting, cut pieces to an even thickness."]]}
+];
+const extras=new Set([...additions,...guides].map(r=>r.id));
+R.push(...additions);
+// Variations stay with their original dishes.
+for(const [id,z,e] of [
+ ["gombaleves","莳萝清汤版（另按四人份）用 500 g 蘑菇、30 g 黄油、1 汤匙面粉、1 茶匙甜椒粉、600 ml 高汤和 200 ml 牛奶。省去酱油，最后加 150 g 酸奶油、2 汤匙鲜莳萝和几滴柠檬汁。","For a lighter dill version for four, use 500 g mushrooms, 30 g butter, 1 tbsp flour, 1 tsp paprika, 600 ml stock and 200 ml milk. Omit soy. Finish with 150 g sour cream, 2 tbsp fresh dill and a few drops of lemon."],
+ ["roast-potatoes","配蒜香虾时，另取一盘小土豆切半，拌橄榄油、盐和烟熏甜椒粉，220°C 烤约 25 分钟至中心松软。","To serve with garlic prawns, halve baby potatoes, toss with oil, salt and smoked paprika and roast at 220°C for about 25 minutes until tender."],
+ ["aubergine","想吃清淡些，茄子单独蒸软，沥水撕条，再拌一点生抽。","For a gentler version, steam the aubergine alone until tender, drain, tear into strips and dress with a little soy."],
+ ["pork-leek-bao","做鲜肉大包可以请肉铺把肥瘦相间的 Schweinenacken 绞成中等粗细，不加调味。","For a juicy filling, ask for well-marbled Schweinenacken, ground medium-fine without seasoning."]
+]){const dish=R.find(r=>r.id===id);dish.nz.push(z);dish.ne.push(e)}
+const by=new Map([...R,...guides].map(r=>[r.id,r]));
+const topics=[["pantry","调味","Seasoning"],["skills","火候与手法","Techniques"],["shopping","德国采购","Shopping in Germany"]];
+// Additional plate illustrations. All coordinates use the original 400-unit canvas.
+const drawings=new Map();
+function picture(id){
+ if(drawings.has(id))return drawings.get(id);
+ if(!extras.has(id))return IMG+id+".svg";
+ let seed=[...id].reduce((n,c)=>n*31+c.charCodeAt(0)|0,11);
+ const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296),ri=n=>Math.floor(rand()*n);
+ const e=(x,y,w,h,c)=>`<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${h}" fill="#${c}"/>`,
+ box=(x,y,w,h,r,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="#${c}"/>`,
+ path=(d,c,w)=>`<path d="${d}" ${w?'fill="none" stroke="#'+c+'" stroke-width="'+w+'"':'fill="#'+c+'"'}/>`,
+ at=(s,x,y,a=0,k=1)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${k})">${s}</g>`,
+ circle=(r,c)=>e(0,0,r,r,c);
+ let art="";
+ function put(s,x=0,y=0,a=0,k=1){art+=at(s,x,y,a,k)}
+ function scatter(s,n,r=100,k=1,spin=360){
+ const start=rand()*6.28;
+ for(let i=0;i<n;i++){let a=start+2.4*i,b=r*Math.sqrt((i+.4)/n);put(typeof s==="function"?s(i):s,Math.round(b*Math.cos(a)),Math.round(b*Math.sin(a)),ri(spin)-Math.floor(spin/2),+(k*(.85+rand()*.3)).toFixed(2))}
+ }
+ function pool(c,r=119){put(circle(r,c)+path("M-91 -49Q-66 -99 -12 -102","FFF6CA",3))}
+ const herbs=()=>scatter(()=>box(-3,-2,7,5,1,ri(2)?"378346":"72A741"),26,100),
+ leaf=(c="55923B")=>path("M-28 0Q-16 -23 2 -16Q28 -16 29 0Q12 16 -3 15Q-22 20 -28 0",c)+path("M-26 0H19M-8 0L1 -8M2 0L11 7","C8E68E",2),
+ leaves=n=>scatter(i=>leaf(i%2?"82B745":"428643"),n),
+ garlic=e(0,1,8,14,"DBA551")+e(0,-1,7,13,"FFECB3")+e(0,0,2,6,"EFC773"),
+ mushroom=path("M-22 0C-22 -26 22 -26 22 0L7 2L8 14H-7L-6 2Z","854525")+path("M-19 -3C-18 -21 19 -21 19 -3L4 -2L5 11H-4L-3 -2Z","F6D4A2")+path("M-14 -5Q0 -11 14 -5","B77846",3),
+ chunk=(c,h)=>box(-18,-14,37,33,8,"71391F")+box(-18,-18,36,32,8,c)+path("M-11 0L-9 -10L6 -11",h,4),
+ tomato=c=>circle(26,"A92B17")+e(0,-2,25,25,c)+path("M-17 6Q-19 -15 -3 -17M10 15Q22 4 16 -8","FFAE68",5)+path("M-10 -7L12 8M-10 10L8 -10","FF8561",6),
+ fish=path("M-83 -29Q-74 -44 68 -36Q92 -34 88 22L83 38H-80Q-95 16 -83 -29","A74C25")+box(-86,-37,173,66,14,"EF8449")+Array.from({length:7},(_,i)=>at(path("M-9 -30Q15 -4 5 24","FFCB80",4),i*22-65,0)).join("")+path("M-71 -26L60 -29","FFB779",5),
+ ring=c=>circle(7,c)+circle(4,"F9F1BB"),
+ spoon=c=>box(-8,0,16,130,7,"B77941")+e(0,-25,30,44,"D9A264")+e(0,-25,24,36,"A56D3E")+e(0,-21,23,31,c)+path("M-15 -28Q-11 -44 0 -45","FFF3B5",3),
+ bottle=(c,k)=>box(-18,-114,36,75,7,c)+box(-48,-65,96,164,22,c)+box(-20,-119,40,25,4,k)+box(-48,-26,96,82,2,"FFF2D6")+path("M-33 -48V-38M-33 69V77","FFFFC3",5)+at(leaf(),0,15,-42,.86),
+ bowl=["steam-chicken","sea-cucumber-egg","lamb-pot","lamb-daikon","braised-beef","wine-beef","bamboo-rice","wakame"].includes(id);
+ const base=e(8,14,166,166,"1B253629")+circle(164,"2D4FA2")+circle(158,"FDFDFB")+circle(132,bowl?"DEE1DD":"EFF0EC")+e(-1,-2,127,127,"F8F8F5")+path("M-142 -32A142 142 0 0 1 -32 -142","FFFFFF",5);
+ function pasta(color){
+ put(circle(69,"F6CF7D"));for(let i=0;i<25;i++){let a=ri(360),x=ri(41)-20,y=ri(41)-20,r=i<6?18+ri(30):50+ri(38);
+ let d="M-"+r+" 30C-"+(r+20)+" -90 70 -115 "+r+" 0S-60 105 -60 40";
+ put(path(d,"C18943",11)+path(d,color,8)+path(d,"FFF1AF",2),x,y,a)}
+ }
+ const rice=()=>{pool("F3E6CB");scatter(e(0,0,4,9,"FFFDF4"),140,114)};
+ const radish=path("M-27 0A27 27 0 0 1 27 0Z","DBCE9D")+path("M-27 -3A27 27 0 0 1 27 -3Z","FFFEE6")+path("M-21 -10Q0 -34 21 -10","E8E7C8",2);
+ const shrimp=path("M2 12C-26 23 -35 -16 -12 -25C10 -35 29 -15 20 1","DE6235",18)+path("M2 12C-26 23 -35 -16 -12 -25C10 -35 29 -15 20 1","FFA077",14)+path("M-20 1L-30 6M-14 -15L-25 -22M1 -20L4 -36M12 -9L27 -16","FFE3C4",5)+path("M-2 10L18 5L11 15L19 25L-2 17Z","DE5932");
+ switch(id){
+ case "wakame":pool("CEE2CE",106);scatter(i=>path("M-35 -4Q-14 17 0 -1T36 0",["235C41","468F43","75AB49"][i%3],12),46,83);scatter(e(0,0,2,4,"FAE599"),75);break;
+ case "tomato-salad":scatter(i=>tomato(i%3?"ED4830":"F67838"),16,99,1.14);scatter(leaf(),6,76,.6);scatter(circle(2,"4B331B"),28);break;
+ case "tomato-bread":for(let i=-1;i<=1;i++)put(box(-87,-34,174,70,26,"965127")+box(-83,-31,163,60,24,"F5C476")+box(-74,-25,146,47,19,"D94022")+Array.from({length:32},()=>e(ri(120)-60,ri(32)-17,ri(5)+2,ri(4)+1,ri(2)?"FD7142":"F5B541")).join(""),-i*23,i*68,18,i?.85:1.04);break;
+ case "garlic-greens":for(let i=0;i<8;i++)put(box(-13,-12,26,119,12,"9CC85B")+box(-6,0,8,100,4,"DCEBA3")+at(leaf(i%2?"377C34":"5B9939"),0,-45,90,1.9),i*19-66,ri(16)-8,i*6-18);scatter(box(-4,-3,9,7,2,"FFE5AA"),40,56);break;
+ case "radish-pickle":for(let j of [89,52,19])for(let i=0;i<j/4;i++){let a=i*8*Math.PI/j;put(radish,Math.round(j*Math.sin(a)),Math.round(-j*Math.cos(a)),i*1440/j,1.12)}scatter(e(0,0,2,4,"D38F46"),24,65);break;
+ case "tofu-skin":scatter(path("M-29 -6Q0 22 29 -6","C7954A",17)+path("M-29 -9Q0 19 29 -9","F1CE7E",15),32,90);scatter(mushroom,14,93);scatter(garlic,7);break;
+ case "aubergine":scatter(box(-34,-12,68,24,9,"553056")+box(-28,-10,58,14,6,"BF9155"),24,90);scatter(path("M-18 7L-4 -11L21 -4","519138",13),15,95);scatter(garlic,5);break;
+ case "chive-gluten":scatter(chunk("BF7132","F5B862"),22,92);scatter(mushroom,10);scatter(box(-29,-3,58,7,1,"347732")+box(-27,5,41,4,1,"77AB37"),30,90);break;
+ case "garlic-prawns":pool("F0B847",113);scatter(shrimp,12,95,.95);scatter(garlic,12,92,.8);scatter(box(-3,-7,7,14,2,"B52814"),9);herbs();break;
+ case "tuscan-salmon":pool("FFE4AD");leaves(12);put(fish,-12,-36,-18);put(fish,12,36,-18);scatter(tomato("E44824"),9,113,.55);herbs();break;
+ case "sea-cucumber-egg":pool("FFDF7E",126);scatter(box(-32,-12,64,26,12,"4D392D")+path("M-19 0H19","97734F",6)+path("M-21 -9L-17 -17L-8 -10L1 -18L9 -10L18 -16L23 -8","49362B"),6,73);herbs();break;
+ case "lamb-pot":pool("E6AF5C");scatter(box(-35,-9,70,19,4,"FBECAD")+path("M-28 0H25","C4C767",5),36,91);scatter(path("M-22 3Q0 -35 22 6L17 17Q-5 -3 -17 22Z","B9755D")+path("M-17 8Q0 -19 18 10","F4D6B0",5),14,97);herbs();break;
+ case "steam-chicken":case "lamb-daikon":pool("F5D391");scatter(chunk(id==="steam-chicken"?"E1A454":"AE7854","FFDDA0"),13,100);if(id==="lamb-daikon")scatter(radish,13,95);else put(circle(37,"9D4A29")+circle(28,"C66E3E")+circle(17,"6D301F"));scatter(ring("5F9738"),16);break;
+ case "braised-beef":case "wine-beef":pool(id==="wine-beef"?"743026":"A24E20",126);scatter(chunk("8E4426","BF6942"),18,103);scatter(id==="wine-beef"?circle(14,"E07528")+circle(9,"F99C38"):chunk("F0BC50","FFE19A"),10,98);if(id==="wine-beef")scatter(mushroom,6);herbs();break;
+ case "carbonara":case "aglio-olio":case "truffle-pasta":case "ham-pasta":case "pasta-water":
+ pasta(id==="carbonara"?"FFCF5E":"FADB8E");
+ if(id==="truffle-pasta"){scatter(mushroom,13,96);scatter(e(0,0,21,13,"33271F")+path("M-15 0L-8 5L3 -6L11 2L15 -4M-8 5L2 10","9A8168",2),7,67)}
+ if(id==="aglio-olio"){scatter(garlic,15);scatter(circle(4,"BA3316"),14);herbs()}
+ if(id==="ham-pasta")leaves(11);
+ if(id==="carbonara"||id==="ham-pasta")scatter(box(-12,-7,24,16,3,id==="carbonara"?"AC492A":"CE7363")+box(-11,-4,21,4,2,"F2A67E"),19,85);
+ if(id==="carbonara")scatter(box(-8,-2,16,4,1,"FFF6CF"),38);
+ if(id==="pasta-water")put(spoon("FFEFBF"),35,-8,-38,1.16);
+ scatter(circle(2,"3B291D"),32,95);break;
+ case "rice-cakes":leaves(35);scatter(e(0,3,28,15,"BA915B")+e(0,0,28,14,"FFF1D1")+e(-4,-4,16,5,"FFFFEE"),17,95);scatter(leaf(),6,83,.75);break;
+ case "bamboo-rice":rice();scatter(path("M-16 14L-12 -15L21 -6L19 10Z","E4B460")+path("M-8 -8V7M-2 -6V7M5 -4V6","FFF0AD",3),20,104);herbs();break;
+ case "potato-salad":scatter(e(0,4,31,22,"BD8539")+e(0,0,31,22,"F4D06C")+e(-5,-6,19,10,"FFE497"),26,91);herbs();break;
+ case "olive-oil":put(bottle("495C27","CB9E48"),-28,0,-13);put(spoon("B2AA1D"),61,-11,19);put(leaf(),46,77,26);break;
+ case "paprika":put(spoon("DE5021"),-53,-15,14,1.25);put(spoon("A82B11"),51,-16,-16,1.25);scatter(circle(3,"BB411D"),16,58);break;
+ case "wine":put(bottle("623140","BDA269"),-33,4,-18);put(bottle("A0A254","2D4FA2"),41,4,13,.83);break;
+ case "steam":put(circle(116,"BB7539")+circle(106,"F4CD8B"));for(let i=-4;i<=4;i++)put(box(-Math.sqrt(10000-400*i*i),-3,2*Math.sqrt(10000-400*i*i),6,2,"9A5E29"),0,20*i);scatter(circle(39,"C58347")+e(0,-4,38,37,"FFF4DA")+path("M-30 -8Q0 -5 3 -32M-7 25Q-6 -4 21 -7M-24 13Q-4 4 -14 -21","E5C996",4),4,73);break;
+ case "braising":put(box(-152,-20,304,40,14,"963D27")+circle(122,"B2462C")+circle(110,"703320"));scatter(chunk("A45330","DF8153"),15,82);scatter(circle(11,"EF8432"),9,98);put(leaf(),0,0,-28);break;
+ case "butcher":put(path("M-91 -21Q-28 -141 74 -80Q145 -14 55 38T-68 89Q-141 63 -91 -21","F6C694")+path("M-79 -21Q-28 -126 69 -70Q129 -20 48 30T-62 76Q-122 53 -79 -21","BC493F")+path("M-76 21Q-19 -25 25 -14T69 -64M-23 -72Q-55 0 11 43M-27 -13L35 -51","F5AA95",6));put(leaf(),49,60,-42);break;
+ case "substitutes":for(const [x,y,c] of [[-54,-36,"5B2B1B"],[54,-36,"AA592D"],[0,56,"ECC477"]])put(circle(53,"2D4FA2")+circle(49,"FBF9F4")+circle(41,c)+path("M-31 -6Q-28 -30 0 -32","FDE5A7",4),x,y);break;
+ case "vegetables":for(let i=-1;i<=1;i++)put(at(leaf(),0,-40,90,2)+box(-16,-28,32,130,14,"C7DC73")+box(-7,-13,12,103,6,"F2F1B3"),i*33,0,24*i);put(mushroom,-66,46,-28,1.8);put(mushroom,56,76,15,1.7);break;
+ }
+ const data="data:image/svg+xml;charset=utf-8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(200 200)">'+base+art+'</g></svg>');
+ drawings.set(id,data);return data;
+}
+
 const T={
- zh:{back:"← Haiwen Huang",cat:"按分类",form:"按公式",all:"全部",ph:"找菜名或食材",ql:"搜索菜名或食材",dice:"随便来一道",theme:"切换深浅色",
+ zh:{back:"← Haiwen Huang",cat:"按分类",form:"按公式",guide:"基础知识",all:"全部",ph:"找菜名或食材",ql:"搜索菜名或食材",dice:"随便来一道",theme:"切换深浅色",
   lead:"<span>"+R.length+" 道菜。</span><span>份量可以调，</span><span>步骤里有计时。</span>",note:"随手记",count:n=>n+" 道",none:"没有找到这道菜",hint:"换个食材试试，比如“藕”或“Lauch”。",
   ing:"用料",steps:"步骤",ways:"做法",tips:"小提醒",close:"关上，回到目录",prev:"上一道",next:"下一道",less:"减少份量",more:"增加份量",awake:"屏幕常亮",
   sketch:"这一道是随手记：只写了做法要点，没有精确用量，凭手感来。",some:"适量",kin:"同一个公式",done:"时间到",stop:"停止计时",start:"开始计时",tick:"划掉",
   unit:{serving:"人份",bun:"个",pc:"个",cake:"个 18 cm"},
   foot:["标着“随手记”的只有做法要点，没有精确用量。","灰色小字是德国超市里的叫法。","插图是用代码画的，不是实物照片。"]},
- en:{back:"← Haiwen Huang",cat:"By category",form:"By formula",all:"All",ph:"Dish or ingredient",ql:"Search dishes or ingredients",dice:"Surprise me",theme:"Switch light or dark",
+ en:{back:"← Haiwen Huang",cat:"By category",form:"By formula",guide:"Kitchen basics",all:"All",ph:"Dish or ingredient",ql:"Search dishes or ingredients",dice:"Surprise me",theme:"Switch light or dark",
   lead:R.length+" dishes. Amounts scale, and timed steps have a timer.",note:"Kitchen note",count:n=>n+(n===1?" dish":" dishes"),none:"Nothing by that name",hint:"Try an ingredient, such as “lotus” or “Lauch”.",
   ing:"Ingredients",steps:"Method",ways:"Variations",tips:"Worth knowing",close:"Close and go back to all dishes",prev:"Previous dish",next:"Next dish",less:"Fewer",more:"More",awake:"Keep screen on",
   sketch:"This one is a kitchen note: the method, without exact amounts. Go by feel.",some:"to taste",kin:"Same formula",done:"Time’s up",stop:"Stop timer",start:"Start timer",tick:"Tick off",
   unit:{serving:["serving","servings"],bun:["bun","buns"],pc:["dumpling","dumplings"],cake:["18 cm cake","18 cm cakes"]},
   foot:["Dishes marked “Kitchen note” give the method without exact amounts.","The small grey words are what to look for in a German supermarket.","The pictures are drawn in code. They are not photographs."]}
 };
-let L=root.dataset.lang, view="cat", pick="all", query="", cur=null, lastFocus=null, scale={}, ticks={};
+let L=root.dataset.lang, view=by.get(location.hash.slice(1))?.guide?"guide":"cat", pick="all", query="", cur=null, lastFocus=null, scale={}, ticks={};
 const t=()=>T[L], zh=()=>L==="zh", esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const svg=d=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>';
 
@@ -687,37 +822,58 @@ function serves(r,n){const u=r.u||"serving",x=t().unit[u];return n+" "+(zh()?x:x
 
 /* ---- wall ---- */
 const name=r=>zh()?r.zh:r.en, other=r=>zh()?(r.o&&/[a-z]/i.test(r.o)?r.o:r.en):r.zh;
-function tile(r,small){return '<a class="t dish g-'+r.g+'" href="#'+r.id+'" data-id="'+r.id+'"><span class="pic"><img src="'+IMG+r.id+'.svg" alt="" loading="lazy" width="400" height="400"></span><span class="cap"><b>'+esc(name(r))+'</b>'+(small?"":'<i><span lang="'+(zh()?"en":"zh")+'">'+esc(other(r))+'</span><span>'+(r.full?mins(r.min).replace(/^(约|about) /,""):t().note)+'</span></i>')+'</span></a>';}
-function hay(r){return r.hay||(r.hay=[r.zh,r.en,r.o||"",r.dz,r.de].concat(r.ing.map(i=>i.slice(i[0]==="#"?1:2).join(" "))).join(" ").toLowerCase());}
-function groups(){return view==="cat"?CATS.map(c=>({k:c[0],zh:c[1],en:c[2],list:R.filter(r=>r.c===c[0])})):FORMS.map(f=>({k:f[0],zh:f[1],en:f[2],fz:f[3],fe:f[4],list:R.filter(r=>r.f===f[0])}));}
-function order(){return groups().flatMap(g=>g.list);}
+function tile(r,small){return '<a class="t dish g-'+r.g+'" href="#'+r.id+'" data-id="'+r.id+'"><span class="pic"><img src="'+picture(r.id)+'" alt="" loading="lazy" width="400" height="400"></span><span class="cap"><b>'+esc(name(r))+'</b>'+(small?"":'<i><span lang="'+(zh()?"en":"zh")+'">'+esc(other(r))+'</span><span>'+(r.guide?"":r.full?mins(r.min).replace(/^(约|about) /,""):t().note)+'</span></i>')+'</span></a>';}
+function hay(r){if(r.guide)return [r.zh,r.en,r.dz,r.de,...r.sections.flat()].join(" ").toLowerCase();return r.hay||(r.hay=[r.zh,r.en,r.o||"",r.dz,r.de,...r.nz,...r.ne].concat(r.ing.map(i=>i.slice(i[0]==="#"?1:2).join(" "))).join(" ").toLowerCase());}
+function groups(){if(view==="guide")return topics.map(([k,zh,en])=>({k,zh,en,list:guides.filter(r=>r.c===k)}));return view==="cat"?CATS.map(c=>({k:c[0],zh:c[1],en:c[2],list:R.filter(r=>r.c===c[0])})):FORMS.map(f=>({k:f[0],zh:f[1],en:f[2],fz:f[3],fe:f[4],list:R.filter(r=>r.f===f[0])}));}
+function order(){
+ const visible=[...document.querySelectorAll("#wall .dish")].map(a=>by.get(a.dataset.id));
+ if(visible.includes(cur)&&visible.length>1)return visible;
+ return cur?.guide?guides:(view==="guide"?R:groups().flatMap(g=>g.list));
+}
 function wall(){
   const words=query.toLowerCase().split(/\s+/).filter(Boolean);let h="",n=0;
-  if(!words.length&&pick==="all")h+='<section class="t cover"><h1>My Recipe<br>Book</h1><div class="zh" lang="zh">我的菜谱</div><p>'+t().lead+'</p><img src="'+IMG+'cover.svg" alt="" width="400" height="400"></section>';
+  if(view!=="guide"&&!words.length&&pick==="all")h+='<section class="t cover"><h1>My Recipe<br>Book</h1><div class="zh" lang="zh">我的菜谱</div><p>'+t().lead+'</p><img src="'+IMG+'cover.svg" alt="" width="400" height="400"></section>';
   for(const g of groups()){if(pick!=="all"&&g.k!==pick)continue;
     const l=g.list.filter(r=>words.every(w=>hay(r).includes(w)));if(!l.length)continue;n+=l.length;
-    h+='<section class="t label"><div><h2>'+(zh()?g.zh:g.en)+'</h2><p class="o" lang="'+(zh()?"en":"zh")+'">'+(zh()?g.en:g.zh)+'</p>'+(g.fz?"<p>"+(zh()?g.fz:g.fe)+"</p>":"")+'</div><span>'+t().count(l.length)+'</span></section>'+l.map(r=>tile(r)).join("");}
-  if(!n)h='<div class="none"><b>'+t().none+"</b>"+t().hint+"</div>";
+    h+='<section class="t label"><div><h2>'+(zh()?g.zh:g.en)+'</h2><p class="o" lang="'+(zh()?"en":"zh")+'">'+(zh()?g.en:g.zh)+'</p>'+(g.fz?"<p>"+(zh()?g.fz:g.fe)+"</p>":"")+'</div><span>'+(view==="guide"?(zh()?l.length+" 篇":l.length+" guides"):t().count(l.length))+'</span></section>'+l.map(r=>tile(r)).join("");}
+  if(view==="guide"&&!n)h='<div class="none">'+(zh()?"没有找到相关知识，换个关键词试试。":"No guide found. Try another word.")+"</div>";
+  else if(!n)h='<div class="none"><b>'+t().none+"</b>"+t().hint+"</div>";
   $("#wall").innerHTML=h;
+  $("#dice").disabled=!n;
+  $("#wall").dataset.view=view;
 }
 function chrome(){
   const x=t();root.dataset.lang=L;root.lang=zh()?"zh-CN":"en";
-  $("#back").textContent=x.back;$("#ql").textContent=x.ql;$("#q").placeholder=x.ph;
+  const guide=view==="guide", searchLabel=guide?(zh()?"查做法或食材":"Search kitchen guides"):x.ph;
+  $("#dice").hidden=guide;
+  $("#back").textContent=x.back;$("#ql").textContent=guide?searchLabel:x.ql;$("#q").placeholder=searchLabel;
   for(const [s,v] of [["#dice",x.dice],["#theme",x.theme]]){$(s).title=v;$(s).setAttribute("aria-label",v);}
   document.querySelectorAll("[data-l]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===L));
-  $("#view").innerHTML=["cat","form"].map(v=>'<button data-v="'+v+'" aria-pressed="'+(v===view)+'">'+x[v]+"</button>").join("");
+  $("#view").innerHTML=["cat","form","guide"].map(v=>'<button data-v="'+v+'" aria-pressed="'+(v===view)+'">'+x[v]+"</button>").join("");
   $("#chips").innerHTML='<button data-k="all" aria-pressed="'+(pick==="all")+'">'+x.all+"</button>"+groups().map(g=>'<button data-k="'+g.k+'" aria-pressed="'+(pick===g.k)+'">'+(zh()?g.zh:g.en)+"</button>").join("");
-  $("#foot").innerHTML=x.foot.map(p=>"<p>"+p+"</p>").join("");
+  $("#foot").innerHTML=(guide?x.foot.slice(-1):x.foot).map(p=>"<p>"+p+"</p>").join("");
 }
 function all(){chrome();wall();if(cur)sheet(cur);dock();}
 
 /* ---- recipe ---- */
+function side(r,x){$("#sheet").className="sheet g-"+r.g;
+  return '<div class="side"><div class="nav"><button data-a="close" aria-label="'+x.close+'" title="'+x.close+'">'+svg("M6 6l12 12M18 6L6 18")+'</button><div><button data-a="prev" aria-label="'+x.prev+'" title="'+x.prev+'">'+svg("M14.5 5.5L8 12l6.5 6.5")+'</button><button data-a="next" aria-label="'+x.next+'" title="'+x.next+'">'+svg("M9.5 5.5L16 12l-6.5 6.5")+'</button></div></div><img src="'+picture(r.id)+'" alt="'+esc(name(r))+'" width="400" height="400" id="big"></div>';}
+function relatedGuides(r){
+ const matches=guides.filter(g=>g.related.includes(r.id));
+ return matches.length?'<section class="kin"><h3>'+t().guide+'</h3><div class="links">'+matches.map(g=>tile(g,1)).join("")+'</div></section>':"";
+}
+function guideSheet(r){
+ const index=zh()?0:1;
+ $("#sheet").innerHTML=side(r,t())+'<article class="body guide"><h2 id="name" tabindex="-1">'+esc(name(r))+'</h2><p class="alt">'+esc(other(r))+'</p><p class="desc">'+esc(zh()?r.dz:r.de)+'</p>'
+ +r.sections.map(s=>'<section class="notes"><h3>'+esc(s[index])+'</h3><p>'+esc(s[index+2])+'</p></section>').join("")
+ +'<section class="kin"><h3>'+(zh()?"相关菜谱":"Recipes to try")+'</h3><div class="links">'+r.related.map(id=>tile(by.get(id),1)).join("")+'</div></section></article>';
+}
 function sheet(r){
+  if(r.guide){guideSheet(r);return}
   const x=t(),n=scale[r.id]||r.n,k=r.n?n/r.n:1,f=FORMS.find(f=>f[0]===r.f),tk=ticks[r.id]||(ticks[r.id]={}),ways=r.id==="radish-fishball-soup"||r.id==="poolish-four";
   const alt=[zh()?r.en:r.zh];if(r.o)alt.push(r.o);
   const kin=R.filter(q=>q.f===r.f&&q!==r);
-  $("#sheet").className="sheet g-"+r.g;
-  $("#sheet").innerHTML='<div class="side"><div class="nav"><button data-a="close" aria-label="'+x.close+'" title="'+x.close+'">'+svg("M6 6l12 12M18 6L6 18")+'</button><div><button data-a="prev" aria-label="'+x.prev+'" title="'+x.prev+'">'+svg("M14.5 5.5L8 12l6.5 6.5")+'</button><button data-a="next" aria-label="'+x.next+'" title="'+x.next+'">'+svg("M9.5 5.5L16 12l-6.5 6.5")+'</button></div></div><img src="'+IMG+r.id+'.svg" alt="'+esc(name(r))+'" width="400" height="400" id="big"></div>'
+  $("#sheet").innerHTML=side(r,x)
   +'<article class="body"><h2 id="name" tabindex="-1">'+esc(name(r))+'</h2><p class="alt">'+alt.map(esc).join(" · ")+'</p><p class="desc">'+esc(zh()?r.dz:r.de)+'</p>'
   +'<div class="meta"><span>'+mins(r.min)+(r.wait?" <small>"+(zh()?"（"+r.wait[0]+"）":"("+r.wait[1]+")")+"</small>":"")+"</span>"
   +(r.n&&r.full?'<span class="step"><button data-a="less" aria-label="'+x.less+'">−</button><output id="serv">'+serves(r,n)+'</output><button data-a="more" aria-label="'+x.more+'">+</button></span>':r.n?"<span>"+serves(r,r.n)+"</span>":"")
@@ -726,7 +882,7 @@ function sheet(r){
   +'<div class="cols"><section><h3>'+x.ing+'</h3><ul class="ing" id="ing">'+ings(r,k,tk)+'</ul></section><section><h3>'+(ways?x.ways:x.steps)+'</h3><ol class="steps'+(ways?" ways":"")+'">'
   +r.st.map((s,i)=>"<li><div><b>"+esc(s[zh()?0:1])+"</b><p>"+esc(s[zh()?2:3]).replace(/(\d) (?=(g|ml|cm|mm|kg|L|°C|min|分|秒|小时|度|个)(?![a-z]))/g,"$1\u00a0")+"</p>"+(s[4]?'<button class="timer" data-t="'+r.id+":"+i+'"></button>':"")+"</div></li>").join("")+"</ol></section></div>"
   +'<section class="notes"><h3>'+x.tips+"</h3><ul>"+(zh()?r.nz:r.ne).map(s=>"<li>"+esc(s)+"</li>").join("")+"</ul></section>"
-  +'<section class="kin"><h3>'+(zh()?x.kin+"："+f[1]:x.kin+": "+f[2].charAt(0).toLowerCase()+f[2].slice(1))+"</h3><p>"+(zh()?f[3]:f[4])+"</p><div>"+kin.map(q=>tile(q,1)).join("")+"</div></section></article>";
+  +relatedGuides(r)+'<section class="kin"><h3>'+(zh()?x.kin+"："+f[1]:x.kin+": "+f[2].charAt(0).toLowerCase()+f[2].slice(1))+"</h3><p>"+(zh()?f[3]:f[4])+"</p><div>"+kin.map(q=>tile(q,1)).join("")+"</div></section></article>";
   paint();
 }
 function ings(r,k,tk){return r.ing.map((i,j)=>{if(i[0]==="#")return '<li class="sub">'+i[zh()?1:2]+"</li>";const a=amount(i,k);
@@ -742,22 +898,36 @@ function fly(from,change,to){
 const inView=e=>{if(!e)return null;const b=e.getBoundingClientRect();return b.bottom>0&&b.top<innerHeight?e:null;};
 const thumb=id=>document.querySelector('#wall [data-id="'+id+'"] img');
 function route(){
-  const r=by[decodeURIComponent(location.hash.slice(1))]||null;if(r===cur)return;
-  if(r){const was=cur;if(!was)lastFocus=document.activeElement;
-    const go=()=>{cur=r;sheet(r);$("#sheet").hidden=false;$("#sheet").scrollTop=0;$("#main").inert=true;root.classList.add("locked");document.title=name(r)+" · My Recipe Book";$("#name").focus({preventScroll:true});};
+  const r=by.get(location.hash.slice(1))||null;if(r===cur)return;
+  if(r){const was=cur;
+    const depth=history.state?.depth||0, restore=trail[depth]?.[0]===r.id?trail[depth][1]:0;
+    trail.length=Math.min(trail.length,depth);if(!was)lastFocus=document.activeElement;
+    const go=()=>{cur=r;sheet(r);$("#sheet").hidden=false;$("#sheet").scrollTop=restore;$("#main").inert=true;root.classList.add("locked");document.title=name(r)+" · My Recipe Book";$("#name").focus({preventScroll:true});
+    const close=$("#sheet [data-a=close]"),label=depth?(zh()?"返回上一页":"Back"):(zh()?"返回目录":"Back to index");
+    close.title=label;close.setAttribute("aria-label",label);if(depth)close.innerHTML=svg("M19 12H5M12 5l-7 7 7 7");};
     was?go():fly(inView(thumb(r.id)),go,()=>$("#big"));
   }else{const id=cur.id,go=()=>{cur=null;$("#sheet").hidden=true;$("#main").inert=false;root.classList.remove("locked");document.title="My Recipe Book";const a=thumb(id);if(a&&!inView(a))a.closest("a").scrollIntoView({block:"center"});(a?a.closest("a"):lastFocus||document.body).focus({preventScroll:true});};
     fly($("#sheet").scrollTop<300?$("#big"):null,go,()=>thumb(id));wake(false);}
 }
-/* One history entry per visit to the book, so the phone's back button always returns to the wall. */
-function go(id){if(cur)history.replaceState(history.state,"","#"+id);else history.pushState({wall:1},"","#"+id);route();}
+/* Keep the reading position when moving between recipes and guides. */
+let trail=[];
+function go(id){
+ const target=by.get(id);if(!target)return;
+ if(cur&&trail.length&&trail[trail.length-1][0]===id){history.back();return}
+ if(cur&&!!cur.guide!==!!target.guide){
+   trail.push([cur.id,$("#sheet").scrollTop]);
+   history.pushState({wall:1,depth:trail.length},"","#"+id);
+ }else if(cur)history.replaceState(history.state,"","#"+id);
+ else{trail=[];history.pushState({wall:1},"","#"+id)}
+ route();
+}
 function shut(){if(history.state&&history.state.wall)history.back();else{history.replaceState(null,"",location.pathname+location.search);route();}}
 function move(d){const o=order(),i=o.indexOf(cur);go(o[(i+d+o.length)%o.length].id);}
 
 /* ---- timers ---- */
 const timers=new Map();let ctx=null,tickId=0;
 function beep(){try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();[0,.28,.56].forEach(d=>{const o=ctx.createOscillator(),g=ctx.createGain(),s=ctx.currentTime+d;o.frequency.value=880;g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(.3,s+.02);g.gain.exponentialRampToValueAtTime(.0001,s+.22);o.connect(g).connect(ctx.destination);o.start(s);o.stop(s+.24);});}catch(e){}if(navigator.vibrate)navigator.vibrate([200,100,200]);}
-function info(key){const [id,i]=key.split(":");return {r:by[id],s:by[id].st[i]};}
+function info(key){const [id,i]=key.split(":");return {r:by.get(id),s:by.get(id).st[i]};}
 function toggle(key){
   if(timers.has(key))timers.delete(key);else{timers.set(key,{end:Date.now()+info(key).s[4]*1000,done:false});try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume();}catch(e){}}
   if(!tickId&&timers.size)tickId=setInterval(tick,250);tick();dock();}
@@ -779,7 +949,7 @@ document.addEventListener("click",e=>{
   const b=e.target.closest("button,a");if(!b)return;const d=b.dataset,h=b.getAttribute("href");
   if(h&&h[0]==="#"){if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();go(h.slice(1));return;}
   if(d.l){L=d.l;try{localStorage.setItem("f2f:lang",JSON.stringify(L));}catch(_){}all();}
-  else if(d.v){view=d.v;pick="all";chrome();wall();$('[data-v="'+view+'"]').focus();}
+  else if(d.v){if((view==="guide")!==(d.v==="guide")){query="";$("#q").value=""}view=d.v;pick="all";chrome();wall();$('[data-v="'+view+'"]').focus();}
   else if(d.k){pick=d.k;chrome();wall();const c=$('#chips [data-k="'+pick+'"]');c.focus({preventScroll:true});c.scrollIntoView({block:"nearest",inline:"center"});}
   else if(d.t)toggle(d.t);
   else if(d.x)toggle(d.x);
